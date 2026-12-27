@@ -1,39 +1,53 @@
-Jin
-===
+Jin (JDK 25 LTS Edition)
+========================
 
-Jin is a graphical chess client for the [Free Internet Chess
-Service](http://freechess.org/) (FICS). It was written by [Alexander
-Maryanovsky](mailto:msasha@gmail.com) and has its [own
-website](http://jinchess.com). The main development trunk for Jin is hosted on
-[Sourceforge](http://sourceforge.net/projects/jin/). That project has been
-dormant for some years.
+Jin is a graphical chess client for the [Free Internet Chess Service](http://freechess.org) (FICS). It was originally written by [Alexander Maryanovsky](mailto:msasha@gmail.com) ([jinchess.com](http://jinchess.com), [SourceForge](http://sourceforge.net)) and later migrated to Gradle by [sjamesr/jin](https://github.com).
 
-This GitHub repository is a fork of the Jin project designed to fix bugs and
-add features that are missing from Jin.
+This fork (`jin-jdk25`) modernizes the build and runtime environment to run cleanly on modern Linux/Windows/macOS systems with **Java 25 LTS**:
 
-The instructions that follow are primarily intended for Java programmers who
-are interested in hacking on Jin.
+* **JDK 25 LTS & Gradle 9.1.0:** Updated toolchain and build configuration to compile and run on modern Java without legacy JDK 8 dependencies.
+* **Native JavaSound Audio:** Replaced outdated native LWJGL/OpenAL libraries with a built-in `JavaSoundAudioPlayer` (`javax.sound.sampled`), requiring zero external native libraries.
+* **HiDPI Display Support:** Configured default JVM flags (`-Dsun.java2d.uiScale` and font anti-aliasing) for crisp rendering on high-resolution screens.
+
+Requirements
+============
+
+* **Java Development Kit (JDK) 25** (e.g., Eclipse Temurin 25 or OpenJDK 25)
+* **Git**
 
 Getting Jin
 ===========
 
-1. Install `git`. If you need help, you can follow [these
-   instructions](http://git-scm.com/book/en/Getting-Started-Installing-Git).
-2. Clone this repository: `git clone https://github.com/sjamesr/jin.git`.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com
+   cd jin-jdk25
+   ```
 
-You will now have a directory called `jin` in your current working directory.
-
-Building and running Jin
+Building and Running Jin
 ========================
 
-This fork of Jin uses [Gradle](http://gradle.org/) as its build system. So,
+This project uses the [Gradle Wrapper](https://gradle.org), so you do not need to install Gradle separately.
 
-1. Build jin using the Gradle bootstrap script: `./gradlew assemble`
-2. Run Jin: `./gradlew run`
+1. **Run directly via Gradle:**
+   ```bash
+   ./gradlew run
+   ```
+2. **Build a standalone distribution** (creates a ready-to-run launcher in `build/install/jin/bin/jin`):
+   ```bash
+   ./gradlew installDist
+   ./build/install/jin/bin/jin
+   ```
 
-Developing with IntelliJ
-========================
+### HiDPI Scaling Adjustment
+The default UI scale is set in `build.gradle` (`-Dsun.java2d.uiScale=1.5`). To override it temporarily when running the installed distribution, pass `JIN_OPTS`:
+```bash
+JIN_OPTS="-Dsun.java2d.uiScale=2.0" ./build/install/jin/bin/jin
+```
 
-IntelliJ supports Gradle natively. You should be able to open the Jin directory
-in IntelliJ and start coding right away.
+Developing with Visual Studio Code
+==================================
 
+1. Install the **Extension Pack for Java** (`vscjava.vscode-java-pack`) in VS Code.
+2. Open the `jin-jdk25` folder in VS Code — the Gradle extension will automatically import the project using the Gradle Wrapper and JDK 25.
+3. Run or debug the main class `free.jin.JinApplication`.
