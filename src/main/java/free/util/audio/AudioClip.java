@@ -128,7 +128,6 @@ public class AudioClip {
         player.play(this);
         successfulPlayer = player;
       } catch (Throwable e) {
-        if (e instanceof ThreadDeath) throw (ThreadDeath) e;
         System.err.println(cmdSpecifiedPlayer + " failed - audio disabled.");
         successfulPlayer = new NullAudioPlayer();
       }
@@ -143,7 +142,6 @@ public class AudioClip {
           System.err.println("Will now use " + classname + " to play audio clips.");
           successfulPlayer = player;
         } catch (Throwable e) {
-          if (e instanceof ThreadDeath) throw (ThreadDeath) e;
           continue;
         }
         break;

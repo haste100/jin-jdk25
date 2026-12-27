@@ -32,7 +32,6 @@ public abstract class SafeRunnable implements Runnable {
     try {
       safeRun();
     } catch (Throwable t) {
-      if (t instanceof ThreadDeath) throw (ThreadDeath) t;
 
       System.err.println("An exception/error occurred while handling data:");
       t.printStackTrace();

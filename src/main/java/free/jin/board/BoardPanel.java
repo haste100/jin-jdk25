@@ -300,8 +300,7 @@ public class BoardPanel extends FixedJPanel
     // Fullscreen mode is broken under Java 1.5.0 when used as an Applet, see
     // http://bugs.sun.com/bugdatabase/view_bug.do?bug_id=5085648
     if (!PlatformUtils.isJavaBetterThan("1.4")
-        || (PlatformUtils.isMacOSX() && !PlatformUtils.isJavaBetterThan("1.4.2"))
-        || ((System.getSecurityManager() != null) && PlatformUtils.isJavaBetterThan("1.5"))) {
+        || (PlatformUtils.isMacOSX() && !PlatformUtils.isJavaBetterThan("1.4.2"))) {
       fullscreenButton.setEnabled(false);
       fullscreenButton.setToolTipText(
           I18n.get(BoardPanel.class).getString("fullscreenUnavailableMessage"));

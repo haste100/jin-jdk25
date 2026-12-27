@@ -79,9 +79,6 @@ public class LookAndFeelPrefPanel extends PreferencesPanel {
 
       // WORKAROUND: GTK Look and Feel is broken for now in 1.5.0 with an applet
       // Remove this when Sun fixes it.
-      if ("com.sun.java.swing.plaf.gtk.GTKLookAndFeel".equals(lnfInfo.getClassName())
-          && (System.getSecurityManager() != null)
-          && PlatformUtils.isJavaBetterThan("1.5")) continue;
 
       lnfs.add(new LnF(lnfInfo));
     }

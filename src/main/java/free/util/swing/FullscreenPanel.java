@@ -16,7 +16,6 @@
  */
 package free.util.swing;
 
-import java.awt.AWTPermission;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Frame;
@@ -216,15 +215,6 @@ public class FullscreenPanel extends FixedJPanel {
    * Returns whether the security manager allows fullscreen mode.
    */
   private static boolean securityManagerAllowsFullscreen() {
-    SecurityManager sm = System.getSecurityManager();
-    if (sm == null) return true;
-
-    try {
-      sm.checkPermission(new AWTPermission("fullScreenExclusive")); //$NON-NLS-1$
-    } catch (SecurityException e) {
-      return false;
-    }
-
     return true;
   }
 

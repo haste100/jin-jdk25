@@ -19,7 +19,6 @@ package free.util;
 // Originally adapted from
 // http://www.javaworld.com/javaworld/javatips/jw-javatip66.html
 
-import java.applet.AppletContext;
 import java.awt.BorderLayout;
 import java.awt.Button;
 import java.awt.Component;
@@ -61,11 +60,6 @@ public class BrowserControl {
   private static Properties environment = null;
 
   /**
-   * The context of the applet we're running within, if any.
-   */
-  private static AppletContext appletContext = null;
-
-  /**
    * Display a file in the system browser. If you want to display a file, you must include the
    * absolute path name. Returns whether successful.
    *
@@ -73,9 +67,7 @@ public class BrowserControl {
    */
   public static boolean displayURL(String url) {
     try {
-      if (appletContext != null) { // Running in an applet.
-        appletContext.showDocument(new URL(url), "_blank");
-      } else if (Desktop.isDesktopSupported()) {
+      if (Desktop.isDesktopSupported()) {
         Desktop.getDesktop().browse(new URL(url).toURI());
         return true;
       } else if (PlatformUtils.isWindows()) {
@@ -179,24 +171,22 @@ public class BrowserControl {
    */
   public static boolean displayMailer(String address) {
     try {
-      if (appletContext == null) {
-        if (PlatformUtils.isLinux()) {
-          synchronized (BrowserControl.class) {
-            if (environment == null) {
-              try {
-                environment = new Properties();
-                Process env = Runtime.getRuntime().exec("env");
-                environment.load(env.getInputStream());
-              } catch (IOException e) {
-              }
+      if (PlatformUtils.isLinux()) {
+        synchronized (BrowserControl.class) {
+          if (environment == null) {
+            try {
+              environment = new Properties();
+              Process env = Runtime.getRuntime().exec("env");
+              environment.load(env.getInputStream());
+            } catch (IOException e) {
             }
           }
+        }
 
-          String mailer = environment.getProperty("MAILER");
-          if (mailer != null) {
-            Runtime.getRuntime().exec(mailer + " " + address);
-            return true;
-          }
+        String mailer = environment.getProperty("MAILER");
+        if (mailer != null) {
+          Runtime.getRuntime().exec(mailer + " " + address);
+          return true;
         }
       }
     } catch (IOException e) {
@@ -269,14 +259,6 @@ public class BrowserControl {
 
     AWTUtilities.centerWindow(dialog, parent);
     dialog.setVisible(true);
-  }
-
-  /**
-   * Passes the <code>AppletContext</code> to <code>BrowserControl</code>. That
-   * <code>AppletContext</code> will then be used for opening URLs.
-   */
-  public static void setAppletContext(AppletContext appletContext) {
-    BrowserControl.appletContext = appletContext;
   }
 
   /**

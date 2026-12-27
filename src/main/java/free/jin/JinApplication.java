@@ -1059,7 +1059,6 @@ public class JinApplication implements JinContext {
       Jin.getInstance().start();
 
     } catch (Throwable t) {
-      if (t instanceof ThreadDeath) throw (ThreadDeath) t;
       t.printStackTrace();
       JOptionPane.showMessageDialog(
           null,

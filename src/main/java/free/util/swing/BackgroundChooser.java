@@ -348,14 +348,6 @@ public class BackgroundChooser extends JDialog {
    * Determines whether we have access to the filesystem.
    */
   private boolean hasAccessToFileSystem() {
-    try {
-      SecurityManager securityManager = System.getSecurityManager();
-      if (securityManager != null)
-        securityManager.checkRead(System.getProperty("user.home")); //$NON-NLS-1$
-    } catch (SecurityException e) {
-      return false;
-    }
-
     return true;
   }
 
