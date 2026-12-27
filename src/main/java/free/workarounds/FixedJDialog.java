@@ -96,29 +96,23 @@ public class FixedJDialog extends JDialog {
    * Remembers the time the dialog is shown.
    */
   @Override
-  public void show() {
-    lastShownTime = System.currentTimeMillis();
-
-    super.show();
-  }
-
-  /**
-   * Works around bug 5109571, if needed, by delaying hiding the dialog.
-   */
-  @Override
-  public void hide() {
-    if (WORKAROUND_5109571) {
-      long remainingTimeout = 100 - (System.currentTimeMillis() - lastShownTime);
-      if (remainingTimeout > 0) {
-        try {
-          Thread.sleep(remainingTimeout);
-        } catch (InterruptedException e) {
-          e.printStackTrace();
+  public void setVisible(boolean b) {
+    if (b) {
+      lastShownTime = System.currentTimeMillis();
+      super.setVisible(true);
+    } else {
+      if (WORKAROUND_5109571) {
+        long remainingTimeout = 100 - (System.currentTimeMillis() - lastShownTime);
+        if (remainingTimeout > 0) {
+          try {
+            Thread.sleep(remainingTimeout);
+          } catch (InterruptedException e) {
+            e.printStackTrace();
+          }
         }
       }
-
-      super.hide();
-    } else super.hide();
+      super.setVisible(false);
+    }
   }
 
   // </5109571>

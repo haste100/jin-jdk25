@@ -49,6 +49,6 @@ public class FreechessHelpConsoleDesignation extends HelpConsoleDesignation {
 
     ChatEvent chatEvent = (ChatEvent) evt;
     return "channel-tell".equals(chatEvent.getType())
-        && new Integer(1).equals(chatEvent.getForum());
+        && Integer.valueOf(1).equals(chatEvent.getForum());
   }
 }

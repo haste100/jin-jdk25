@@ -117,7 +117,7 @@ public class AudioClip {
     if (cmdSpecifiedPlayer != null) {
       try {
         Class playerClass = Class.forName(cmdSpecifiedPlayer);
-        AudioPlayer player = (AudioPlayer) playerClass.newInstance();
+        AudioPlayer player = (AudioPlayer) playerClass.getDeclaredConstructor().newInstance();
         if (!player.isSupported()) {
           System.err.println(
               cmdSpecifiedPlayer + " is not supported on your system - audio disabled.");
@@ -136,7 +136,7 @@ public class AudioClip {
         String classname = PLAYER_CLASSNAMES[i];
         try {
           Class playerClass = Class.forName(classname);
-          AudioPlayer player = (AudioPlayer) playerClass.newInstance();
+          AudioPlayer player = (AudioPlayer) playerClass.getDeclaredConstructor().newInstance();
           if (!player.isSupported()) continue;
           player.play(this);
           System.err.println("Will now use " + classname + " to play audio clips.");

@@ -157,7 +157,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>byte</code> value.
    */
   public void setByteProperty(String propertyName, byte propertyValue) {
-    setProperty(propertyName, new Byte(propertyValue));
+    setProperty(propertyName, Byte.valueOf(propertyValue));
   }
 
   /**
@@ -185,7 +185,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>short</code> value.
    */
   public void setShortProperty(String propertyName, short propertyValue) {
-    setProperty(propertyName, new Short(propertyValue));
+    setProperty(propertyName, Short.valueOf(propertyValue));
   }
 
   /**
@@ -213,7 +213,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>int</code> value.
    */
   public void setIntegerProperty(String propertyName, int propertyValue) {
-    setProperty(propertyName, new Integer(propertyValue));
+    setProperty(propertyName, Integer.valueOf(propertyValue));
   }
 
   /**
@@ -241,7 +241,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>long</code> value.
    */
   public void setLongProperty(String propertyName, int propertyValue) {
-    setProperty(propertyName, new Long(propertyValue));
+    setProperty(propertyName, Long.valueOf(propertyValue));
   }
 
   /**
@@ -269,7 +269,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>float</code> value.
    */
   public void setFloatProperty(String propertyName, float propertyValue) {
-    setProperty(propertyName, new Float(propertyValue));
+    setProperty(propertyName, Float.valueOf(propertyValue));
   }
 
   /**
@@ -297,7 +297,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>double</code> value.
    */
   public void setDoubleProperty(String propertyName, double propertyValue) {
-    setProperty(propertyName, new Double(propertyValue));
+    setProperty(propertyName, Double.valueOf(propertyValue));
   }
 
   /**
@@ -325,7 +325,7 @@ public class BeanProperties {
    * Sets the property with the specified name to the specified <code>char</code> value.
    */
   public void setCharacterProperty(String propertyName, char propertyValue) {
-    setProperty(propertyName, new Character(propertyValue));
+    setProperty(propertyName, Character.valueOf(propertyValue));
   }
 
   /**

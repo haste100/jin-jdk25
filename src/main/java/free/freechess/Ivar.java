@@ -229,9 +229,9 @@ public class Ivar {
     this.name = name;
     this.index = index;
 
-    Object ivar = INDEX_TO_IVAR.put(new Integer(index), this);
+    Object ivar = INDEX_TO_IVAR.put(Integer.valueOf(index), this);
     if (ivar != null) {
-      INDEX_TO_IVAR.put(new Integer(index), ivar);
+      INDEX_TO_IVAR.put(Integer.valueOf(index), ivar);
       throw new IllegalArgumentException("The index " + index + " is already taken by " + ivar);
     }
 
@@ -261,7 +261,7 @@ public class Ivar {
    * Returns the ivar with the specified index, or null if no such ivar exists.
    */
   public static Ivar getByIndex(int index) {
-    return (Ivar) INDEX_TO_IVAR.get(new Integer(index));
+    return (Ivar) INDEX_TO_IVAR.get(Integer.valueOf(index));
   }
 
   /**

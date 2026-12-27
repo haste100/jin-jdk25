@@ -788,8 +788,8 @@ public class Scripter extends Plugin {
       whiteTime = whiteInc = blackTime = blackInc = null;
       if (game.getTimeControl() instanceof FischerTimeControl) {
         FischerTimeControl tc = (FischerTimeControl) game.getTimeControl();
-        whiteTime = new Integer(tc.getInitial() / (1000 * 60));
-        whiteInc = new Integer(tc.getIncrement() / 1000);
+        whiteTime = Integer.valueOf(tc.getInitial() / (1000 * 60));
+        whiteInc = Integer.valueOf(tc.getIncrement() / 1000);
         blackTime = whiteTime;
         blackInc = whiteInc;
       } else if (timeControl instanceof OddsTimeControl) {
@@ -799,10 +799,10 @@ public class Scripter extends Plugin {
           FischerTimeControl wtc = (FischerTimeControl) tc.getWhiteTimeControl();
           FischerTimeControl btc = (FischerTimeControl) tc.getBlackTimeControl();
 
-          whiteTime = new Integer(wtc.getInitial());
-          whiteInc = new Integer(wtc.getIncrement());
-          blackTime = new Integer(btc.getInitial());
-          blackInc = new Integer(btc.getIncrement());
+          whiteTime = Integer.valueOf(wtc.getInitial());
+          whiteInc = Integer.valueOf(wtc.getIncrement());
+          blackTime = Integer.valueOf(btc.getInitial());
+          blackInc = Integer.valueOf(btc.getIncrement());
         }
       }
 
@@ -817,8 +817,8 @@ public class Scripter extends Plugin {
       vars.addElement(new Object[] {"whiteInc", whiteInc});
       vars.addElement(new Object[] {"blackTime", blackTime});
       vars.addElement(new Object[] {"blackInc", blackInc});
-      vars.addElement(new Object[] {"whiteRating", new Integer(game.getWhiteRating())});
-      vars.addElement(new Object[] {"blackRating", new Integer(game.getBlackRating())});
+      vars.addElement(new Object[] {"whiteRating", Integer.valueOf(game.getWhiteRating())});
+      vars.addElement(new Object[] {"blackRating", Integer.valueOf(game.getBlackRating())});
       vars.addElement(new Object[] {"whiteTitle", game.getWhiteTitles()});
       vars.addElement(new Object[] {"blackTitle", game.getBlackTitles()});
       vars.addElement(new Object[] {"isGameRated", game.isRated() ? Boolean.TRUE : Boolean.FALSE});
@@ -834,8 +834,8 @@ public class Scripter extends Plugin {
           vars.addElement(new Object[] {"myInc", whiteInc});
           vars.addElement(new Object[] {"oppTime", blackTime});
           vars.addElement(new Object[] {"oppInc", blackInc});
-          vars.addElement(new Object[] {"myRating", new Integer(game.getWhiteRating())});
-          vars.addElement(new Object[] {"oppRating", new Integer(game.getBlackRating())});
+          vars.addElement(new Object[] {"myRating", Integer.valueOf(game.getWhiteRating())});
+          vars.addElement(new Object[] {"oppRating", Integer.valueOf(game.getBlackRating())});
           vars.addElement(new Object[] {"myTitle", game.getWhiteTitles()});
           vars.addElement(new Object[] {"oppTitle", game.getBlackTitles()});
         } else {
@@ -845,8 +845,8 @@ public class Scripter extends Plugin {
           vars.addElement(new Object[] {"oppInc", whiteInc});
           vars.addElement(new Object[] {"myTime", blackTime});
           vars.addElement(new Object[] {"myInc", blackInc});
-          vars.addElement(new Object[] {"oppRating", new Integer(game.getWhiteRating())});
-          vars.addElement(new Object[] {"myRating", new Integer(game.getBlackRating())});
+          vars.addElement(new Object[] {"oppRating", Integer.valueOf(game.getWhiteRating())});
+          vars.addElement(new Object[] {"myRating", Integer.valueOf(game.getBlackRating())});
           vars.addElement(new Object[] {"oppTitle", game.getWhiteTitles()});
           vars.addElement(new Object[] {"myTitle", game.getBlackTitles()});
         }
@@ -894,7 +894,7 @@ public class Scripter extends Plugin {
     @Override
     public void takebackOccurred(TakebackEvent evt) {
       Vector varsVector = createVarsVector(evt);
-      varsVector.addElement(new Object[] {"takebackCount", new Integer(evt.getTakebackCount())});
+      varsVector.addElement(new Object[] {"takebackCount", Integer.valueOf(evt.getTakebackCount())});
 
       Object[][] vars = new Object[varsVector.size()][];
       varsVector.copyInto(vars);
@@ -917,7 +917,7 @@ public class Scripter extends Plugin {
     public void clockAdjusted(ClockAdjustmentEvent evt) {
       Vector varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"player", evt.getPlayer().toString().toLowerCase()});
-      varsVector.addElement(new Object[] {"time", new Integer(evt.getTime())});
+      varsVector.addElement(new Object[] {"time", Integer.valueOf(evt.getTime())});
       varsVector.addElement(
           new Object[] {"isClockRunning", evt.isClockRunning() ? Boolean.TRUE : Boolean.FALSE});
 
@@ -965,7 +965,7 @@ public class Scripter extends Plugin {
           new Object[] {"isOffered", evt.isOffered() ? Boolean.TRUE : Boolean.FALSE});
       varsVector.addElement(new Object[] {"player", evt.getPlayer().toString().toLowerCase()});
       if (evt.getOfferId() == OfferEvent.TAKEBACK_OFFER)
-        varsVector.addElement(new Object[] {"takebackCount", new Integer(evt.getTakebackCount())});
+        varsVector.addElement(new Object[] {"takebackCount", Integer.valueOf(evt.getTakebackCount())});
 
       Object[][] vars = new Object[varsVector.size()][];
       varsVector.copyInto(vars);
@@ -1090,8 +1090,8 @@ public class Scripter extends Plugin {
       whiteTime = whiteInc = blackTime = blackInc = null;
       if (game.getTimeControl() instanceof FischerTimeControl) {
         FischerTimeControl tc = (FischerTimeControl) game.getTimeControl();
-        whiteTime = new Integer(tc.getInitial() / (1000 * 60));
-        whiteInc = new Integer(tc.getIncrement() / 1000);
+        whiteTime = Integer.valueOf(tc.getInitial() / (1000 * 60));
+        whiteInc = Integer.valueOf(tc.getIncrement() / 1000);
         blackTime = whiteTime;
         blackInc = whiteInc;
       } else if (timeControl instanceof OddsTimeControl) {
@@ -1101,10 +1101,10 @@ public class Scripter extends Plugin {
           FischerTimeControl wtc = (FischerTimeControl) tc.getWhiteTimeControl();
           FischerTimeControl btc = (FischerTimeControl) tc.getBlackTimeControl();
 
-          whiteTime = new Integer(wtc.getInitial());
-          whiteInc = new Integer(wtc.getIncrement());
-          blackTime = new Integer(btc.getInitial());
-          blackInc = new Integer(btc.getIncrement());
+          whiteTime = Integer.valueOf(wtc.getInitial());
+          whiteInc = Integer.valueOf(wtc.getIncrement());
+          blackTime = Integer.valueOf(btc.getInitial());
+          blackInc = Integer.valueOf(btc.getIncrement());
         }
       }
 
@@ -1119,8 +1119,8 @@ public class Scripter extends Plugin {
       varsVector.addElement(new Object[] {"whiteInc", whiteInc});
       varsVector.addElement(new Object[] {"blackTime", blackTime});
       varsVector.addElement(new Object[] {"blackInc", blackInc});
-      varsVector.addElement(new Object[] {"whiteRating", new Integer(game.getWhiteRating())});
-      varsVector.addElement(new Object[] {"blackRating", new Integer(game.getBlackRating())});
+      varsVector.addElement(new Object[] {"whiteRating", Integer.valueOf(game.getWhiteRating())});
+      varsVector.addElement(new Object[] {"blackRating", Integer.valueOf(game.getBlackRating())});
       varsVector.addElement(new Object[] {"whiteTitle", game.getWhiteTitles()});
       varsVector.addElement(new Object[] {"blackTitle", game.getBlackTitles()});
       varsVector.addElement(
@@ -1138,8 +1138,8 @@ public class Scripter extends Plugin {
           varsVector.addElement(new Object[] {"myInc", whiteInc});
           varsVector.addElement(new Object[] {"oppTime", blackTime});
           varsVector.addElement(new Object[] {"oppInc", blackInc});
-          varsVector.addElement(new Object[] {"myRating", new Integer(game.getWhiteRating())});
-          varsVector.addElement(new Object[] {"oppRating", new Integer(game.getBlackRating())});
+          varsVector.addElement(new Object[] {"myRating", Integer.valueOf(game.getWhiteRating())});
+          varsVector.addElement(new Object[] {"oppRating", Integer.valueOf(game.getBlackRating())});
           varsVector.addElement(new Object[] {"myTitle", game.getWhiteTitles()});
           varsVector.addElement(new Object[] {"oppTitle", game.getBlackTitles()});
         } else {
@@ -1149,8 +1149,8 @@ public class Scripter extends Plugin {
           varsVector.addElement(new Object[] {"oppInc", whiteInc});
           varsVector.addElement(new Object[] {"myTime", blackTime});
           varsVector.addElement(new Object[] {"myInc", blackInc});
-          varsVector.addElement(new Object[] {"oppRating", new Integer(game.getWhiteRating())});
-          varsVector.addElement(new Object[] {"myRating", new Integer(game.getBlackRating())});
+          varsVector.addElement(new Object[] {"oppRating", Integer.valueOf(game.getWhiteRating())});
+          varsVector.addElement(new Object[] {"myRating", Integer.valueOf(game.getBlackRating())});
           varsVector.addElement(new Object[] {"oppTitle", game.getWhiteTitles()});
           varsVector.addElement(new Object[] {"myTitle", game.getBlackTitles()});
         }
@@ -1180,7 +1180,7 @@ public class Scripter extends Plugin {
         varsVector.addElement(new Object[] {"newPosition", new Position()});
 
       if (Utilities.contains(eventSubtypes, subtypes[2]))
-        varsVector.addElement(new Object[] {"takebackCount", new Integer(3)});
+        varsVector.addElement(new Object[] {"takebackCount", Integer.valueOf(3)});
 
       if (Utilities.contains(eventSubtypes, subtypes[4]))
         varsVector.addElement(new Object[] {"illegalMove", move});
@@ -1188,7 +1188,7 @@ public class Scripter extends Plugin {
       if (Utilities.contains(eventSubtypes, subtypes[5])) {
         varsVector.addElement(
             new Object[] {"player", Player.WHITE_PLAYER.toString().toLowerCase()});
-        varsVector.addElement(new Object[] {"time", new Integer(4 * 60 * 1000)});
+        varsVector.addElement(new Object[] {"time", Integer.valueOf(4 * 60 * 1000)});
         varsVector.addElement(new Object[] {"isClockRunning", Boolean.TRUE});
       }
 
@@ -1249,7 +1249,7 @@ public class Scripter extends Plugin {
       vars.addElement(new Object[] {"seek", seek});
       vars.addElement(new Object[] {"name", seek.getSeekerName()});
       vars.addElement(new Object[] {"title", seek.getSeekerTitle()});
-      vars.addElement(new Object[] {"rating", new Integer(seek.getSeekerRating())});
+      vars.addElement(new Object[] {"rating", Integer.valueOf(seek.getSeekerRating())});
       vars.addElement(
           new Object[] {
             "isProvisional", seek.isSeekerProvisional() ? Boolean.TRUE : Boolean.FALSE
@@ -1261,8 +1261,8 @@ public class Scripter extends Plugin {
       vars.addElement(new Object[] {"ratingCategory", seek.getRatingCategoryString()});
       if (seek.getTimeControl() instanceof FischerTimeControl) {
         FischerTimeControl tc = (FischerTimeControl) seek.getTimeControl();
-        vars.addElement(new Object[] {"time", new Integer(tc.getInitial() / (1000 * 60))});
-        vars.addElement(new Object[] {"inc", new Integer(tc.getIncrement() / 1000)});
+        vars.addElement(new Object[] {"time", Integer.valueOf(tc.getInitial() / (1000 * 60))});
+        vars.addElement(new Object[] {"inc", Integer.valueOf(tc.getIncrement() / 1000)});
       }
       vars.addElement(new Object[] {"isRated", seek.isRated() ? Boolean.TRUE : Boolean.FALSE});
       String colorString =
@@ -1272,8 +1272,8 @@ public class Scripter extends Plugin {
       vars.addElement(new Object[] {"color", colorString});
       vars.addElement(
           new Object[] {"ratingLimited", seek.isRatingLimited() ? Boolean.TRUE : Boolean.FALSE});
-      vars.addElement(new Object[] {"minRating", new Integer(seek.getMinRating())});
-      vars.addElement(new Object[] {"maxRating", new Integer(seek.getMaxRating())});
+      vars.addElement(new Object[] {"minRating", Integer.valueOf(seek.getMinRating())});
+      vars.addElement(new Object[] {"maxRating", Integer.valueOf(seek.getMaxRating())});
       vars.addElement(
           new Object[] {"isManualAccept", seek.isManualAccept() ? Boolean.TRUE : Boolean.FALSE});
       vars.addElement(new Object[] {"isFormula", seek.isFormula() ? Boolean.TRUE : Boolean.FALSE});
@@ -1327,7 +1327,7 @@ public class Scripter extends Plugin {
       varsVector.addElement(new Object[] {"seek", seek});
       varsVector.addElement(new Object[] {"name", seek.getSeekerName()});
       varsVector.addElement(new Object[] {"title", seek.getSeekerTitle()});
-      varsVector.addElement(new Object[] {"rating", new Integer(seek.getSeekerRating())});
+      varsVector.addElement(new Object[] {"rating", Integer.valueOf(seek.getSeekerRating())});
       varsVector.addElement(
           new Object[] {
             "isProvisional", seek.isSeekerProvisional() ? Boolean.TRUE : Boolean.FALSE
@@ -1339,8 +1339,8 @@ public class Scripter extends Plugin {
       varsVector.addElement(new Object[] {"ratingCategory", seek.getRatingCategoryString()});
       if (seek.getTimeControl() instanceof FischerTimeControl) {
         FischerTimeControl tc = (FischerTimeControl) seek.getTimeControl();
-        varsVector.addElement(new Object[] {"time", new Integer(tc.getInitial() / (1000 * 60))});
-        varsVector.addElement(new Object[] {"inc", new Integer(tc.getIncrement() / 1000)});
+        varsVector.addElement(new Object[] {"time", Integer.valueOf(tc.getInitial() / (1000 * 60))});
+        varsVector.addElement(new Object[] {"inc", Integer.valueOf(tc.getIncrement() / 1000)});
       }
       varsVector.addElement(
           new Object[] {"isRated", seek.isRated() ? Boolean.TRUE : Boolean.FALSE});
@@ -1351,8 +1351,8 @@ public class Scripter extends Plugin {
       varsVector.addElement(new Object[] {"color", colorString});
       varsVector.addElement(
           new Object[] {"ratingLimited", seek.isRatingLimited() ? Boolean.TRUE : Boolean.FALSE});
-      varsVector.addElement(new Object[] {"minRating", new Integer(seek.getMinRating())});
-      varsVector.addElement(new Object[] {"maxRating", new Integer(seek.getMaxRating())});
+      varsVector.addElement(new Object[] {"minRating", Integer.valueOf(seek.getMinRating())});
+      varsVector.addElement(new Object[] {"maxRating", Integer.valueOf(seek.getMaxRating())});
       varsVector.addElement(
           new Object[] {"isManualAccept", seek.isManualAccept() ? Boolean.TRUE : Boolean.FALSE});
       varsVector.addElement(

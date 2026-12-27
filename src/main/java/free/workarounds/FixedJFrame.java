@@ -40,8 +40,8 @@ public class FixedJFrame extends JFrame {
    * Remembers a user-driven change to the bounds during a call to <code>show()</code>.
    */
   @Override
-  public void reshape(int x, int y, int width, int height) {
-    super.reshape(x, y, width, height);
+  public void setBounds(int x, int y, int width, int height) {
+    super.setBounds(x, y, width, height);
     expectedBounds = new Rectangle(x, y, width, height);
   }
 
@@ -49,15 +49,15 @@ public class FixedJFrame extends JFrame {
    * Works around bug 4424690 by resetting the frame's bounds after showing it.
    */
   @Override
-  public void show() {
-    if (isVisible()) {
-      super.show();
+  public void setVisible(boolean b) {
+    if (!b || isVisible()) {
+      super.setVisible(b);
       return;
     }
 
     expectedBounds = getBounds();
 
-    super.show();
+    super.setVisible(true);
 
     setBounds(expectedBounds);
   }

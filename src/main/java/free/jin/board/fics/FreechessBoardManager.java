@@ -60,7 +60,7 @@ public class FreechessBoardManager extends BoardManager implements IvarStateChan
             if ("moveSendingMode".equals(evt.getPropertyName())) {
               Integer oldValue = (Integer) evt.getOldValue();
               Integer newValue = (Integer) evt.getNewValue();
-              Integer premoveValue = new Integer(PREMOVE_MOVE_SENDING_MODE);
+              Integer premoveValue = Integer.valueOf(PREMOVE_MOVE_SENDING_MODE);
 
               if (!newValue.equals(oldValue)
                   && (premoveValue.equals(newValue) || premoveValue.equals(oldValue))) {

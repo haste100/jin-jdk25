@@ -135,7 +135,7 @@ public class ConnectionManager {
     Jin jin = Jin.getInstance();
 
     // Application parameters
-    boolean isGuest = new Boolean(jin.getParameter("login.guest")).booleanValue();
+    boolean isGuest = Boolean.valueOf(jin.getParameter("login.guest")).booleanValue();
     String username = jin.getParameter("login.username");
     if (isGuest) return server.getGuest();
     else if (username != null) {
@@ -179,7 +179,7 @@ public class ConnectionManager {
     if (password == null) password = connDetails.getPassword();
 
     String savePassString = jin.getParameter("login.savepassword");
-    boolean savePassword = new Boolean(savePassString).booleanValue();
+    boolean savePassword = Boolean.valueOf(savePassString).booleanValue();
     if ((savePassString == null) && !connDetails.isGuest())
       savePassword = connDetails.isSavePassword();
 
@@ -200,7 +200,7 @@ public class ConnectionManager {
           ConnectionDetails.create(
               server, user, user.getUsername(), password, savePassword, hostname, ports);
 
-    if (!(new Boolean(jin.getParameter("autologin")).booleanValue()))
+    if (!(Boolean.valueOf(jin.getParameter("autologin")).booleanValue()))
       connDetails = new LoginPanel(connDetails).askConnectionDetails();
 
     return connDetails;

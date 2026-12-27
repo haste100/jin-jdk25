@@ -367,7 +367,7 @@ public class MdiUiProvider extends AbstractUiProvider {
 
       exit.setAccelerator(
           KeyStroke.getKeyStroke(
-              KeyEvent.VK_Q, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask()));
+              KeyEvent.VK_Q, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
 
       newConnection.addActionListener(this);
       closeConnection.addActionListener(this);

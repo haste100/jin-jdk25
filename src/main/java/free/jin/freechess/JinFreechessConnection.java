@@ -261,7 +261,7 @@ public class JinFreechessConnection extends FreechessConnection
       Class tsSocketClass = Class.forName("free.freechess.timeseal.TimesealingSocket");
       Constructor tsSocketConstructor =
           tsSocketClass.getConstructor(new Class[] {String.class, int.class});
-      result = (Socket) tsSocketConstructor.newInstance(new Object[] {hostname, new Integer(port)});
+      result = (Socket) tsSocketConstructor.newInstance(new Object[] {hostname, Integer.valueOf(port)});
     } catch (ClassNotFoundException e) {
     } catch (SecurityException e) {
     } catch (NoSuchMethodException e) {
@@ -385,7 +385,7 @@ public class JinFreechessConnection extends FreechessConnection
             (titles == null ? "" : titles),
             -1,
             message,
-            new Integer(gameNumber)));
+            Integer.valueOf(gameNumber)));
 
     return true;
   }
@@ -427,7 +427,7 @@ public class JinFreechessConnection extends FreechessConnection
             (titles == null ? "" : titles),
             -1,
             message,
-            new Integer(channelNumber)));
+            Integer.valueOf(channelNumber)));
 
     return true;
   }
@@ -441,9 +441,9 @@ public class JinFreechessConnection extends FreechessConnection
     if (titles == null) titles = "";
 
     Object forum;
-    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(new Integer(gameNumber));
+    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(Integer.valueOf(gameNumber));
     if (gameData == null)
-      forum = new Integer(gameNumber); // This shouldn't happen, but just in case
+      forum = Integer.valueOf(gameNumber); // This shouldn't happen, but just in case
     else forum = gameData.game;
 
     listenerManager.fireChatEvent(
@@ -470,9 +470,9 @@ public class JinFreechessConnection extends FreechessConnection
     if (titles == null) titles = "";
 
     Object forum;
-    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(new Integer(gameNumber));
+    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(Integer.valueOf(gameNumber));
     if (gameData == null)
-      forum = new Integer(gameNumber); // This shouldn't happen, but just in case
+      forum = Integer.valueOf(gameNumber); // This shouldn't happen, but just in case
     else forum = gameData.game;
 
     listenerManager.fireChatEvent(
@@ -507,7 +507,7 @@ public class JinFreechessConnection extends FreechessConnection
       String sender = matcher.group(1);
       String title = matcher.group(2);
       if (title == null) title = "";
-      Integer tourneyIndex = new Integer(matcher.group(3));
+      Integer tourneyIndex = Integer.valueOf(matcher.group(3));
       message = matcher.group(4);
       evt =
           new ChatEvent(
@@ -767,7 +767,7 @@ public class JinFreechessConnection extends FreechessConnection
    * <code>NoSuchGameException</code> if there's no such game.
    */
   private InternalGameData getGameData(int gameNumber) throws NoSuchGameException {
-    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(new Integer(gameNumber));
+    InternalGameData gameData = (InternalGameData) ongoingGamesData.get(Integer.valueOf(gameNumber));
     if (gameData == null) throw new NoSuchGameException();
 
     return gameData;
@@ -817,7 +817,7 @@ public class JinFreechessConnection extends FreechessConnection
    */
   @Override
   protected boolean processGameInfo(GameInfoStruct data) {
-    unstartedGamesData.put(new Integer(data.getGameNumber()), data);
+    unstartedGamesData.put(Integer.valueOf(data.getGameNumber()), data);
 
     return true;
   }
@@ -827,7 +827,7 @@ public class JinFreechessConnection extends FreechessConnection
    */
   @Override
   protected boolean processStyle12(Style12Struct boardData) {
-    Integer gameNumber = new Integer(boardData.getGameNumber());
+    Integer gameNumber = Integer.valueOf(boardData.getGameNumber());
     InternalGameData gameData = (InternalGameData) ongoingGamesData.get(gameNumber);
     GameInfoStruct unstartedGameInfo = (GameInfoStruct) unstartedGamesData.remove(gameNumber);
 
@@ -899,7 +899,7 @@ public class JinFreechessConnection extends FreechessConnection
    */
   @Override
   protected boolean processDeltaBoard(DeltaBoardStruct data) {
-    Integer gameNumber = new Integer(data.getGameNumber());
+    Integer gameNumber = Integer.valueOf(data.getGameNumber());
     InternalGameData gameData = (InternalGameData) ongoingGamesData.get(gameNumber);
 
     Game game = gameData.game;
@@ -1161,7 +1161,7 @@ public class JinFreechessConnection extends FreechessConnection
      * Returns true if the specified offer is currently made by the specified player in this game.
      */
     public boolean isOffered(int offerId, Player player) {
-      return offers.containsKey(new Pair(player, new Integer(offerId)));
+      return offers.containsKey(new Pair(player, Integer.valueOf(offerId)));
     }
 
     /**
@@ -1169,7 +1169,7 @@ public class JinFreechessConnection extends FreechessConnection
      * setTakebackCount method.
      */
     public void setOffer(int offerId, Player player, boolean isMade) {
-      Pair offer = new Pair(player, new Integer(offerId));
+      Pair offer = new Pair(player, Integer.valueOf(offerId));
       if (isMade) offers.put(offer, offer);
       else offers.remove(offer);
     }
@@ -1309,7 +1309,7 @@ public class JinFreechessConnection extends FreechessConnection
     WildVariant variant = getVariant(categoryName);
     if (variant == null) {
       warnVariantUnsupported(categoryName);
-      unsupportedGames.addElement(new Integer(gameInfo.getGameNumber()));
+      unsupportedGames.addElement(Integer.valueOf(gameInfo.getGameNumber()));
       return null;
     }
 
@@ -1381,7 +1381,7 @@ public class JinFreechessConnection extends FreechessConnection
 
     InternalGameData gameData = new InternalGameData(game);
 
-    ongoingGamesData.put(new Integer(gameInfo.getGameNumber()), gameData);
+    ongoingGamesData.put(Integer.valueOf(gameInfo.getGameNumber()), gameData);
 
     listenerManager.fireGameEvent(new GameStartEvent(this, null, game));
 
@@ -1512,7 +1512,7 @@ public class JinFreechessConnection extends FreechessConnection
    * Fires an appropriate GameEndEvent.
    */
   private void closeGame(int gameNumber, int result) {
-    Integer gameID = new Integer(gameNumber);
+    Integer gameID = Integer.valueOf(gameNumber);
 
     if (gameID.intValue() == primaryPlayedGame) primaryPlayedGame = -1;
     else if (gameID.intValue() == primaryObservedGame) primaryObservedGame = -1;
@@ -1750,7 +1750,7 @@ public class JinFreechessConnection extends FreechessConnection
                 !seekInfo.isAutomaticAccept(),
                 seekInfo.isFormulaUsed());
 
-        Integer seekIndex = new Integer(seekInfo.getSeekIndex());
+        Integer seekIndex = Integer.valueOf(seekInfo.getSeekIndex());
 
         Seek oldSeek = (Seek) seeks.get(seekIndex);
         if (oldSeek != null)
@@ -1770,7 +1770,7 @@ public class JinFreechessConnection extends FreechessConnection
   @Override
   protected boolean processSeeksRemoved(int[] removedSeeks) {
     for (int i = 0; i < removedSeeks.length; i++) {
-      Integer seekIndex = new Integer(removedSeeks[i]);
+      Integer seekIndex = Integer.valueOf(removedSeeks[i]);
       Seek seek = (Seek) seeks.get(seekIndex);
       if (seek == null) // Happens if the seek is one we didn't fire an event for,
       continue; // for example if we don't support the variant.
@@ -1921,9 +1921,9 @@ public class JinFreechessConnection extends FreechessConnection
       Player userPlayer = gameData.game.getUserPlayer();
       Player player = toUser ? userPlayer.getOpponent() : userPlayer;
 
-      offerIndicesToGameData.put(new Integer(offerIndex), gameData);
+      offerIndicesToGameData.put(Integer.valueOf(offerIndex), gameData);
       gameData.indicesToTakebackOffers.put(
-          new Integer(offerIndex), new Pair(player, new Integer(takebackCount)));
+          Integer.valueOf(offerIndex), new Pair(player, Integer.valueOf(takebackCount)));
 
       updateTakebackOffer(gameData, player, takebackCount);
     } catch (NoSuchGameException e) {
@@ -1977,8 +1977,8 @@ public class JinFreechessConnection extends FreechessConnection
       Player userPlayer = gameData.game.getUserPlayer();
       Player player = toUser ? userPlayer.getOpponent() : userPlayer;
 
-      offerIndicesToGameData.put(new Integer(offerIndex), gameData);
-      gameData.indicesToOffers.put(new Integer(offerIndex), new Pair(player, new Integer(offerId)));
+      offerIndicesToGameData.put(Integer.valueOf(offerIndex), gameData);
+      gameData.indicesToOffers.put(Integer.valueOf(offerIndex), new Pair(player, Integer.valueOf(offerId)));
 
       updateOffers(gameData, offerId, player, true);
     } catch (NoSuchGameException e) {
@@ -1993,18 +1993,18 @@ public class JinFreechessConnection extends FreechessConnection
     super.processOfferRemoved(offerIndex);
 
     InternalGameData gameData =
-        (InternalGameData) offerIndicesToGameData.remove(new Integer(offerIndex));
+        (InternalGameData) offerIndicesToGameData.remove(Integer.valueOf(offerIndex));
 
     if (gameData != null) {
       // Check regular offers
-      Pair offer = (Pair) gameData.indicesToOffers.remove(new Integer(offerIndex));
+      Pair offer = (Pair) gameData.indicesToOffers.remove(Integer.valueOf(offerIndex));
       if (offer != null) {
         Player player = (Player) offer.getFirst();
         int offerId = ((Integer) offer.getSecond()).intValue();
         updateOffers(gameData, offerId, player, false);
       } else {
         // Check takeback offers
-        offer = (Pair) gameData.indicesToTakebackOffers.remove(new Integer(offerIndex));
+        offer = (Pair) gameData.indicesToTakebackOffers.remove(Integer.valueOf(offerIndex));
         if (offer != null) {
           Player player = (Player) offer.getFirst();
           updateTakebackOffer(gameData, player, 0);

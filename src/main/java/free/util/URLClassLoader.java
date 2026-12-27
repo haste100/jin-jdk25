@@ -60,7 +60,7 @@ public class URLClassLoader extends ChildClassLoader {
   @Override
   protected InputStream getResourceAsStreamImpl(String name) {
     try {
-      URL resourceURL = new URL(url, name);
+      URL resourceURL = free.util.IOUtilities.resolveURL(url, name);
       return resourceURL.openStream();
     } catch (IOException e) {
       return null;
@@ -73,7 +73,7 @@ public class URLClassLoader extends ChildClassLoader {
   @Override
   protected URL getResourceImpl(String name) {
     try {
-      return new URL(url, name);
+      return free.util.IOUtilities.resolveURL(url, name);
     } catch (MalformedURLException e) {
       return null;
     }

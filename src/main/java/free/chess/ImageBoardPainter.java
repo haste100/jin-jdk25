@@ -61,7 +61,7 @@ public final class ImageBoardPainter implements ResourceBoardPainter {
     if (delegate != null)
       throw new IllegalStateException("This ImageBoardPainter has already been loaded");
 
-    URL defURL = new URL(url, "definition");
+    URL defURL = free.util.IOUtilities.resolveURL(url, "definition");
 
     Properties def = IOUtilities.loadProperties(defURL, true);
     if (def == null) def = new Properties();

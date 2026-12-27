@@ -320,7 +320,7 @@ public class IcsCustomConsolesPrefsPanel extends CustomConsolesPrefsPanel {
     String[] channelNumbers = TextUtilities.getTokens(channelsString, ", ");
     for (int i = 0; i < channelNumbers.length; i++) {
       try {
-        channels.add(allChannels.get(new Integer(channelNumbers[i].trim())));
+        channels.add(allChannels.get(Integer.valueOf(channelNumbers[i].trim())));
       } catch (NumberFormatException e) {
         I18n i18n = I18n.get(IcsCustomConsolesPrefsPanel.class);
         throw new BadChangesException(

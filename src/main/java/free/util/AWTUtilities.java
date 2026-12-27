@@ -111,7 +111,7 @@ public class AWTUtilities {
         e.printStackTrace();
       }
       return null;
-    } else return Toolkit.getDefaultToolkit().getFontList();
+    } else return java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();
   }
 
   /**
@@ -151,7 +151,7 @@ public class AWTUtilities {
         Class frameClass = Class.forName("java.awt.Frame");
         Method setExtendedStateMethod =
             frameClass.getMethod("setExtendedState", new Class[] {int.class});
-        setExtendedStateMethod.invoke(frame, new Object[] {new Integer(state)});
+        setExtendedStateMethod.invoke(frame, new Object[] {Integer.valueOf(state)});
       } catch (ClassNotFoundException e) {
         e.printStackTrace();
       } catch (NoSuchMethodException e) {

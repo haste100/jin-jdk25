@@ -266,7 +266,7 @@ public class LicensePanel extends DialogPanel {
     add(new JSeparator());
     add(Box.createVerticalStrut(10));
 
-    if (new Boolean(Jin.getAppProperty("usesBeanshell", "false")).booleanValue()) {
+    if (Boolean.valueOf(Jin.getAppProperty("usesBeanshell", "false")).booleanValue()) {
       JPanel beanshellPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
       beanshellPanel.add(
           new JLabel("<html>" + i18n.getFormattedString("uses.text", appName) + "&nbsp;</html>"));
@@ -301,7 +301,7 @@ public class LicensePanel extends DialogPanel {
     add(swingLayoutPanel);
     add(Box.createVerticalStrut(5));
 
-    if (new Boolean(Jin.getAppProperty("includesXBoardPieceSet", "false")).booleanValue()) {
+    if (Boolean.valueOf(Jin.getAppProperty("includesXBoardPieceSet", "false")).booleanValue()) {
       JPanel xboardPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
       xboardPanel.add(
           new JLabel(

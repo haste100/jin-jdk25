@@ -307,7 +307,7 @@ public class BoardPanel extends FixedJPanel
     } else {
       KeyStroke fullscreenKeyStroke =
           KeyStroke.getKeyStroke(
-              KeyEvent.VK_ENTER, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask());
+              KeyEvent.VK_ENTER, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
       contentPanel.registerKeyboardAction(
           new ActionListener() {
             @Override
@@ -556,7 +556,7 @@ public class BoardPanel extends FixedJPanel
 
     contentPanel.registerKeyboardAction(
         escapeListener,
-        KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, InputEvent.BUTTON1_MASK),
+        KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, InputEvent.BUTTON1_DOWN_MASK),
         JComponent.WHEN_IN_FOCUSED_WINDOW);
     contentPanel.registerKeyboardAction(
         escapeListener,

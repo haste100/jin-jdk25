@@ -131,7 +131,7 @@ public class ServerChoicePanel extends DialogPanel {
         new MouseAdapter() {
           @Override
           public void mouseClicked(MouseEvent evt) {
-            if ((evt.getClickCount() == 2) && (evt.getModifiers() == InputEvent.BUTTON1_MASK)) {
+            if ((evt.getClickCount() == 2) && javax.swing.SwingUtilities.isLeftMouseButton(evt)) {
               Object result = list.getSelectedValue();
               if (result != null) close(result);
             }

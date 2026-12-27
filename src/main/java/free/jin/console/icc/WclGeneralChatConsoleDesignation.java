@@ -30,7 +30,7 @@ public class WclGeneralChatConsoleDesignation extends IcsGeneralChatConsoleDesig
   /**
    * Channel 250 id.
    */
-  private static final Integer LOBBY_ID = new Integer(250);
+  private static final Integer LOBBY_ID = Integer.valueOf(250);
 
   /**
    * Creates a new <code>WclGeneralChatConsoleDesignation</code>.

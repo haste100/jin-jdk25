@@ -103,7 +103,7 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
     if (isWcl()) return new WclGeneralChatConsoleDesignation(getConn(), getEncoding(), isCloseable);
     else return new IccGeneralChatConsoleDesignation(getConn(), getEncoding(), isCloseable);
     //    if (isWcl()){
-    //      Channel lobby = (Channel)getChannels().get(new Integer(250));
+    //      Channel lobby = (Channel)getChannels().get(Integer.valueOf(250));
     //      return new IcsChannelConsoleDesignation(getConn(), lobby, getEncoding(), isCloseable);
     //    }
     //    else
@@ -159,7 +159,7 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
     int[] channelsOrder = (int[]) getPrefs().lookup("channels.order." + getServer().getId());
     final Map channelsOrderMap = new HashMap();
     for (int i = 0; i < channelsOrder.length; i++)
-      channelsOrderMap.put(new Integer(channelsOrder[i]), new Integer(i));
+      channelsOrderMap.put(Integer.valueOf(channelsOrder[i]), Integer.valueOf(i));
 
     Comparator channelsComparator =
         new Comparator() {
@@ -187,10 +187,10 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
     if (isWcl) {
       for (int i = 0; i < WCL_CHANNELS.length; i++) {
         int channelNumber = WCL_CHANNELS[i];
-        channels.put(new Integer(channelNumber), new WclChannel(channelNumber));
+        channels.put(Integer.valueOf(channelNumber), new WclChannel(channelNumber));
       }
     } else {
-      for (int i = 0; i < 400; i++) channels.put(new Integer(i), new IccChannel(i));
+      for (int i = 0; i < 400; i++) channels.put(Integer.valueOf(i), new IccChannel(i));
     }
 
     return channels;

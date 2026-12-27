@@ -82,7 +82,7 @@ public class UpgradeManager {
       String urlString = Jin.getAppProperty("app.latestVersionDataURL", null);
       if (urlString == null) return;
 
-      Properties props = IOUtilities.loadProperties(new URL(urlString), false);
+      Properties props = IOUtilities.loadProperties(java.net.URI.create(urlString).toURL(), false);
 
       Preferences prefs = Jin.getInstance().getPrefs();
       prefs.setString("latestVersion", props.getProperty("version"));

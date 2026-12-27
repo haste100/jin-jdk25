@@ -105,10 +105,8 @@ public class Session {
       JinAction action;
 
       try {
-        action = (JinAction) actionClass.newInstance();
-      } catch (InstantiationException e) {
-        throw new PluginStartException(e, "Unable to instantiate " + actionClass);
-      } catch (IllegalAccessException e) {
+        action = (JinAction) actionClass.getDeclaredConstructor().newInstance();
+      } catch (ReflectiveOperationException e) {
         throw new PluginStartException(e, "Unable to instantiate " + actionClass);
       }
 
@@ -138,10 +136,8 @@ public class Session {
     for (int i = 0; i < plugins.length; i++) {
       Class pluginClass = pluginsInfo.get(i).getPluginClass();
       try {
-        plugins[i] = (Plugin) pluginClass.newInstance();
-      } catch (InstantiationException e) {
-        throw new PluginStartException(e, "Unable to instantiate " + pluginClass);
-      } catch (IllegalAccessException e) {
+        plugins[i] = (Plugin) pluginClass.getDeclaredConstructor().newInstance();
+      } catch (ReflectiveOperationException e) {
         throw new PluginStartException(e, "Unable to instantiate " + pluginClass);
       }
     }

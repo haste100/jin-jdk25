@@ -173,7 +173,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     if (pieceImages != null)
       throw new IllegalStateException("This ImagePiecePainter has already been loaded");
 
-    URL defURL = new URL(baseUrl, "definition");
+    URL defURL = free.util.IOUtilities.resolveURL(baseUrl, "definition");
     Properties def = IOUtilities.loadProperties(defURL, true);
     if (def == null) throw new IOException("Unable to load " + defURL);
 
@@ -209,7 +209,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
       Map shaded = new HashMap(15);
 
       for (int j = 0; j < pieces.length; j++) {
-        URL imageUrl = new URL(baseUrl, size + "/" + pieceNames[j] + "." + ext);
+        URL imageUrl = free.util.IOUtilities.resolveURL(baseUrl, size + "/" + pieceNames[j] + "." + ext);
         normal.put(pieces[j], imageUrl);
         shaded.put(pieces[j], imageUrl);
       }
@@ -248,7 +248,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     return images;
     else {
       ImageDataReceiver receiver =
-          (ImageDataReceiver) imageDataReceivers.get(new Integer(imageSize));
+          (ImageDataReceiver) imageDataReceivers.get(Integer.valueOf(imageSize));
       if (receiver != null) { // We're already loading the images
         receiver.addComponentToRepaint(target);
         return null;
@@ -269,7 +269,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
       receiver =
           new ImageDataReceiver(
               asyncImageLoad ? target : null, imageSize, normalImages, shadedImages);
-      imageDataReceivers.put(new Integer(imageSize), receiver);
+      imageDataReceivers.put(Integer.valueOf(imageSize), receiver);
 
       if (asyncImageLoad) {
         IOUtilities.loadAsynchronously(urls, pieces, receiver, true);
@@ -398,7 +398,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
           shadedImages.put(pieces[i], shadedImage);
         }
 
-        imageDataReceivers.remove(new Integer(imageSize));
+        imageDataReceivers.remove(Integer.valueOf(imageSize));
 
         for (Iterator i = componentsToRepaint.iterator(); i.hasNext(); ) {
           Component component = (Component) i.next();

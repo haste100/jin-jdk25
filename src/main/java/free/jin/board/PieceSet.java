@@ -79,7 +79,7 @@ public final class PieceSet implements Resource, Comparable {
    */
   @Override
   public boolean load(URL url, Plugin plugin) throws IOException {
-    Properties definition = IOUtilities.loadProperties(new URL(url, "definition"), true);
+    Properties definition = IOUtilities.loadProperties(free.util.IOUtilities.resolveURL(url, "definition"), true);
 
     String minJavaVer = definition.getProperty("minJavaVersion");
     if ((minJavaVer != null) && !PlatformUtils.isJavaBetterThan(minJavaVer)) return false;
@@ -120,10 +120,8 @@ public final class PieceSet implements Resource, Comparable {
       throw new IOException("Unable to load piece painter class: " + classname);
 
     try {
-      piecePainter = (PiecePainter) piecePainterClass.newInstance();
-    } catch (InstantiationException e) {
-      e.printStackTrace();
-    } catch (IllegalAccessException e) {
+      piecePainter = (PiecePainter) piecePainterClass.getDeclaredConstructor().newInstance();
+    } catch (ReflectiveOperationException e) {
       e.printStackTrace();
     }
 

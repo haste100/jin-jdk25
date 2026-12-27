@@ -175,7 +175,7 @@ public class FontSelectorPanel extends JPanel {
     fontNamesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
     Integer[] fontSizesInts = new Integer[fontSizes.length];
-    for (int i = 0; i < fontSizes.length; i++) fontSizesInts[i] = new Integer(fontSizes[i]);
+    for (int i = 0; i < fontSizes.length; i++) fontSizesInts[i] = Integer.valueOf(fontSizes[i]);
     fontSizesList = new JList(fontSizesInts);
     fontSizesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
@@ -352,7 +352,7 @@ public class FontSelectorPanel extends JPanel {
     if (italicOption != null) italicOption.setValue(font.isItalic());
 
     fontNamesList.setSelectedValue(font.getFamily(), true);
-    fontSizesList.setSelectedValue(new Integer(font.getSize()), true);
+    fontSizesList.setSelectedValue(Integer.valueOf(font.getSize()), true);
 
     fireStateChanged();
   }

@@ -66,14 +66,14 @@ public class Struct {
    * Sets an integer property.
    */
   protected final void setIntegerProperty(String propertyName, int propertyValue) {
-    setProperty(propertyName, new Integer(propertyValue));
+    setProperty(propertyName, Integer.valueOf(propertyValue));
   }
 
   /**
    * Sets a character property.
    */
   protected final void setCharProperty(String propertyName, char propertyValue) {
-    setProperty(propertyName, new Character(propertyValue));
+    setProperty(propertyName, Character.valueOf(propertyValue));
   }
 
   /**

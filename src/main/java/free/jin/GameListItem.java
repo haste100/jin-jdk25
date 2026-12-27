@@ -75,18 +75,18 @@ public abstract class GameListItem {
       String ratingCategoryName,
       String eco) {
 
-    setProperty("Index", new Integer(index));
+    setProperty("Index", Integer.valueOf(index));
     setProperty("GameID", gameID);
     setProperty("DateString", dateString);
     setProperty("TimeString", timeString);
     setProperty("WhiteName", whiteName);
     setProperty("BlackName", blackName);
-    setProperty("WhiteTime", new Integer(whiteTime));
-    setProperty("WhiteInc", new Integer(whiteInc));
-    setProperty("BlackTime", new Integer(blackTime));
-    setProperty("BlackInc", new Integer(blackInc));
-    setProperty("WhiteRating", new Integer(whiteRating));
-    setProperty("BlackRating", new Integer(blackRating));
+    setProperty("WhiteTime", Integer.valueOf(whiteTime));
+    setProperty("WhiteInc", Integer.valueOf(whiteInc));
+    setProperty("BlackTime", Integer.valueOf(blackTime));
+    setProperty("BlackInc", Integer.valueOf(blackInc));
+    setProperty("WhiteRating", Integer.valueOf(whiteRating));
+    setProperty("BlackRating", Integer.valueOf(blackRating));
     setProperty("IsRated", isRated ? Boolean.TRUE : Boolean.FALSE);
     setProperty("VariantName", variantName);
     setProperty("RatingCategoryName", ratingCategoryName);

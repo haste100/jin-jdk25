@@ -30,7 +30,7 @@ public class GraphicsUtilities {
    * Returns the <code>FontMetrics</code> for the specified <code>Font</code>.
    */
   public static FontMetrics getFontMetrics(Font font) {
-    return Toolkit.getDefaultToolkit().getFontMetrics(font); // DEPRECATED
+    return new java.awt.Canvas().getFontMetrics(font);
   }
 
   /**

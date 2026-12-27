@@ -36,7 +36,6 @@ import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InterruptedIOException;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Properties;
 import java.util.StringTokenizer;
@@ -68,7 +67,7 @@ public class BrowserControl {
   public static boolean displayURL(String url) {
     try {
       if (Desktop.isDesktopSupported()) {
-        Desktop.getDesktop().browse(new URL(url).toURI());
+        Desktop.getDesktop().browse(java.net.URI.create(url));
         return true;
       } else if (PlatformUtils.isWindows()) {
         if (url.endsWith(".html") || url.endsWith(".htm")) {
@@ -79,8 +78,7 @@ public class BrowserControl {
           int lastChar = url.charAt(url.length() - 1);
           url = url.substring(0, url.length() - 1) + "%" + Integer.toHexString(lastChar);
         }
-        String cmd = "rundll32 url.dll,FileProtocolHandler " + url;
-        Runtime.getRuntime().exec(cmd);
+        new ProcessBuilder("rundll32", "url.dll,FileProtocolHandler", url).start();
       } else if (PlatformUtils.isMacOSX()) {
         String[] commandLine = new String[] {"open", url};
         Runtime.getRuntime().exec(commandLine);
@@ -92,7 +90,7 @@ public class BrowserControl {
           if (environment == null) {
             environment = new Properties();
             try {
-              Process env = Runtime.getRuntime().exec("env");
+              Process env = new ProcessBuilder("env").start();
               InputStream in = env.getInputStream();
               try {
                 environment.load(in);
@@ -125,9 +123,9 @@ public class BrowserControl {
         if (urlIndex != -1)
           commandline = browser.substring(0, urlIndex) + url + browser.substring(urlIndex + 2);
         else commandline = browser + " " + url;
-        Runtime.getRuntime().exec(commandline);
+        new ProcessBuilder(commandline.split("\\s+")).start();
       }
-    } catch (IOException | URISyntaxException e) {
+    } catch (IOException | IllegalArgumentException e) {
       return false;
     }
 
@@ -176,7 +174,7 @@ public class BrowserControl {
           if (environment == null) {
             try {
               environment = new Properties();
-              Process env = Runtime.getRuntime().exec("env");
+              Process env = new ProcessBuilder("env").start();
               environment.load(env.getInputStream());
             } catch (IOException e) {
             }
@@ -185,7 +183,7 @@ public class BrowserControl {
 
         String mailer = environment.getProperty("MAILER");
         if (mailer != null) {
-          Runtime.getRuntime().exec(mailer + " " + address);
+          new ProcessBuilder(mailer, address).start();
           return true;
         }
       }

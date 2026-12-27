@@ -223,8 +223,8 @@ public abstract class AbstractServer implements Server {
 
     String url = pattern.replaceAll("@PLAYERNAME@", user.getName());
     try {
-      return new URL(url);
-    } catch (MalformedURLException e) {
+      return java.net.URI.create(url).toURL();
+    } catch (MalformedURLException | IllegalArgumentException e) {
       e.printStackTrace();
       return null;
     }

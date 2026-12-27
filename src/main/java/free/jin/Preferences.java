@@ -171,7 +171,7 @@ public abstract class Preferences {
    * such preference exists.
    */
   public int getInt(String prefName, int defaultValue) {
-    return ((Integer) get(prefName, new Integer(defaultValue))).intValue();
+    return ((Integer) get(prefName, Integer.valueOf(defaultValue))).intValue();
   }
 
   /**
@@ -187,7 +187,7 @@ public abstract class Preferences {
    * preference exists.
    */
   public long getLong(String prefName, long defaultValue) {
-    return ((Long) get(prefName, new Long(defaultValue))).longValue();
+    return ((Long) get(prefName, Long.valueOf(defaultValue))).longValue();
   }
 
   /**
@@ -203,7 +203,7 @@ public abstract class Preferences {
    * preference exists.
    */
   public double getDouble(String prefName, double defaultValue) {
-    return ((Double) get(prefName, new Double(defaultValue))).doubleValue();
+    return ((Double) get(prefName, Double.valueOf(defaultValue))).doubleValue();
   }
 
   /**
@@ -321,21 +321,21 @@ public abstract class Preferences {
    * Sets the value of the specified integer preference.
    */
   public void setInt(String prefName, int prefValue) {
-    set(prefName, new Integer(prefValue));
+    set(prefName, Integer.valueOf(prefValue));
   }
 
   /**
    * Sets the value of the specified long preference.
    */
   public void setLong(String prefName, long prefValue) {
-    set(prefName, new Long(prefValue));
+    set(prefName, Long.valueOf(prefValue));
   }
 
   /**
    * Sets the value of the specified double preference.
    */
   public void setDouble(String prefName, double prefValue) {
-    set(prefName, new Double(prefValue));
+    set(prefName, Double.valueOf(prefValue));
   }
 
   /**
@@ -535,9 +535,9 @@ public abstract class Preferences {
    */
   private static Object parsePreference(String s) {
     if (s.startsWith("boolean;")) return Boolean.valueOf(s.substring("boolean;".length()));
-    else if (s.startsWith("integer;")) return new Integer(s.substring("integer;".length()));
-    else if (s.startsWith("long;")) return new Long(s.substring("long;".length()));
-    else if (s.startsWith("double;")) return new Double(s.substring("double;".length()));
+    else if (s.startsWith("integer;")) return Integer.valueOf(s.substring("integer;".length()));
+    else if (s.startsWith("long;")) return Long.valueOf(s.substring("long;".length()));
+    else if (s.startsWith("double;")) return Double.valueOf(s.substring("double;".length()));
     else if (s.startsWith("string;"))
       return StringParser.parseString(s.substring("string;".length()));
     else if (s.startsWith("intlist;"))

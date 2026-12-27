@@ -66,7 +66,7 @@ public class LibListItem extends GameListItem {
         eco);
 
     setProperty("EndExplanationString", endExplanationString);
-    setProperty("ResultStatus", new Integer(resultStatus));
+    setProperty("ResultStatus", Integer.valueOf(resultStatus));
     setProperty("Note", note);
   }
 

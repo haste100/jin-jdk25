@@ -65,7 +65,7 @@ public class SearchListItem extends GameListItem {
         eco);
 
     setProperty("EndExplanationString", endExplanationString);
-    setProperty("ResultStatus", new Integer(resultStatus));
+    setProperty("ResultStatus", Integer.valueOf(resultStatus));
   }
 
   /**

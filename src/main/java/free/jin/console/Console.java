@@ -223,12 +223,12 @@ public class Console extends JPanel implements KeyListener {
     this.inputComponent = createInputComponent();
 
     KeyStroke clearAccelerator =
-        KeyStroke.getKeyStroke(KeyEvent.VK_L, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask());
+        KeyStroke.getKeyStroke(KeyEvent.VK_L, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
     registerKeyboardAction(clearAction, clearAccelerator, WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
     clearAction.putValue(Action.ACCELERATOR_KEY, clearAccelerator);
 
     KeyStroke closeAccelerator =
-        KeyStroke.getKeyStroke(KeyEvent.VK_W, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask());
+        KeyStroke.getKeyStroke(KeyEvent.VK_W, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
     registerKeyboardAction(closeAction, closeAccelerator, WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
     closeAction.putValue(Action.ACCELERATOR_KEY, closeAccelerator);
 
@@ -446,7 +446,7 @@ public class Console extends JPanel implements KeyListener {
           protected void moveCaret(MouseEvent e) {
             Point pt = new Point(e.getX(), e.getY());
             Position.Bias[] biasRet = new Position.Bias[1];
-            int pos = textPane.getUI().viewToModel(textPane, pt, biasRet);
+            int pos = textPane.getUI().viewToModel2D(textPane, pt, biasRet);
             if (pos >= 0) {
               int maxPos = textPane.getDocument().getEndPosition().getOffset();
               if ((maxPos == pos + 1) && (pos > 0)) {
@@ -465,7 +465,7 @@ public class Console extends JPanel implements KeyListener {
           protected void positionCaret(MouseEvent e) {
             Point pt = new Point(e.getX(), e.getY());
             Position.Bias[] biasRet = new Position.Bias[1];
-            int pos = textPane.getUI().viewToModel(textPane, pt, biasRet);
+            int pos = textPane.getUI().viewToModel2D(textPane, pt, biasRet);
             if (pos >= 0) {
               int maxPos = textPane.getDocument().getEndPosition().getOffset();
               if ((maxPos == pos + 1) && (pos > 0)) {
@@ -522,7 +522,7 @@ public class Console extends JPanel implements KeyListener {
       Point viewPosition = getViewPosition();
       Point viewCoords =
           new Point(viewportSize.width + viewPosition.x, viewportSize.height + viewPosition.y);
-      int lastVisibleIndex = view.viewToModel(viewCoords);
+      int lastVisibleIndex = view.viewToModel2D(viewCoords);
 
       super.reshape(x, y, width, height);
 
@@ -535,7 +535,8 @@ public class Console extends JPanel implements KeyListener {
 
       try {
         Dimension newViewportSize = getExtentSize();
-        Rectangle lastVisibleIndexPosition = view.modelToView(lastVisibleIndex);
+        java.awt.geom.Rectangle2D r2d = view.modelToView2D(lastVisibleIndex);
+        Rectangle lastVisibleIndexPosition = r2d == null ? null : r2d.getBounds();
         if (lastVisibleIndexPosition != null) {
           setViewPosition(
               new Point(
@@ -754,7 +755,8 @@ public class Console extends JPanel implements KeyListener {
         if (numAddToOutputCalls == curNumCalls) {
           try {
             int lastOffset = outputComponent.getDocument().getEndPosition().getOffset();
-            Rectangle lastCharRect = outputComponent.modelToView(lastOffset - 1);
+            java.awt.geom.Rectangle2D lastCharR2d = outputComponent.modelToView2D(lastOffset - 1);
+            Rectangle lastCharRect = lastCharR2d == null ? null : lastCharR2d.getBounds();
             if (lastCharRect != null) outputComponent.scrollRectToVisible(lastCharRect);
           } catch (BadLocationException e) {
             e.printStackTrace();
@@ -1062,7 +1064,7 @@ public class Console extends JPanel implements KeyListener {
     if (attributes != null) return attributes;
 
     String fontFamily = (String) prefs.lookup("font-family." + textType, "Monospaced");
-    Integer fontSize = (Integer) prefs.lookup("font-size." + textType, new Integer(14));
+    Integer fontSize = (Integer) prefs.lookup("font-size." + textType, Integer.valueOf(14));
     Boolean bold = (Boolean) prefs.lookup("font-bold." + textType, Boolean.FALSE);
     Boolean italic = (Boolean) prefs.lookup("font-italic." + textType, Boolean.FALSE);
     Boolean underline = (Boolean) prefs.lookup("font-underlined." + textType, Boolean.FALSE);
@@ -1099,7 +1101,7 @@ public class Console extends JPanel implements KeyListener {
         Rectangle viewRect = outputScrollPane.getViewport().getViewRect();
         int value = vscrollbar.getValue();
 
-        if (evt.getModifiers() == 0) {
+        if (evt.getModifiersEx() == 0) {
           switch (keyCode) {
             case KeyEvent.VK_PAGE_UP: // Page Up
               vscrollbar.setValue(

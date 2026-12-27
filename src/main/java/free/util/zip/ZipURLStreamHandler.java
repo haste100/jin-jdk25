@@ -54,6 +54,12 @@ public class ZipURLStreamHandler extends URLStreamHandler {
   @Override
   protected void parseURL(URL url, String spec, int start, int limit) {
     String urlFile = url.getFile();
+    if (urlFile == null) {
+      String raw = spec.substring(start, limit);
+      if (raw.startsWith("/")) raw = raw.substring(1);
+      setURL(url, url.getProtocol(), "", -1, null, null, raw, null, null);
+      return;
+    }
     int barIndex = urlFile.indexOf("|");
 
     String fileName = barIndex == -1 ? urlFile : urlFile.substring(0, barIndex);
@@ -62,7 +68,7 @@ public class ZipURLStreamHandler extends URLStreamHandler {
     int lastSlashIndex = entryName.lastIndexOf("/");
     String newEntryName = entryName.substring(0, lastSlashIndex + 1) + spec.substring(start, limit);
 
-    setURL(url, url.getProtocol(), "", -1, fileName + "|" + newEntryName, null);
+    setURL(url, url.getProtocol(), "", -1, null, null, fileName + "|" + newEntryName, null, null);
   }
 
   /**
@@ -85,8 +91,16 @@ public class ZipURLStreamHandler extends URLStreamHandler {
    */
   public static URL createURL(String protocol, String fileName, String entryName) {
     try {
-      return new URL(protocol, "", -1, fileName + "|" + entryName);
-    } catch (MalformedURLException e) {
+      String encoded = java.net.URLEncoder.encode(fileName + "|" + entryName, java.nio.charset.StandardCharsets.UTF_8)
+          .replace("%2F", "/").replace("+", "%20");
+      URL rawUrl = URL.of(java.net.URI.create(protocol + ":///" + encoded), new ZipURLStreamHandler());
+      return URL.of(java.net.URI.create(protocol + ":///"), new ZipURLStreamHandler() {
+        @Override
+        protected void parseURL(URL u, String spec, int start, int limit) {
+          setURL(u, protocol, "", -1, null, null, fileName + "|" + entryName, null, null);
+        }
+      });
+    } catch (Exception e) {
       e.printStackTrace();
       return null;
     }

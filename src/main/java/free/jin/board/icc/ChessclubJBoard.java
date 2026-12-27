@@ -78,7 +78,7 @@ public class ChessclubJBoard extends JinBoard {
     if (!isEnabled()) return;
 
     // Only take into account the right mouse button
-    if ((evt.getModifiers() & InputEvent.BUTTON3_MASK) != InputEvent.BUTTON3_MASK) return;
+    if (!javax.swing.SwingUtilities.isRightMouseButton(evt)) return;
 
     if (!isArrowCircleEnabled()) return;
 
@@ -111,7 +111,7 @@ public class ChessclubJBoard extends JinBoard {
     if (!isEnabled()) return;
 
     // Only take into account the right mouse button
-    if ((evt.getModifiers() & InputEvent.BUTTON3_MASK) != InputEvent.BUTTON3_MASK) return;
+    if (!javax.swing.SwingUtilities.isRightMouseButton(evt)) return;
 
     if (!isArrowCircleEnabled()) return;
 

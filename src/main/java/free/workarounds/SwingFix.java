@@ -47,7 +47,7 @@ public class SwingFix {
     String copyAction = DefaultEditorKit.copyAction;
     String pasteAction = DefaultEditorKit.pasteAction;
 
-    int mask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMask();
+    int mask = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
 
     JTextComponent.KeyBinding cut =
         new JTextComponent.KeyBinding(KeyStroke.getKeyStroke(KeyEvent.VK_CUT, 0), cutAction);

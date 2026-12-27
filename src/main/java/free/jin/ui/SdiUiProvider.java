@@ -206,7 +206,7 @@ public class SdiUiProvider extends AbstractUiProvider {
           };
       KeyStroke closeKeyStroke =
           KeyStroke.getKeyStroke(
-              KeyEvent.VK_W, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask());
+              KeyEvent.VK_W, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx());
       rootPane.registerKeyboardAction(closer, closeKeyStroke, JComponent.WHEN_IN_FOCUSED_WINDOW);
     }
 

@@ -130,7 +130,7 @@ public class FreechessConsoleManager extends IcsConsoleManager {
   protected SortedMap createChannels() {
     SortedMap channels = new TreeMap();
 
-    for (int i = 0; i < 256; i++) channels.put(new Integer(i), new FicsChannel(i));
+    for (int i = 0; i < 256; i++) channels.put(Integer.valueOf(i), new FicsChannel(i));
 
     return channels;
   }

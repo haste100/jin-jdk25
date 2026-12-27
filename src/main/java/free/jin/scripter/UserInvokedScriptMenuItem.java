@@ -259,10 +259,10 @@ class UserInvokedScriptMenuItem extends JMenuItem implements ActionListener {
 
                 Object value;
                 try {
-                  if ("Integer".equals(type)) value = new Integer(valueString);
+                  if ("Integer".equals(type)) value = Integer.valueOf(valueString);
                   else if ("String".equals(type)) value = valueString;
                   else if ("Boolean".equals(type)) value = Boolean.valueOf(valueString);
-                  else if ("Real".equals(type)) value = new Double(valueString);
+                  else if ("Real".equals(type)) value = Double.valueOf(valueString);
                   else throw new IllegalStateException("Unknown variable type: " + type);
                 } catch (IllegalArgumentException e) {
                   OptionPanel.error(

@@ -199,7 +199,7 @@ public class Jin {
         getPrefs().getString("uiProvider.classname", defaultUiProviderClassname);
 
     try {
-      return (UIProvider) Class.forName(uiProviderClassname).newInstance();
+      return (UIProvider) Class.forName(uiProviderClassname).getDeclaredConstructor().newInstance();
     } catch (Exception e) {
       e.printStackTrace();
       throw new IllegalStateException("Unable to instantiate UIProvider");

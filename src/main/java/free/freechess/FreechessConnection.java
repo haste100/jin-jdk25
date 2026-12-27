@@ -119,8 +119,8 @@ public class FreechessConnection extends Connection {
    */
   public void filterLine(String line) {
     Integer currentValue = (Integer) linesToFilter.get(line);
-    if (currentValue == null) linesToFilter.put(line, new Integer(1));
-    else linesToFilter.put(line, new Integer(currentValue.intValue() + 1));
+    if (currentValue == null) linesToFilter.put(line, Integer.valueOf(1));
+    else linesToFilter.put(line, Integer.valueOf(currentValue.intValue() + 1));
   }
 
   /**
@@ -445,7 +445,7 @@ public class FreechessConnection extends Connection {
     Integer filterCount = (Integer) linesToFilter.get(line);
     if (filterCount == null) processLine(line);
     else if (filterCount.intValue() == 1) linesToFilter.remove(line);
-    else linesToFilter.put(line, new Integer(filterCount.intValue() - 1));
+    else linesToFilter.put(line, Integer.valueOf(filterCount.intValue() - 1));
   }
 
   /**

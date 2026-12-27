@@ -115,14 +115,14 @@ public class BoardImageBoardPainter implements ResourceBoardPainter {
     if (boardImageUrl != null)
       throw new IllegalStateException("This BoardImageBoardPainter has already been loaded");
 
-    URL defURL = new URL(url, "definition");
+    URL defURL = free.util.IOUtilities.resolveURL(url, "definition");
 
     Properties def = IOUtilities.loadProperties(defURL, true);
     if (def == null) def = new Properties();
 
     String ext = def.getProperty("ext", "gif");
 
-    boardImageUrl = new URL(url, "board." + ext);
+    boardImageUrl = free.util.IOUtilities.resolveURL(url, "board." + ext);
   }
 
   /**

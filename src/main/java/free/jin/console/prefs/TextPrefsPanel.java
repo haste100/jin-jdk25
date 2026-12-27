@@ -166,7 +166,7 @@ public class TextPrefsPanel extends PreferencesPanel {
       String category = categoriesToUpdate[i];
 
       setProperty(category, "font-family", font.getFamily());
-      setProperty(category, "font-size", new Integer(font.getSize()));
+      setProperty(category, "font-size", Integer.valueOf(font.getSize()));
       setProperty(category, "font-bold", font.isBold() ? Boolean.TRUE : Boolean.FALSE);
       setProperty(category, "font-italic", font.isItalic() ? Boolean.TRUE : Boolean.FALSE);
       setProperty(category, "foreground", foreground);
@@ -404,7 +404,7 @@ public class TextPrefsPanel extends PreferencesPanel {
   protected Font getCategoryFont(String categoryName) {
     String fontFamily = (String) prefs.lookup("font-family." + categoryName, "Monospaced");
     int fontSize =
-        ((Integer) prefs.lookup("font-size." + categoryName, new Integer(14))).intValue();
+        ((Integer) prefs.lookup("font-size." + categoryName, Integer.valueOf(14))).intValue();
     int fontStyle = 0;
     if (((Boolean) prefs.lookup("font-bold." + categoryName, Boolean.FALSE)).booleanValue())
       fontStyle |= Font.BOLD;

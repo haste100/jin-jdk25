@@ -85,7 +85,7 @@ public abstract class IcsConsoleManager extends ConsoleManager {
     List channels = new LinkedList();
     int[] channelNumbers = (int[]) channelsPrefsValue;
     for (int i = 0; i < channelNumbers.length; i++)
-      channels.add(allChannels.get(new Integer(channelNumbers[i])));
+      channels.add(allChannels.get(Integer.valueOf(channelNumbers[i])));
 
     return channels;
   }

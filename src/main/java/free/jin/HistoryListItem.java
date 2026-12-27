@@ -68,7 +68,7 @@ public class HistoryListItem extends GameListItem {
         eco);
 
     setProperty("EndExplanationString", endExplanationString);
-    setProperty("ResultStatus", new Integer(resultStatus));
+    setProperty("ResultStatus", Integer.valueOf(resultStatus));
     setProperty("Player", player);
   }
 

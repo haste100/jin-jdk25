@@ -174,7 +174,7 @@ public class ScripterPreferencesPanel extends PreferencesPanel {
         new MouseAdapter() {
           @Override
           public void mouseClicked(MouseEvent evt) {
-            if ((evt.getClickCount() == 2) && (evt.getModifiers() == InputEvent.BUTTON1_MASK)) {
+            if ((evt.getClickCount() == 2) && javax.swing.SwingUtilities.isLeftMouseButton(evt)) {
               int selectedIndex = list.getSelectedIndex();
               if (selectedIndex != -1)
                 editScript((Script) scriptsListModel.getElementAt(selectedIndex));
@@ -385,7 +385,7 @@ public class ScripterPreferencesPanel extends PreferencesPanel {
           new FixedJTextArea() {
 
             @Override
-            public boolean isFocusTraversable() {
+            public boolean isFocusable() {
               return false;
             }
 

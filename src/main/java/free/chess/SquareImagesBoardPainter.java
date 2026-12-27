@@ -171,14 +171,14 @@ public class SquareImagesBoardPainter implements ResourceBoardPainter {
     if (lightImageUrl != null)
       throw new IllegalStateException("This SquareImagesBoardPainter has already been loaded");
 
-    URL defURL = new URL(url, "definition");
+    URL defURL = free.util.IOUtilities.resolveURL(url, "definition");
 
     Properties def = IOUtilities.loadProperties(defURL, true);
     if (def == null) def = new Properties();
 
     if (def.getProperty("scaleSquares") != null) // Backward compatibility
     mode =
-          new Boolean(def.getProperty("scaleSquares", "false")).booleanValue()
+          Boolean.valueOf(def.getProperty("scaleSquares", "false")).booleanValue()
               ? SCALE_MODE
               : SLICE_MODE;
     else {
@@ -187,8 +187,8 @@ public class SquareImagesBoardPainter implements ResourceBoardPainter {
     }
 
     String ext = def.getProperty("ext", "gif");
-    lightImageUrl = new URL(url, "light." + ext);
-    darkImageUrl = new URL(url, "dark." + ext);
+    lightImageUrl = free.util.IOUtilities.resolveURL(url, "light." + ext);
+    darkImageUrl = free.util.IOUtilities.resolveURL(url, "dark." + ext);
   }
 
   /**

@@ -851,7 +851,7 @@ public class SoughtGraph extends JComponent {
       setCursor(Cursor.getDefaultCursor());
     }
     if ((evt.getID() == MouseEvent.MOUSE_CLICKED)
-        && (evt.getModifiers() == InputEvent.BUTTON1_MASK)) {
+        && javax.swing.SwingUtilities.isLeftMouseButton(evt)) {
       Seek pressedSeek = seekAtLocation(evt.getX(), evt.getY());
       if (pressedSeek != null) fireSeekSelectionEvent(new SeekSelectionEvent(this, pressedSeek));
     }

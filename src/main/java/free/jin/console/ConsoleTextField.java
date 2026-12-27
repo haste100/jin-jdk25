@@ -235,17 +235,17 @@ public class ConsoleTextField extends FixedJTextField {
       switch (evt.getKeyCode()) {
         case KeyEvent.VK_ENTER:
           ActionEvent actionEvent =
-              new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "send", evt.getModifiers());
+              new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "send", evt.getModifiersEx());
           sendAction.actionPerformed(actionEvent);
         case KeyEvent.VK_ESCAPE:
-          if (evt.getModifiers() == 0) {
+          if (evt.getModifiersEx() == 0) {
             typedInString = "";
             setText("");
             currentHistoryIndex = -1;
           }
           break;
         case KeyEvent.VK_UP:
-          if (evt.getModifiers() == 0) {
+          if (evt.getModifiersEx() == 0) {
             if (currentHistoryIndex == -1) typedInString = getText();
 
             int newHistoryIndex = currentHistoryIndex;
@@ -266,7 +266,7 @@ public class ConsoleTextField extends FixedJTextField {
           }
           break;
         case KeyEvent.VK_DOWN:
-          if (evt.getModifiers() == 0) {
+          if (evt.getModifiersEx() == 0) {
             if (currentHistoryIndex == -1) {
               getToolkit().beep();
               break;

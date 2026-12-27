@@ -141,8 +141,8 @@ public class ChessclubScripter extends Scripter {
         {"tellType", "channel-tell"},
         {"sender", "AlexTheGreat"},
         {"title", "C"},
-        {"channel", new Integer(107)},
-        {"gameNumber", new Integer(100)}
+        {"channel", Integer.valueOf(107)},
+        {"gameNumber", Integer.valueOf(100)}
       };
     }
   }

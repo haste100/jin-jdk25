@@ -216,7 +216,7 @@ public class JinApplication implements JinContext {
    * preferences directory.
    */
   private JinApplication(Properties params, File prefsDir)
-      throws IOException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+      throws IOException, ReflectiveOperationException {
 
     this.params = params;
     this.prefsDir = prefsDir;
@@ -408,7 +408,7 @@ public class JinApplication implements JinContext {
       variant = "";
     }
 
-    return new Locale(language, country == null ? "" : country, variant == null ? "" : variant);
+    return Locale.of(language, country == null ? "" : country, variant == null ? "" : variant);
   }
 
   /**
@@ -422,12 +422,12 @@ public class JinApplication implements JinContext {
    * Loads the <code>Server</code> objects that implement support for the various servers.
    */
   private Set<Server> loadServers()
-      throws IOException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+      throws IOException, ReflectiveOperationException {
     Reflections reflections = new Reflections("free.jin");
     Set<Server> result = new HashSet<>();
     for (Class<? extends Server> serverClass : reflections.getSubTypesOf(Server.class)) {
       if (!Modifier.isAbstract(serverClass.getModifiers())) {
-        Server server = serverClass.newInstance();
+        Server server = serverClass.getDeclaredConstructor().newInstance();
         result.add(server);
         File guestDir =
             new File(
@@ -961,16 +961,13 @@ public class JinApplication implements JinContext {
       // We need to load it with the plugin's classloader because the
       // resource may be of a type which is a part of the plugin.
       Class resourceClass = plugin.getClass().getClassLoader().loadClass(classname);
-      Resource resource = (Resource) resourceClass.newInstance();
+      Resource resource = (Resource) resourceClass.getDeclaredConstructor().newInstance();
       if (resource.load(cl.getResource("/"), plugin)) return resource;
       else return null;
     } catch (ClassNotFoundException e) {
       e.printStackTrace();
       return null;
-    } catch (InstantiationException e) {
-      e.printStackTrace();
-      return null;
-    } catch (IllegalAccessException e) {
+    } catch (ReflectiveOperationException e) {
       e.printStackTrace();
       return null;
     }

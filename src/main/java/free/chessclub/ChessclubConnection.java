@@ -705,7 +705,7 @@ public class ChessclubConnection extends free.util.Connection {
    * unknown yet.
    */
   public String getRatingCategoryName(int index) {
-    return (String) ratingCategoryNames.get(new Integer(index));
+    return (String) ratingCategoryNames.get(Integer.valueOf(index));
   }
 
   /**
@@ -716,7 +716,7 @@ public class ChessclubConnection extends free.util.Connection {
    * yet.
    */
   public String getVariantName(int number) {
-    return (String) variantNames.get(new Integer(number));
+    return (String) variantNames.get(Integer.valueOf(number));
   }
 
   /**
@@ -768,11 +768,11 @@ public class ChessclubConnection extends free.util.Connection {
     else if (id == Datagram.DG_RATING_TYPE_KEY) {
       int index = datagram.getInteger(0);
       String name = datagram.getString(1);
-      ratingCategoryNames.put(new Integer(index), name);
+      ratingCategoryNames.put(Integer.valueOf(index), name);
     } else if (id == Datagram.DG_WILD_KEY) {
       int number = datagram.getInteger(0);
       String name = datagram.getString(1);
-      variantNames.put(new Integer(number), name);
+      variantNames.put(Integer.valueOf(number), name);
     } else if (id == Datagram.DG_SET2) {
       int dgType = datagram.getInteger(0);
       boolean state = datagram.getBoolean(1);

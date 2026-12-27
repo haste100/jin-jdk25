@@ -120,7 +120,7 @@ public class ConsoleTextPane extends FixedJTextPane {
     keymap.setResolveParent(null);
     keymap.addActionForKeyStroke(KeyStroke.getKeyStroke(KeyEvent.VK_COPY, 0), copyAction);
     keymap.addActionForKeyStroke(
-        KeyStroke.getKeyStroke(KeyEvent.VK_C, Toolkit.getDefaultToolkit().getMenuShortcutKeyMask()),
+        KeyStroke.getKeyStroke(KeyEvent.VK_C, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()),
         copyAction);
 
     enableEvents(AWTEvent.MOUSE_EVENT_MASK | AWTEvent.MOUSE_MOTION_EVENT_MASK);
@@ -190,7 +190,7 @@ public class ConsoleTextPane extends FixedJTextPane {
    * http://developer.java.sun.com/developer/bugParade/bugs/4138673.html for details.
    */
   @Override
-  public void reshape(int x, int y, int width, int height) {
+  public void setBounds(int x, int y, int width, int height) {
     if ((height > Short.MAX_VALUE) && SHOULD_USE_16_BIT_GRAPHICS_HACK) {
       try {
         // Remove lines until our preferred height is less than Short.MAX_VALUE
@@ -217,7 +217,7 @@ public class ConsoleTextPane extends FixedJTextPane {
         parent.validate();
         parent.doLayout();
       }
-    } else super.reshape(x, y, width, height);
+    } else super.setBounds(x, y, width, height);
   }
 
   /**
@@ -250,7 +250,7 @@ public class ConsoleTextPane extends FixedJTextPane {
     if ((selection == null)
         || (selection.length() == 0)
         || !isOverText(evt.getX(), evt.getY(), selectionStart, selectionEnd)) {
-      int pressedLocation = viewToModel(evt.getPoint());
+      int pressedLocation = viewToModel2D(evt.getPoint());
       if (pressedLocation == -1) return null;
 
       try {
@@ -472,7 +472,7 @@ public class ConsoleTextPane extends FixedJTextPane {
     // We want to handle events where clickCount >= 2 ourselves
     if (evt.getClickCount() < 2) super.processMouseEvent(evt);
 
-    int pressedLoc = viewToModel(evt.getPoint());
+    int pressedLoc = viewToModel2D(evt.getPoint());
 
     if (pressedLoc != -1) {
       try {
@@ -599,8 +599,10 @@ public class ConsoleTextPane extends FixedJTextPane {
   protected boolean isOverText(int x, int y, int startPos, int endPos) {
     Rectangle startCharRect, endCharRect;
     try {
-      startCharRect = modelToView(startPos);
-      endCharRect = modelToView(endPos);
+      java.awt.geom.Rectangle2D startR2d = modelToView2D(startPos);
+      startCharRect = startR2d == null ? null : startR2d.getBounds();
+      java.awt.geom.Rectangle2D endR2d = modelToView2D(endPos);
+      endCharRect = endR2d == null ? null : endR2d.getBounds();
     } catch (BadLocationException e) { // Shouldn't happen
       e.printStackTrace();
       return false;
@@ -617,7 +619,8 @@ public class ConsoleTextPane extends FixedJTextPane {
               int lineEnd = Utilities.getRowEnd(this, startPos);
               if (lineEnd == -1) return false;
 
-              Rectangle lineEndCharRect = modelToView(lineEnd);
+              java.awt.geom.Rectangle2D lineEndR2d = modelToView2D(lineEnd);
+              Rectangle lineEndCharRect = lineEndR2d == null ? null : lineEndR2d.getBounds();
               if (x <= lineEndCharRect.x + lineEndCharRect.width) return true;
             } catch (BadLocationException e) { // Shouldn't happen
               e.printStackTrace();

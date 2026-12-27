@@ -314,8 +314,8 @@ public class PlayedGameButtonPanel extends FixedJPanel implements ActionListener
    */
   protected void takebackOfferUpdate(boolean isOppsOffer, boolean isOffered, int plyCount) {
     Vector offers = isOppsOffer ? oppTakebacks : userTakebacks;
-    if (isOffered) offers.addElement(new Integer(plyCount));
-    else offers.removeElement(new Integer(plyCount));
+    if (isOffered) offers.addElement(Integer.valueOf(plyCount));
+    else offers.removeElement(Integer.valueOf(plyCount));
 
     int newState;
     int plies;
@@ -445,7 +445,7 @@ public class PlayedGameButtonPanel extends FixedJPanel implements ActionListener
 
     I18n i18n = I18n.get(PlayedGameButtonPanel.class);
 
-    Object[] plyCountArr = new Object[] {new Integer(plyCount)};
+    Object[] plyCountArr = new Object[] {Integer.valueOf(plyCount)};
 
     String buttonTextPattern = i18n.getFormattedString("multipleTakebackButton.text", plyCountArr);
     SwingUtils.applyLabelSpec(takebackNButton, buttonTextPattern);

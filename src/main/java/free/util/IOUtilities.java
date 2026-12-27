@@ -309,13 +309,26 @@ public class IOUtilities {
    */
   public static URL fileToURL(File file) {
     try {
-      String path = file.getAbsolutePath();
-      if (File.separatorChar != '/') path = path.replace(File.separatorChar, '/');
-      if (!path.startsWith("/")) path = "/" + path;
-      if (!path.endsWith("/") && file.isDirectory()) path = path + "/";
-      return new URL("file", "", path);
+      return file.toURI().toURL();
     } catch (MalformedURLException e) {
       return null;
+    }
+  }
+
+  public static URL resolveURL(URL base, String relative) throws MalformedURLException {
+    if ("zip".equals(base.getProtocol())) {
+      String urlFile = base.getFile();
+      int barIndex = urlFile.indexOf("|");
+      String fileName = barIndex == -1 ? urlFile : urlFile.substring(0, barIndex);
+      String entryName = barIndex == -1 ? "" : urlFile.substring(barIndex + 1);
+      int lastSlashIndex = entryName.lastIndexOf("/");
+      String newEntryName = entryName.substring(0, lastSlashIndex + 1) + relative;
+      return free.util.zip.ZipURLStreamHandler.createURL(base.getProtocol(), fileName, newEntryName);
+    }
+    try {
+      return base.toURI().resolve(relative).toURL();
+    } catch (java.net.URISyntaxException | IllegalArgumentException e) {
+      throw new MalformedURLException(e.getMessage());
     }
   }
 
