@@ -4,13 +4,19 @@ plugins {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 application {
     mainClass = 'free.jin.JinApplication'
+    applicationDefaultJvmArgs = [
+        '-Dsun.java2d.uiScale=1.5',
+        '-Dawt.useSystemAAFontSettings=on',
+        '-Dswing.aatext=true'
+    ]
 }
+
 
 repositories {
     mavenCentral()
