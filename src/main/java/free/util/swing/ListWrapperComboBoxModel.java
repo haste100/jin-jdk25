@@ -28,12 +28,12 @@ import free.util.Utilities;
  * A <code>ComboBoxModel</code> which wraps the specified<code>ListModel</code> for its actual list,
  * and manages the selected object in the most straightforward way.
  */
-public class ListWrapperComboBoxModel extends AbstractListModel implements ComboBoxModel {
+public class ListWrapperComboBoxModel<E> extends AbstractListModel<E> implements ComboBoxModel<E> {
 
   /**
    * The list model.
    */
-  private ListModel listModel;
+  private ListModel<E> listModel;
 
   /**
    * The selected object.
@@ -44,7 +44,7 @@ public class ListWrapperComboBoxModel extends AbstractListModel implements Combo
    * Creates a new <code>ListWrapperComboBoxModel</code> which wraps the specified
    * <code>ListModel</code>.
    */
-  public ListWrapperComboBoxModel(ListModel listModel) {
+  public ListWrapperComboBoxModel(ListModel<E> listModel) {
     this.listModel = listModel;
 
     listModel.addListDataListener(
@@ -70,7 +70,7 @@ public class ListWrapperComboBoxModel extends AbstractListModel implements Combo
    * Returns the <code>index</code> element.
    */
   @Override
-  public Object getElementAt(int index) {
+  public E getElementAt(int index) {
     return listModel.getElementAt(index);
   }
 

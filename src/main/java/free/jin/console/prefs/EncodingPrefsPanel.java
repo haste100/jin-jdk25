@@ -63,21 +63,20 @@ public class EncodingPrefsPanel extends PreferencesPanel {
   /**
    * Maps encoding categories to <code>ListModel</code>s of encodings in that category.
    */
-  private static final Map CATEGORIES_TO_ENCODING_LIST_MODELS = new TreeMap();
+  private static final Map<String, ListModel<Charset>> CATEGORIES_TO_ENCODING_LIST_MODELS = new TreeMap<>();
 
   static {
-    Collection allEncodings = new LinkedList();
+    Collection<Charset> allEncodings = new LinkedList<>();
     allEncodings.add(null); // No encoding
     allEncodings.addAll(Charset.availableCharsets().values());
     CATEGORIES_TO_ENCODING_LIST_MODELS.put(
         ALL_ENCODINGS_CATEGORY, SwingUtils.collectionListModel(allEncodings));
 
-    Map categoriesToEncodings = Encodings.categoriesToEncodings();
-    for (Iterator i = Encodings.categories().iterator(); i.hasNext(); ) {
-      String category = (String) i.next();
+    Map<String, java.util.List<Charset>> categoriesToEncodings = Encodings.categoriesToEncodings();
+    for (String category : Encodings.categories()) {
       CATEGORIES_TO_ENCODING_LIST_MODELS.put(
           category,
-          SwingUtils.collectionListModel((Collection) categoriesToEncodings.get(category)));
+          SwingUtils.collectionListModel(categoriesToEncodings.get(category)));
     }
   }
 
@@ -97,12 +96,12 @@ public class EncodingPrefsPanel extends PreferencesPanel {
   /**
    * The list of encoding categories.
    */
-  private final JList encodingCategories;
+  private final JList<NamedWrapper> encodingCategories;
 
   /**
    * The list of encodings in the currently selected category.
    */
-  private final JList encodings;
+  private final JList<Charset> encodings;
 
   /**
    * The currently selected encoding.
@@ -123,29 +122,29 @@ public class EncodingPrefsPanel extends PreferencesPanel {
 
     I18n i18n = I18n.get(EncodingPrefsPanel.class);
 
-    final Map categoryNames = Encodings.categoriesToNames();
-    DefaultListModel encodingCategoriesModel = new DefaultListModel();
+    final Map<String, String> categoryNames = Encodings.categoriesToNames();
+    DefaultListModel<NamedWrapper> encodingCategoriesModel = new DefaultListModel<>();
     encodingCategoriesModel.addElement(
         new NamedWrapper(ALL_ENCODINGS_CATEGORY, i18n.getString("allEncodings.name")));
 
-    for (Iterator i = Encodings.categories().iterator(); i.hasNext(); ) {
-      String category = (String) i.next();
+    for (String category : Encodings.categories()) {
       encodingCategoriesModel.addElement(
-          new NamedWrapper(category, (String) categoryNames.get(category)));
+          new NamedWrapper(category, categoryNames.get(category)));
     }
 
-    this.encodingCategories = new JList(encodingCategoriesModel);
-    this.encodings = new JList();
+    this.encodingCategories = new JList<>(encodingCategoriesModel);
+    this.encodings = new JList<>();
 
-    final ListCellRenderer encodingsCellRenderer = encodings.getCellRenderer();
+    @SuppressWarnings("unchecked")
+    final ListCellRenderer<Object> encodingsCellRenderer = (ListCellRenderer<Object>) (ListCellRenderer<?>) encodings.getCellRenderer();
     encodings.setCellRenderer(
-        new ListCellRenderer() {
+        new ListCellRenderer<Charset>() {
           @Override
           public Component getListCellRendererComponent(
-              JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-            if (value == null) value = DEFAULT_ENCODING_NAME;
+              JList<? extends Charset> list, Charset value, int index, boolean isSelected, boolean cellHasFocus) {
+            Object displayValue = value == null ? DEFAULT_ENCODING_NAME : value;
             return encodingsCellRenderer.getListCellRendererComponent(
-                list, value, index, isSelected, cellHasFocus);
+                list, displayValue, index, isSelected, cellHasFocus);
           }
         });
 
@@ -159,13 +158,13 @@ public class EncodingPrefsPanel extends PreferencesPanel {
             try {
               ignoreEncodingSelectionChanges = true;
 
-              NamedWrapper selection = (NamedWrapper) encodingCategories.getSelectedValue();
+              NamedWrapper selection = encodingCategories.getSelectedValue();
 
-              ListModel model;
-              if (selection == null) model = new DefaultListModel();
+              ListModel<Charset> model;
+              if (selection == null) model = new DefaultListModel<>();
               else {
                 String categoryKey = (String) (selection.getTarget());
-                model = (ListModel) CATEGORIES_TO_ENCODING_LIST_MODELS.get(categoryKey);
+                model = CATEGORIES_TO_ENCODING_LIST_MODELS.get(categoryKey);
               }
 
               encodings.setModel(model);
@@ -175,7 +174,7 @@ public class EncodingPrefsPanel extends PreferencesPanel {
 
               int selectedIndex = -1;
               for (int i = 0; i < model.getSize(); i++) {
-                Charset encoding = (Charset) model.getElementAt(i);
+                Charset encoding = model.getElementAt(i);
                 if (Utilities.areEqual(encoding, selectedEncoding)
                     || (isSelectedDefault && (encoding == null))) {
                   selectedIndex = i;
@@ -195,7 +194,7 @@ public class EncodingPrefsPanel extends PreferencesPanel {
           public void valueChanged(ListSelectionEvent e) {
             if (ignoreEncodingSelectionChanges) return;
 
-            selectedEncoding = (Charset) encodings.getSelectedValue();
+            selectedEncoding = encodings.getSelectedValue();
             fireStateChanged();
           }
         });
@@ -271,7 +270,7 @@ public class EncodingPrefsPanel extends PreferencesPanel {
 
   @Override
   public void applyChanges() throws BadChangesException {
-    Charset selected = (Charset) encodings.getSelectedValue();
+    Charset selected = encodings.getSelectedValue();
 
     try {
       if (selected == null) consoleManager.setEncoding(null);

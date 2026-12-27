@@ -143,7 +143,7 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
       String prefsPrefix,
       String title,
       String encoding,
-      List channels,
+      List<?> channels,
       Pattern messageRegex,
       boolean includeShouts,
       boolean includeCShouts) {
@@ -155,21 +155,19 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
    * Returns the set of ICC/WCL channels.
    */
   @Override
-  protected SortedMap createChannels() {
+  protected SortedMap<Integer, free.jin.console.Channel> createChannels() {
     int[] channelsOrder = (int[]) getPrefs().lookup("channels.order." + getServer().getId());
-    final Map channelsOrderMap = new HashMap();
+    final Map<Integer, Integer> channelsOrderMap = new HashMap<>();
     for (int i = 0; i < channelsOrder.length; i++)
       channelsOrderMap.put(Integer.valueOf(channelsOrder[i]), Integer.valueOf(i));
 
-    Comparator channelsComparator =
-        new Comparator() {
+    Comparator<Integer> channelsComparator =
+        new Comparator<Integer>() {
           @Override
-          public int compare(Object arg0, Object arg1) {
-            Integer i1 = (Integer) arg0;
-            Integer i2 = (Integer) arg1;
+          public int compare(Integer i1, Integer i2) {
 
-            Integer position1 = (Integer) channelsOrderMap.get(i1);
-            Integer position2 = (Integer) channelsOrderMap.get(i2);
+            Integer position1 = channelsOrderMap.get(i1);
+            Integer position2 = channelsOrderMap.get(i2);
 
             if (position1 == null) {
               if (position2 == null) return i1.intValue() - i2.intValue();
@@ -182,7 +180,7 @@ public class ChessclubConsoleManager extends IcsConsoleManager {
         };
 
     boolean isWcl = isWcl();
-    SortedMap channels = new TreeMap(channelsComparator);
+    SortedMap<Integer, free.jin.console.Channel> channels = new TreeMap<>(channelsComparator);
 
     if (isWcl) {
       for (int i = 0; i < WCL_CHANNELS.length; i++) {

@@ -40,7 +40,7 @@ public class IOUtilities {
   /**
    * Maps URLs to byte arrays of the data loaded from them.
    */
-  private final static Hashtable urlCache = new Hashtable();
+  private final static Hashtable<URL, byte[]> urlCache = new Hashtable<>();
 
   /**
    * Returns a DataOutputStream object based on the given OutputStream. If the given OutputStream is

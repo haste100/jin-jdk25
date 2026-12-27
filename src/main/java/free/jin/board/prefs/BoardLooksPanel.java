@@ -66,7 +66,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
   /**
    * The list holding all the available piece set names.
    */
-  protected final JList pieceSets;
+  protected final JList<PieceSet> pieceSets;
 
   /**
    * The color chooser for the white piece's color.
@@ -91,7 +91,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
   /**
    * The list holding all the available board pattern names.
    */
-  protected final JList boardPatterns;
+  protected final JList<BoardPattern> boardPatterns;
 
   /**
    * The color chooser for the board's dark squares' color.
@@ -124,8 +124,8 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
 
     I18n i18n = I18n.get(BoardLooksPanel.class);
 
-    pieceSets = new JList(getPieceSets());
-    boardPatterns = new JList(getBoardPatterns());
+    pieceSets = new JList<>(getPieceSets());
+    boardPatterns = new JList<>(getBoardPatterns());
     whiteColor = i18n.createColorChooser("whiteColorChooser");
     blackColor = i18n.createColorChooser("blackColorChooser");
     whiteOutline = i18n.createColorChooser("whiteOutlineChooser");
@@ -150,7 +150,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
         new ListSelectionListener() {
           @Override
           public void valueChanged(ListSelectionEvent evt) {
-            PieceSet set = (PieceSet) pieceSets.getSelectedValue();
+            PieceSet set = pieceSets.getSelectedValue();
             PiecePainter painter = set.getPiecePainter();
 
             if (painter instanceof ColoredPiecePainter) {
@@ -172,7 +172,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
         new ListSelectionListener() {
           @Override
           public void valueChanged(ListSelectionEvent evt) {
-            BoardPattern pattern = (BoardPattern) boardPatterns.getSelectedValue();
+            BoardPattern pattern = boardPatterns.getSelectedValue();
             BoardPainter painter = pattern.getBoardPainter();
 
             if (painter instanceof ColoredBoardPainter) {
@@ -266,10 +266,10 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
    * Gets the list of piece sets from the board manager.
    */
   private PieceSet[] getPieceSets() {
-    Map resources = boardManager.getResources("pieces");
-    PieceSet[] pieceSets = (PieceSet[]) resources.values().toArray(new PieceSet[0]);
+    Map<?, ?> resources = boardManager.getResources("pieces");
+    PieceSet[] pieceSets = resources.values().toArray(new PieceSet[0]);
 
-    Collections.sort(Arrays.asList(pieceSets), Utilities.NAME_COMPARATOR);
+    Arrays.sort(pieceSets, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
 
     return pieceSets;
   }
@@ -278,10 +278,10 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
    * Gets the list of board patterns from the board manager.
    */
   private BoardPattern[] getBoardPatterns() {
-    Map resources = boardManager.getResources("boards");
-    BoardPattern[] boardPatterns = (BoardPattern[]) resources.values().toArray(new BoardPattern[0]);
+    Map<?, ?> resources = boardManager.getResources("boards");
+    BoardPattern[] boardPatterns = resources.values().toArray(new BoardPattern[0]);
 
-    Collections.sort(Arrays.asList(boardPatterns), Utilities.NAME_COMPARATOR);
+    Arrays.sort(boardPatterns, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
 
     return boardPatterns;
   }
@@ -291,7 +291,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
    */
   @Override
   public void initPreviewBoard() {
-    PieceSet pieceSet = (PieceSet) pieceSets.getSelectedValue();
+    PieceSet pieceSet = pieceSets.getSelectedValue();
     if (pieceSet != null) {
       PiecePainter piecePainter = pieceSet.getPiecePainter();
       if (piecePainter instanceof ColoredPiecePainter) {
@@ -304,7 +304,7 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
       previewBoard.setPiecePainter(piecePainter);
     }
 
-    BoardPattern boardPattern = (BoardPattern) boardPatterns.getSelectedValue();
+    BoardPattern boardPattern = boardPatterns.getSelectedValue();
     if (boardPattern != null) {
       BoardPainter boardPainter = boardPattern.getBoardPainter();
       if (boardPainter instanceof ColoredBoardPainter) {
@@ -404,8 +404,8 @@ public class BoardLooksPanel extends BoardModifyingPrefsPanel {
    */
   @Override
   public void applyChanges() throws BadChangesException {
-    boardManager.setPieceSet((PieceSet) pieceSets.getSelectedValue());
-    boardManager.setBoardPattern((BoardPattern) boardPatterns.getSelectedValue());
+    boardManager.setPieceSet(pieceSets.getSelectedValue());
+    boardManager.setBoardPattern(boardPatterns.getSelectedValue());
     boardManager.setWhitePieceColor(whiteColor.getColor());
     boardManager.setBlackPieceColor(blackColor.getColor());
     boardManager.setWhiteOutlineColor(whiteOutline.getColor());

@@ -52,7 +52,7 @@ public final class PieceColorSelection {
     Object[] pieceColorSelections = new Object[] {automatic, white, black};
 
     this.label = i18n.createLabel("");
-    this.box = new JComboBox(pieceColorSelections);
+    this.box = new JComboBox<>(pieceColorSelections);
 
     label.setLabelFor(box);
     box.setEditable(false);

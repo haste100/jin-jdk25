@@ -84,12 +84,12 @@ public class Jin {
    * the map consists of all the resources of that type for that plugin (it may also be partially
    * loaded).
    */
-  private final Map resourceCache = new HashMap();
+  private final Map<Pair, Pair> resourceCache = new HashMap<>();
 
   /**
    * A list of known users (accounts on various servers).
    */
-  private final DefaultListModel users;
+  private final DefaultListModel<User> users;
 
   /**
    * The ui provider.
@@ -108,7 +108,7 @@ public class Jin {
     this.context = context;
 
     // Get known users (accounts on various servers);
-    users = new DefaultListModel();
+    users = new DefaultListModel<>();
     User[] usersArr = context.getUsers();
     for (int i = 0; i < usersArr.length; i++) users.addElement(usersArr[i]);
 
@@ -291,15 +291,21 @@ public class Jin {
    * some predefined directories, allowing the user to add/remove piece sets simply by
    * adding/deleting files from those directories.
    */
-  public Map getResources(String resourceType, Plugin plugin) {
+  public Map<String, Resource> getResources(String resourceType, Plugin plugin) {
     Pair key = new Pair(resourceType, plugin);
-    Pair value = (Pair) resourceCache.get(key);
-    Map resourceMap;
+    Pair value = resourceCache.get(key);
+    Map<String, Resource> resourceMap;
     if ((value == null) || !((Boolean) value.getSecond()).booleanValue()) {
-      resourceMap = context.getResources(resourceType, plugin);
+      @SuppressWarnings("unchecked")
+      Map<String, Resource> loaded = context.getResources(resourceType, plugin);
+      resourceMap = loaded;
       if (resourceMap == null) return null;
       resourceCache.put(key, new Pair(resourceMap, Boolean.TRUE));
-    } else resourceMap = (Map) value.getFirst();
+    } else {
+      @SuppressWarnings("unchecked")
+      Map<String, Resource> cached = (Map<String, Resource>) value.getFirst();
+      resourceMap = cached;
+    }
 
     return Collections.unmodifiableMap(resourceMap);
   }
@@ -309,18 +315,19 @@ public class Jin {
    */
   public Resource getResource(String resourceType, String id, Plugin plugin) {
     Pair key = new Pair(resourceType, plugin);
-    Pair value = (Pair) resourceCache.get(key);
+    Pair value = resourceCache.get(key);
     Resource resource;
 
-    if ((value == null) || ((resource = (Resource) ((Map) value.getFirst()).get(id)) == null))
+    if ((value == null) || ((resource = (Resource) ((Map<?, ?>) value.getFirst()).get(id)) == null))
       resource = context.getResource(resourceType, id, plugin);
 
     if (value == null) {
-      Map resourceMap = new HashMap();
+      Map<String, Resource> resourceMap = new HashMap<>();
       resourceMap.put(id, resource);
       resourceCache.put(key, new Pair(resourceMap, Boolean.FALSE));
     } else {
-      Map resourceMap = (Map) value.getFirst();
+      @SuppressWarnings("unchecked")
+      Map<String, Resource> resourceMap = (Map<String, Resource>) value.getFirst();
       resourceMap.put(id, resource);
     }
 
@@ -332,7 +339,7 @@ public class Jin {
    * users are added or removed, so you may register listeners with it if you wish to be notified.
    * The list does not include guest users.
    */
-  public ListModel getUsers() {
+  public ListModel<User> getUsers() {
     return users;
   }
 
@@ -392,10 +399,10 @@ public class Jin {
   /**
    * Returns a list of the users on the specified server.
    */
-  public List getUsers(Server server) {
-    List serverUsers = new LinkedList();
+  public List<User> getUsers(Server server) {
+    List<User> serverUsers = new LinkedList<>();
     for (int i = 0; i < users.getSize(); i++) {
-      User user = (User) users.getElementAt(i);
+      User user = users.getElementAt(i);
       if (user.getServer() == server) serverUsers.add(user);
     }
     return serverUsers;
@@ -407,7 +414,7 @@ public class Jin {
    */
   public User getUser(Server server, String username) {
     for (int i = 0; i < users.getSize(); i++) {
-      User user = (User) users.getElementAt(i);
+      User user = users.getElementAt(i);
       if ((user.getServer() == server)
           && server.getUsernamePolicy().isSame(username, user.getUsername())) return user;
     }

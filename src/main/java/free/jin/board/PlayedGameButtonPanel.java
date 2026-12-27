@@ -302,18 +302,18 @@ public class PlayedGameButtonPanel extends FixedJPanel implements ActionListener
   /**
    * A list of the ply counts for all of the user's current outstanding takeback offers.
    */
-  private final Vector userTakebacks = new Vector();
+  private final Vector<Integer> userTakebacks = new Vector<>();
 
   /**
    * A list of the ply counts for all of the opponent's current outstanding takeback offers.
    */
-  private final Vector oppTakebacks = new Vector();
+  private final Vector<Integer> oppTakebacks = new Vector<>();
 
   /**
    * Gets called when the state of the takeback offer (by the opponent) changes.
    */
   protected void takebackOfferUpdate(boolean isOppsOffer, boolean isOffered, int plyCount) {
-    Vector offers = isOppsOffer ? oppTakebacks : userTakebacks;
+    Vector<Integer> offers = isOppsOffer ? oppTakebacks : userTakebacks;
     if (isOffered) offers.addElement(Integer.valueOf(plyCount));
     else offers.removeElement(Integer.valueOf(plyCount));
 

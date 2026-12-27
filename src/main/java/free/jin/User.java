@@ -43,7 +43,7 @@ public class User {
   /**
    * Maps filenames to <code>MemoryFile</code> objects.
    */
-  private final Hashtable files;
+  private final Hashtable<String, free.util.MemoryFile> files;
 
   /**
    * True when this user has been modified but hasn't been saved yet.
@@ -60,7 +60,7 @@ public class User {
    * @param prefs The user's preferences.
    * @param files The user's files. Maps filenames to <code>MemoryFile</code> objects.
    */
-  public User(Server server, String username, Preferences prefs, Hashtable files) {
+  public User(Server server, String username, Preferences prefs, Hashtable<String, free.util.MemoryFile> files) {
     this.server = server;
     this.username = username;
     this.prefs = prefs;
@@ -72,7 +72,7 @@ public class User {
    * initially has no preferences or files.
    */
   public User(Server server, String username) {
-    this(server, username, Preferences.createNew(), new Hashtable());
+    this(server, username, Preferences.createNew(), new Hashtable<String, free.util.MemoryFile>());
   }
 
   /**
@@ -102,7 +102,7 @@ public class User {
   /**
    * Returns the files hashtable. This is used by code that stores the memory files.
    */
-  Hashtable getFilesMap() {
+  Hashtable<String, free.util.MemoryFile> getFilesMap() {
     return files;
   }
 

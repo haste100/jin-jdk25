@@ -49,7 +49,7 @@ public abstract class ChatConsoleDesignation extends AbstractConsoleDesignation 
   /**
    * The set of chat types we accept.
    */
-  private final List acceptedChatTypes = new LinkedList();
+  private final List<ChatType> acceptedChatTypes = new LinkedList<>();
 
   /**
    * Creates a new <code>ChatConsoleDesignation</code>

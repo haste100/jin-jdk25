@@ -267,9 +267,9 @@ public class SwingUtils {
    * references to the elements in the collection, so any changes in the collection are not
    * reflected in the model and vice versa.
    */
-  public static ListModel collectionListModel(Collection collection) {
-    DefaultListModel model = new DefaultListModel();
-    for (Iterator i = collection.iterator(); i.hasNext(); ) model.addElement(i.next());
+  public static <T> ListModel<T> collectionListModel(Collection<T> collection) {
+    DefaultListModel<T> model = new DefaultListModel<>();
+    for (T item : collection) model.addElement(item);
     return model;
   }
 }

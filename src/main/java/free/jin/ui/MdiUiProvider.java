@@ -343,7 +343,7 @@ public class MdiUiProvider extends AbstractUiProvider {
      * A vector holding the history of recently used accounts, in descending order (last used
      * first).
      */
-    private final Vector recentAccounts;
+    private final Vector<User> recentAccounts;
 
     /**
      * The index of the separator following the close connection menu item.
@@ -508,8 +508,8 @@ public class MdiUiProvider extends AbstractUiProvider {
     /**
      * Loads the recently used accounts list into a vector and returns it.
      */
-    private Vector loadRecentAccounts() {
-      Vector accounts = new Vector(MAX_RECENT_LIST);
+    private Vector<User> loadRecentAccounts() {
+      Vector<free.jin.User> accounts = new Vector<>(MAX_RECENT_LIST);
       Preferences prefs = Jin.getInstance().getPrefs();
 
       int count = prefs.getInt("accounts.recent.count", 0);
@@ -533,7 +533,7 @@ public class MdiUiProvider extends AbstractUiProvider {
     /**
      * Saves the recent account list into user preferences.
      */
-    private void saveRecentAccounts(Vector accounts) {
+    private void saveRecentAccounts(Vector<User> accounts) {
       Preferences prefs = Jin.getInstance().getPrefs();
 
       int count = accounts.size();

@@ -87,7 +87,7 @@ public class FixedJTable extends JTable {
    * Constructs a FixedJTable to display the values in the Vector of Vectors, rowData, with column
    * names, columnNames.
    */
-  public FixedJTable(Vector rowData, Vector columnNames) {
+  public FixedJTable(Vector<? extends Vector> rowData, Vector<?> columnNames) {
     super(rowData, columnNames);
   }
 

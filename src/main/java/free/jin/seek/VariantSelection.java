@@ -47,7 +47,7 @@ public final class VariantSelection {
     I18n i18n = I18n.get(VariantSelection.class);
 
     this.label = i18n.createLabel("");
-    this.box = new FixedJComboBox(nameWrap(variants));
+    this.box = new FixedJComboBox<>(nameWrap(variants));
 
     label.setLabelFor(box);
     box.setEditable(false);

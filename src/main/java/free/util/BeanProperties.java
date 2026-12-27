@@ -38,7 +38,7 @@ public class BeanProperties {
   /**
    * The hashtable where we keep the properties.
    */
-  private final Hashtable props = new Hashtable();
+  private final Hashtable<String, Object> props = new Hashtable<>();
 
   /**
    * The property change listeners.

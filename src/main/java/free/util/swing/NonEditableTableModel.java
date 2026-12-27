@@ -69,7 +69,7 @@ public class NonEditableTableModel extends DefaultTableModel {
    * Constructs a NonEditableTableModel and initializes the table by passing <code>data</code> and
    * <code>columnNames</code> to the setDataVector() method.
    */
-  public NonEditableTableModel(Vector data, Vector columnNames) {
+  public NonEditableTableModel(Vector<? extends Vector> data, Vector<?> columnNames) {
     super(data, columnNames);
   }
 

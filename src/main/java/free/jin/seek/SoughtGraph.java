@@ -115,7 +115,7 @@ public class SoughtGraph extends JComponent {
   /**
    * Maps Seeks to Point objects indicating their locations on the graph.
    */
-  protected final Hashtable seeksToLocations = new Hashtable();
+  protected final Hashtable<Seek, Point> seeksToLocations = new Hashtable<>();
 
   /**
    * A matrix of seeks which maps locations to seeks in those locations.
@@ -158,7 +158,7 @@ public class SoughtGraph extends JComponent {
    * mapping seek type keys (Strings) to cached Images. The seek type keys are in the following
    * format: "seek-image.rated/unrated.computer/human.variant"
    */
-  private final Hashtable[] seekImageCache;
+  private final Hashtable<Object, Image>[] seekImageCache;
 
   /**
    * Our legend popup.
@@ -198,9 +198,10 @@ public class SoughtGraph extends JComponent {
     minSeekImageSize = minSize;
     maxSeekImageSize = maxSize;
 
-    seekImageCache = new Hashtable[maxSize + 1];
+    @SuppressWarnings("unchecked") Hashtable<Object, Image>[] tmpCache = new Hashtable[maxSize + 1];
+    seekImageCache = tmpCache;
     for (int i = 0; i < seekImageSizes.length; i++)
-      seekImageCache[seekImageSizes[i]] = new Hashtable(10);
+      seekImageCache[seekImageSizes[i]] = new Hashtable<>(10);
 
     legendPopup = createLegendPopup();
 
@@ -654,7 +655,7 @@ public class SoughtGraph extends JComponent {
 
     if (index == -1) throw new IllegalStateException("Couldn't find suitable seek images");
 
-    Hashtable sizeImages = seekImageCache[index];
+    Hashtable<Object, Image> sizeImages = seekImageCache[index];
 
     if (user == null) // Lazily create
     user = plugin.getConn().getUser();

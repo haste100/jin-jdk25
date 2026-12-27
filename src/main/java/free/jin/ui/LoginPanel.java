@@ -78,7 +78,7 @@ public class LoginPanel extends DialogPanel {
   /**
    * The JComboBox displaying the current server.
    */
-  private final JComboBox serverBox;
+  private final JComboBox<String> serverBox;
 
   /**
    * The server website link.
@@ -98,7 +98,7 @@ public class LoginPanel extends DialogPanel {
   /**
    * The username box.
    */
-  private final JComboBox usernameBox;
+  private final JComboBox<Object> usernameBox;
 
   /**
    * The password label.
@@ -128,7 +128,7 @@ public class LoginPanel extends DialogPanel {
   /**
    * The hostname box.
    */
-  private final JComboBox hostnameBox;
+  private final JComboBox<String> hostnameBox;
 
   /**
    * The ports field.
@@ -168,17 +168,17 @@ public class LoginPanel extends DialogPanel {
    * Creates a new <code>LoginPanel</code> with the specified server and connection details.
    */
   private LoginPanel(Server server, ConnectionDetails connDetails) {
-    this.serverBox = new FixedJComboBox();
+    this.serverBox = new FixedJComboBox<>();
     this.serverWebsiteLink = new LinkLabel(i18n.getString("serverWebsiteLink.text"));
     this.serverWebsiteAction = new UrlDisplayingAction(null);
     this.usernameLabel = i18n.createLabel("handleLabel");
-    this.usernameBox = new FixedJComboBox();
+    this.usernameBox = new FixedJComboBox<>();
     this.passwordLabel = i18n.createLabel("passwordLabel");
     this.passwordField = new FixedJPasswordField();
     this.savePasswordCheckBox = i18n.createCheckBox("savePasswordCheckBox");
     this.retrievePasswordLink = new LinkLabel(i18n.getString("retrievePasswordLink.text"));
     this.retrievePasswordAction = new UrlDisplayingAction(null);
-    this.hostnameBox = new FixedJComboBox();
+    this.hostnameBox = new FixedJComboBox<>();
     this.portsField = new FixedJTextField(7);
     this.connectButton = i18n.createButton("connectButton");
     this.registerLink = new LinkLabel(i18n.getString("registerLink.text"));
@@ -338,7 +338,7 @@ public class LoginPanel extends DialogPanel {
     for (int i = 0; i < guestDependentComponents.length; i++)
       guestDependentComponents[i].setEnabled((connDetails == null) || !connDetails.isGuest());
 
-    hostnameBox.setModel(new DefaultComboBoxModel(server.getHosts()));
+    hostnameBox.setModel(new DefaultComboBoxModel<>(server.getHosts()));
     hostnameBox.setSelectedItem(
         connDetails == null ? server.getDefaultHost() : connDetails.getHost());
 
@@ -370,8 +370,8 @@ public class LoginPanel extends DialogPanel {
   /**
    * Creates the ComboBoxModel for the servers combo box.
    */
-  private ComboBoxModel createServerBoxModel() {
-    DefaultComboBoxModel model = new DefaultComboBoxModel();
+  private ComboBoxModel<String> createServerBoxModel() {
+    DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
     for (Server server : servers) model.addElement(server.getLongName());
 
     return model;
@@ -381,11 +381,11 @@ public class LoginPanel extends DialogPanel {
    * Returns a list of known users on the specified server.
    */
   private User[] getServerUsers(Server server) {
-    Vector usersVec = new Vector();
-    ListModel usersList = Jin.getInstance().getUsers();
+    Vector<User> usersVec = new Vector<>();
+    ListModel<User> usersList = Jin.getInstance().getUsers();
 
     for (int i = 0; i < usersList.getSize(); i++) {
-      User user = (User) usersList.getElementAt(i);
+      User user = usersList.getElementAt(i);
       if (user.getServer() == server) usersVec.addElement(user);
     }
     usersVec.add(server.getGuest());
@@ -398,8 +398,8 @@ public class LoginPanel extends DialogPanel {
   /**
    * Creates the ComboBoxModel for the users combo box.
    */
-  private ComboBoxModel createAccountBoxModel() {
-    DefaultComboBoxModel model = new DefaultComboBoxModel();
+  private ComboBoxModel<Object> createAccountBoxModel() {
+    DefaultComboBoxModel<Object> model = new DefaultComboBoxModel<>();
     model.addElement(i18n.getString("accountComboBox.newAccount"));
 
     for (int i = 0; i < users.length; i++) model.addElement(users[i].getUsername());

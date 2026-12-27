@@ -841,17 +841,17 @@ public abstract class Preferences {
 
     @Override
     public Enumeration getPreferenceNames() {
-      Hashtable prefNamesSet = new Hashtable();
+      Hashtable<String, String> prefNamesSet = new Hashtable<>();
 
       Enumeration prefNames = mainDelegate.getPreferenceNames();
       while (prefNames.hasMoreElements()) {
-        Object prefName = prefNames.nextElement();
+        String prefName = (String) prefNames.nextElement();
         prefNamesSet.put(prefName, prefName);
       }
 
       prefNames = defaultDelegate.getPreferenceNames();
       while (prefNames.hasMoreElements()) {
-        Object prefName = prefNames.nextElement();
+        String prefName = (String) prefNames.nextElement();
         prefNamesSet.put(prefName, prefName);
       }
 

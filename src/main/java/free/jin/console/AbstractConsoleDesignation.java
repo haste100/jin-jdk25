@@ -68,7 +68,7 @@ public abstract class AbstractConsoleDesignation implements ConsoleDesignation {
   /**
    * Our command types.
    */
-  private final List commandTypes = new LinkedList();
+  private final List<CommandType> commandTypes = new LinkedList<>();
 
   /**
    * The console we're responsible for.

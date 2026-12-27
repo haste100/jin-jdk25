@@ -56,7 +56,7 @@ public class ChessclubScripter extends Scripter {
           "whisper"
         };
 
-    private final Hashtable chatTypesToSubtypeNames = new Hashtable();
+    private final Hashtable<String, String> chatTypesToSubtypeNames = new Hashtable<>();
 
     public ChatScriptDispatcher() {
       chatTypesToSubtypeNames.put("tell", subtypes[0]);
@@ -97,7 +97,7 @@ public class ChessclubScripter extends Scripter {
 
     @Override
     public void chatMessageReceived(ChatEvent evt) {
-      Vector varsVector = new Vector(5);
+      Vector<Object[]> varsVector = new Vector<>(5);
 
       Object[] forumVar = calcForumVar(evt);
 

@@ -99,7 +99,7 @@ public final class BoardPattern implements Resource, Comparable {
         classname = free.chess.ImageBoardPainter.class.getName();
     }
 
-    Class boardPainterClass = null;
+    Class<?> boardPainterClass = null;
 
     try {
       // First try loading it from within the url.

@@ -129,7 +129,7 @@ class UserInvokedScriptMenuItem extends JMenuItem implements ActionListener {
      */
     public VariablesPanel() {
       columnModel = new DefaultTableColumnModel();
-      JComboBox typeChoice = new FixedJComboBox(varTypes);
+      JComboBox typeChoice = new FixedJComboBox<>(varTypes);
       typeChoice.setEditable(false);
       TableColumn typeColumn =
           new FixedTableColumn(
@@ -250,7 +250,7 @@ class UserInvokedScriptMenuItem extends JMenuItem implements ActionListener {
               }
 
               int rowCount = tableModel.getRowCount();
-              Vector varsVector = new Vector(rowCount);
+              Vector<Object[]> varsVector = new Vector<>(rowCount);
               for (int i = 0; i < rowCount; i++) {
                 String type = (String) tableModel.getValueAt(i, 0);
                 String name = (String) tableModel.getValueAt(i, 1);

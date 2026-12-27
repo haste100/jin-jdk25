@@ -52,7 +52,7 @@ public class LookAndFeelPrefPanel extends PreferencesPanel {
   /**
    * The list of available Look and Feels. This actually holds instances of <code>LnF</code>.
    */
-  private final JList lookAndFeels;
+  private final JList<Object> lookAndFeels;
 
   /**
    * Creates a new <code>LookAndFeelPrefPanel</code>.
@@ -60,20 +60,18 @@ public class LookAndFeelPrefPanel extends PreferencesPanel {
   public LookAndFeelPrefPanel() {
     installExtraLookAndFeels();
 
-    Set installedLnfs =
-        new TreeSet(
-            new Comparator() {
+    Set<UIManager.LookAndFeelInfo> installedLnfs =
+        new TreeSet<>(
+            new Comparator<UIManager.LookAndFeelInfo>() {
               @Override
-              public int compare(Object arg0, Object arg1) {
-                UIManager.LookAndFeelInfo lnf1 = (UIManager.LookAndFeelInfo) arg0;
-                UIManager.LookAndFeelInfo lnf2 = (UIManager.LookAndFeelInfo) arg1;
+              public int compare(UIManager.LookAndFeelInfo lnf1, UIManager.LookAndFeelInfo lnf2) {
 
                 return lnf1.getName().compareToIgnoreCase(lnf2.getName());
               }
             });
     installedLnfs.addAll(Arrays.asList(UIManager.getInstalledLookAndFeels()));
 
-    List lnfs = new LinkedList();
+    List<Object> lnfs = new LinkedList<>();
     for (Iterator i = installedLnfs.iterator(); i.hasNext(); ) {
       UIManager.LookAndFeelInfo lnfInfo = (UIManager.LookAndFeelInfo) i.next();
 
@@ -83,7 +81,7 @@ public class LookAndFeelPrefPanel extends PreferencesPanel {
       lnfs.add(new LnF(lnfInfo));
     }
 
-    this.lookAndFeels = new JList(lnfs.toArray());
+    this.lookAndFeels = new JList<>(lnfs.toArray());
 
     // Select the right current look and feel
     String lnfClassName = UIManager.getLookAndFeel().getClass().getName();

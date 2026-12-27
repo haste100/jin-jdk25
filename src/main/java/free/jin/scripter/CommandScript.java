@@ -114,13 +114,11 @@ public class CommandScript extends Script {
   private String preprocess(String code, Object[][] vars) {
     // Sort by length and replace longer strings first.
     // Without this, something like $gameType will get recognized as ($game)Type
-    Collections.sort(
-        Arrays.asList(vars),
-        new Comparator() {
+    Arrays.sort(
+        vars,
+        new Comparator<Object[]>() {
           @Override
-          public int compare(Object v1, Object v2) {
-            Object[] var1 = (Object[]) v1;
-            Object[] var2 = (Object[]) v2;
+          public int compare(Object[] var1, Object[] var2) {
             String varName1 = (String) var1[0];
             String varName2 = (String) var2[0];
 

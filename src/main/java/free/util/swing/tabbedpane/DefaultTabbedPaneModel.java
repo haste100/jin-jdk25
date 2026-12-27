@@ -27,7 +27,7 @@ public class DefaultTabbedPaneModel extends AbstractTabbedPaneModel {
   /**
    * The list of tabs.
    */
-  private final List tabs = new ArrayList();
+  private final List<Tab> tabs = new ArrayList<>();
 
   /**
    * The currently selected tab; <code>-1</code> if none.

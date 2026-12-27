@@ -36,12 +36,12 @@ public abstract class CompositePreferencesPanel extends PreferencesPanel {
   /**
    * A list of the underlying panels.
    */
-  protected final List panels = new LinkedList();
+  protected final List<PreferencesPanel> panels = new LinkedList<>();
 
   /**
    * Keeps track which panels have changes to apply.
    */
-  private final Set changedPanels = new HashSet();
+  private final Set<Object> changedPanels = new HashSet<>();
 
   /**
    * Adds an underlying preferences panel.

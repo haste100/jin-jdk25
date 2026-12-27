@@ -31,7 +31,7 @@ public class ChangeSupport {
   /**
    * Our list of change listeners.
    */
-  private final List listeners = new LinkedList();
+  private final List<ChangeListener> listeners = new LinkedList<>();
 
   /**
    * The change event we fire.

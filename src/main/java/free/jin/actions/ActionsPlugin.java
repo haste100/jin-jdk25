@@ -59,12 +59,12 @@ public class ActionsPlugin extends Plugin {
   /**
    * The order of actions - a list of their IDs; <code>null</code> if the order doesn't matter.
    */
-  private List actionsOrder;
+  private List<String> actionsOrder;
 
   /**
    * The actions to include - a list of their IDs; <code>null</code> if to include everything.
    */
-  private List actionsIncludeFilter;
+  private List<String> actionsIncludeFilter;
 
   /**
    * Creates a new <code>ActionsPlugin</code>.
@@ -141,9 +141,9 @@ public class ActionsPlugin extends Plugin {
   /**
    * Creates a <code>List</code> from the specified <code>ListModel</code>.
    */
-  private List makeList(ListModel model) {
-    List list = new ArrayList(model.getSize());
-    for (int i = 0; i < model.getSize(); i++) list.add(model.getElementAt(i));
+  private List<JinAction> makeList(ListModel<?> model) {
+    List<JinAction> list = new ArrayList<>(model.getSize());
+    for (int i = 0; i < model.getSize(); i++) list.add((JinAction) model.getElementAt(i));
     return list;
   }
 
@@ -151,10 +151,10 @@ public class ActionsPlugin extends Plugin {
    * Filters the specified list of actions according to our filter setting and returns the resulting
    * list.
    */
-  private List filter(List actions) {
+  private List<JinAction> filter(List<JinAction> actions) {
     if (actionsIncludeFilter == null) return actions;
 
-    List filteredActions = new LinkedList();
+    List<JinAction> filteredActions = new LinkedList<>();
     for (Iterator i = actions.iterator(); i.hasNext(); ) {
       JinAction action = (JinAction) i.next();
       if (actionsIncludeFilter.contains(action.getId())) filteredActions.add(action);
@@ -166,16 +166,14 @@ public class ActionsPlugin extends Plugin {
   /**
    * Sorts the specified actions according to our "order" setting and returns the resulting list.
    */
-  private List sort(List actions) {
+  private List<JinAction> sort(List<JinAction> actions) {
     if (actionsOrder == null) return actions;
 
     Collections.sort(
         actions,
-        new Comparator() {
+        new Comparator<JinAction>() {
           @Override
-          public int compare(Object arg0, Object arg1) {
-            JinAction action1 = (JinAction) arg0;
-            JinAction action2 = (JinAction) arg1;
+          public int compare(JinAction action1, JinAction action2) {
 
             String id1 = action1.getId();
             String id2 = action2.getId();
@@ -196,8 +194,8 @@ public class ActionsPlugin extends Plugin {
    * Adds the action buttons into the button container.
    */
   private void updateActionButtons() {
-    ListModel actionsListModel = getActions();
-    List actionsList = sort(filter(makeList(actionsListModel)));
+    ListModel<?> actionsListModel = getActions();
+    List<JinAction> actionsList = sort(filter(makeList(actionsListModel)));
 
     JComponent content = new JPanel(new TableLayout(1, 17, 17));
     for (Iterator i = actionsList.iterator(); i.hasNext(); ) {

@@ -51,13 +51,13 @@ public class ServerChoicePanel extends DialogPanel {
   /**
    * The ListModel holding the server list.
    */
-  private final DefaultListModel serverListModel;
+  private final DefaultListModel<Server> serverListModel;
 
   /**
    * Creates a new <code>ServerChoicePanel</code>.
    */
   public ServerChoicePanel() {
-    serverListModel = new DefaultListModel();
+    serverListModel = new DefaultListModel<>();
     List<Server> servers = ImmutableList.copyOf(Jin.getInstance().getServers());
     for (Server server : servers) serverListModel.addElement(server);
 
@@ -85,7 +85,7 @@ public class ServerChoicePanel extends DialogPanel {
   private void createUI() {
     I18n i18n = I18n.get(ServerChoicePanel.class);
 
-    final JList list = new JList(serverListModel);
+    final JList<Server> list = new JList<>(serverListModel);
     list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     list.setVisibleRowCount(Math.max(5, Math.min(serverListModel.getSize(), 10)));
 

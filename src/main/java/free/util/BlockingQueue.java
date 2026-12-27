@@ -33,7 +33,7 @@ public class BlockingQueue implements Cloneable {
   /**
    * The underlying Vector this BlockingQueue is using.
    */
-  private final Vector queue;
+  private final Vector<Object> queue;
 
   /**
    * The lock we use to synchronize pushing.
@@ -49,7 +49,7 @@ public class BlockingQueue implements Cloneable {
    * Creates a new, empty BlockingQueue.
    */
   public BlockingQueue() {
-    queue = new Vector();
+    queue = new Vector<>();
   }
 
   /**

@@ -69,7 +69,7 @@ public class TabbedPane extends JComponent {
   /**
    * Our tab handles.
    */
-  private final List tabHandles = new ArrayList();
+  private final List<TabHandle> tabHandles = new ArrayList<>();
 
   /**
    * Our proxy listener with the model.

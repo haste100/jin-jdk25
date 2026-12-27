@@ -47,7 +47,7 @@ public abstract class AbstractUiProvider implements UIProvider, SessionListener 
    * Maps Pair<String, String> (<pluginId, containerId>) to the <code>PluginContainers</code> for
    * that plugin and container id.
    */
-  private final Hashtable pluginContainers = new Hashtable();
+  private final Hashtable<Object, PluginUIContainer> pluginContainers = new Hashtable<>();
 
   /**
    * The list of our listeners.
@@ -171,7 +171,7 @@ public abstract class AbstractUiProvider implements UIProvider, SessionListener 
       Plugin plugin, String id, AbstractPluginUIContainer container) {
     if (id != null) {
       Object key = new Pair(plugin.getId(), id);
-      Object oldContainer = pluginContainers.put(key, container);
+      PluginUIContainer oldContainer = pluginContainers.put(key, container);
 
       if (oldContainer != null) {
         pluginContainers.put(key, oldContainer);
@@ -200,8 +200,10 @@ public abstract class AbstractUiProvider implements UIProvider, SessionListener 
   /**
    * Returns a list of existing plugin ui containers.
    */
-  public Enumeration getExistingPluginUIContainers() {
-    return pluginContainers.elements();
+  public Enumeration<free.jin.plugin.PluginUIContainer> getExistingPluginUIContainers() {
+    java.util.Vector<PluginUIContainer> list = new java.util.Vector<>();
+    for (Object v : pluginContainers.values()) list.add((PluginUIContainer) v);
+    return list.elements();
   }
 
   /**

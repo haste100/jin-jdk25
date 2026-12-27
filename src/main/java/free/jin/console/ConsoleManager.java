@@ -106,27 +106,27 @@ public abstract class ConsoleManager extends Plugin
   /**
    * (lazily created) map of channel IDs to channels.
    */
-  private SortedMap channels = null;
+  private SortedMap<?, ?> channels = null;
 
   /**
    * The consoles.
    */
-  private final List consoles = new ArrayList();
+  private final List<Console> consoles = new ArrayList<>();
 
   /**
    * Maps console container IDs to console containers.
    */
-  private final Map consoleContainers = new HashMap();
+  private final Map<String, PluginUIContainer> consoleContainers = new HashMap<>();
 
   /**
    * Maps console container IDs to the {@link TabbedPane} inside of each console container.
    */
-  private final Map tabbedPanes = new HashMap();
+  private final Map<String, TabbedPane> tabbedPanes = new HashMap<>();
 
   /**
    * Maps console container IDs to lists of consoles in that container.
    */
-  private final Map containerIdsToConsoleLists = new HashMap();
+  private final Map<String, List<Console>> containerIdsToConsoleLists = new HashMap<>();
 
   /**
    * Our encoding.
@@ -141,7 +141,7 @@ public abstract class ConsoleManager extends Plugin
   /**
    * A queue of the events we've accumulated while being paused.
    */
-  private final Vector pausedEventsQueue = new Vector();
+  private final Vector<JinEvent> pausedEventsQueue = new Vector<>();
 
   /**
    * The system console designation, if any.
@@ -258,8 +258,8 @@ public abstract class ConsoleManager extends Plugin
       String encoding = prefs.getString(prefsPrefix + "encoding", null);
 
       Object channelsPref = prefs.get(prefsPrefix + "channels", null);
-      List channels =
-          channelsPref == null ? Collections.EMPTY_LIST : parseConsoleChannelsPref(channelsPref);
+      List<?> channels =
+          channelsPref == null ? Collections.emptyList() : parseConsoleChannelsPref(channelsPref);
 
       String messageRegex = prefs.getString(prefsPrefix + "messageRegex", null);
       Pattern messageRegexPattern = messageRegex == null ? null : Pattern.compile(messageRegex);
@@ -304,7 +304,7 @@ public abstract class ConsoleManager extends Plugin
    * already retrieved data.
    */
   protected abstract CustomConsoleDesignation loadCustomConsoleDesignation(
-      String prefsPrefix, String title, String encoding, List channels, Pattern messageRegex);
+      String prefsPrefix, String title, String encoding, List<?> channels, Pattern messageRegex);
 
   /**
    * Creates and displays the plugin's UI.
@@ -345,7 +345,7 @@ public abstract class ConsoleManager extends Plugin
 
     for (Iterator i = consoleContainers.values().iterator(); i.hasNext(); ) {
       PluginUIContainer container = (PluginUIContainer) i.next();
-      containerIdsToConsoleLists.put(container.getId(), new ArrayList());
+      containerIdsToConsoleLists.put(container.getId(), new ArrayList<>());
     }
 
     for (Iterator i = consoleContainers.values().iterator(); i.hasNext(); ) {
@@ -373,7 +373,7 @@ public abstract class ConsoleManager extends Plugin
             new TabbedPaneListener() {
               @Override
               public void tabRemoved(TabbedPaneEvent evt) {
-                List consolesInContainer = (List) containerIdsToConsoleLists.get(container.getId());
+                List<Console> consolesInContainer = containerIdsToConsoleLists.get(container.getId());
                 Console console = (Console) consolesInContainer.get(evt.getTabIndex());
                 consolesInContainer.remove(evt.getTabIndex());
                 consoles.remove(console);
@@ -396,7 +396,7 @@ public abstract class ConsoleManager extends Plugin
    * Transfers the focus to the currently visible console in the specified container.
    */
   private void obtainFocus(PluginUIContainer container) {
-    List consolesInContainer = (List) containerIdsToConsoleLists.get(container.getId());
+    List<Console> consolesInContainer = containerIdsToConsoleLists.get(container.getId());
 
     Console console;
     if (consolesInContainer.size() == 1) console = (Console) consolesInContainer.get(0);
@@ -440,7 +440,7 @@ public abstract class ConsoleManager extends Plugin
       TabbedPane tabbedPane = (TabbedPane) tabbedPanes.get(containerId);
       tabbedPane.getModel().addTab(tab);
 
-      List consolesInContainer = (List) containerIdsToConsoleLists.get(containerId);
+      List<Console> consolesInContainer = containerIdsToConsoleLists.get(containerId);
       consolesInContainer.add(console);
 
       designation.addPropertyChangeListener(
@@ -475,7 +475,7 @@ public abstract class ConsoleManager extends Plugin
    * one displayed in the tabbed pane.
    */
   protected void makeConsoleSelected(String containerId, Console console) {
-    List consolesInContainer = (List) containerIdsToConsoleLists.get(containerId);
+    List<Console> consolesInContainer = containerIdsToConsoleLists.get(containerId);
     TabbedPane tabbedPane = (TabbedPane) tabbedPanes.get(containerId);
 
     int index = consolesInContainer.indexOf(console);
@@ -857,7 +857,7 @@ public abstract class ConsoleManager extends Plugin
    * to {@link Channel} objects). The order of the map is the order in which the channels should be
    * normally displayed to the user.
    */
-  public SortedMap getChannels() {
+  public SortedMap<?, ?> getChannels() {
     if (channels == null) channels = createChannels();
 
     return Collections.unmodifiableSortedMap(channels);
@@ -867,17 +867,17 @@ public abstract class ConsoleManager extends Plugin
    * Returns the set of channels/rooms for the server we're connecting to (a map from channel IDs to
    * {@link Channel} objects). This method is meant to be implemented by server-specific classes.
    */
-  protected abstract SortedMap createChannels();
+  protected abstract SortedMap<?, ?> createChannels();
 
   /**
    * Encodes the specified list of channels into a preference property value.
    */
-  public abstract Object encodeConsoleChannelsPref(List channels);
+  public abstract Object encodeConsoleChannelsPref(List<?> channels);
 
   /**
    * Parses the value of the preference specifying the list of channels a console displays.
    */
-  public abstract List parseConsoleChannelsPref(Object channelsPrefsValue);
+  public abstract List<?> parseConsoleChannelsPref(Object channelsPrefsValue);
 
   /**
    * Saves the current state into the user file.

@@ -352,8 +352,8 @@ public class JinChessclubConnection extends ChessclubConnection
   protected Socket connectImpl(String hostname, int port) throws IOException {
     Socket result = null;
     try {
-      Class tsSocketClass = Class.forName("free.chessclub.timestamp.TimestampingSocket");
-      Constructor tsSocketConstructor =
+      Class<?> tsSocketClass = Class.forName("free.chessclub.timestamp.TimestampingSocket");
+      Constructor<?> tsSocketConstructor =
           tsSocketClass.getConstructor(new Class[] {String.class, int.class});
       result = (Socket) tsSocketConstructor.newInstance(new Object[] {hostname, Integer.valueOf(port)});
     } catch (ClassNotFoundException e) {
@@ -1098,20 +1098,20 @@ public class JinChessclubConnection extends ChessclubConnection
   /**
    * A Hashtable mapping gameNumbers to GameInfo objects about ongoing games.
    */
-  private final Hashtable gameNumbersToGameInfo = new Hashtable(1);
+  private final Hashtable<Integer, GameInfo> gameNumbersToGameInfo = new Hashtable<>(1);
 
   /**
    * A Hashtable mapping game numbers to Hashtables containing game properties. This is used for
    * passing information between the various datagrams that tell us a game started and the
    * DG_POSITION_BEGIN datagram when we actually fire the game started event.
    */
-  private final Hashtable nonStartedGames = new Hashtable(1);
+  private final Hashtable<Integer, Hashtable<String, Object>> nonStartedGames = new Hashtable<>(1);
 
   /**
    * A Hashtable mapping Game objects to Vectors of moves which were sent for these games but the
    * server didn't tell us yet whether the move is legal or not.
    */
-  private final Hashtable unechoedMoves = new Hashtable(1);
+  private final Hashtable<free.jin.Game, Vector<free.chess.Move>> unechoedMoves = new Hashtable<>(1);
 
   /**
    * The amount of user played games.
@@ -1196,7 +1196,7 @@ public class JinChessclubConnection extends ChessclubConnection
       boolean usesPlunkers,
       String fancyTimeControls) {
 
-    Hashtable gameProps = new Hashtable();
+    Hashtable<String, Object> gameProps = new Hashtable<>();
     gameProps.put("WhiteName", whiteName);
     gameProps.put("BlackName", blackName);
     gameProps.put("Variant", variant);
@@ -1228,7 +1228,7 @@ public class JinChessclubConnection extends ChessclubConnection
    * Returns the given property of a non started game with the given gameNumber.
    */
   private Object getPropertyForNonStarted(int gameNumber, String propertyName) {
-    Hashtable gameProps = (Hashtable) nonStartedGames.get(Integer.valueOf(gameNumber));
+    Hashtable<String, Object> gameProps = nonStartedGames.get(Integer.valueOf(gameNumber));
     return gameProps.get(propertyName);
   }
 
@@ -1236,7 +1236,7 @@ public class JinChessclubConnection extends ChessclubConnection
    * Sets the value of the given property in the given non-started game to the given value.
    */
   private void putPropertyForNonStarted(int gameNumber, String propertyName, Object propertyValue) {
-    Hashtable gameProps = (Hashtable) nonStartedGames.get(Integer.valueOf(gameNumber));
+    Hashtable<String, Object> gameProps = nonStartedGames.get(Integer.valueOf(gameNumber));
     gameProps.put(propertyName, propertyValue);
   }
 
@@ -1814,7 +1814,7 @@ public class JinChessclubConnection extends ChessclubConnection
   /**
    * Maps pairs of <gameResultCode, scoreString> to <gameEndReasonCode, actor>.
    */
-  private static final Map GAME_END_REASONS = new HashMap();
+  private static final Map<Pair, Pair> GAME_END_REASONS = new HashMap<>();
 
   static {
     GAME_END_REASONS.put(
@@ -2117,7 +2117,7 @@ public class JinChessclubConnection extends ChessclubConnection
       if (gameInfo.numMovesToFollow > 0) {
         gameInfo.numMovesToFollow--;
       } else {
-        Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+        Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
         if ((unechoedGameMoves != null) && (unechoedGameMoves.size() != 0)) { // Might be our move.
           Move madeMove = (Move) unechoedGameMoves.elementAt(0);
           if (isSameMove(game, move, madeMove)) unechoedGameMoves.removeElementAt(0);
@@ -2336,7 +2336,7 @@ public class JinChessclubConnection extends ChessclubConnection
       GameInfo gameInfo = getGameInfo(gameNumber);
       Game game = gameInfo.game;
 
-      Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+      Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
       if ((unechoedGameMoves == null)
           || (unechoedGameMoves.size() == 0)) // Not a move we made (probably the user typed it in)
       return;
@@ -2620,9 +2620,9 @@ public class JinChessclubConnection extends ChessclubConnection
       sendCommand("multi goto " + game.getID() + " ; chessmove " + moveString, true, true, null);
     else sendCommand("chessmove " + moveString, true, true, null);
 
-    Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+    Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
     if (unechoedGameMoves == null) {
-      unechoedGameMoves = new Vector(2);
+      unechoedGameMoves = new Vector<>(2);
       unechoedMoves.put(game, unechoedGameMoves);
     }
     unechoedGameMoves.addElement(move);
@@ -2841,14 +2841,14 @@ public class JinChessclubConnection extends ChessclubConnection
   /**
    * The set (of <code>ChessclubUser</code>s) of friends.
    */
-  private final Set friends = new HashSet();
+  private final Set<ServerUser> friends = new HashSet<>();
 
   /**
    * A map from friends who are online to <code>Integer</code> objects specifying their state (as
    * per <code>FriendsConnection</code>). Note that the keyset of this map isn't necessarily a
    * subset of <code>friends</code> because some of the elements here may be due to an alias.
    */
-  private final Map onlineFriendStates = new HashMap();
+  private final Map<ServerUser, Integer> onlineFriendStates = new HashMap<>();
 
   /**
    * Invoked when the state of friend-related datagrams changes.
@@ -3038,7 +3038,7 @@ public class JinChessclubConnection extends ChessclubConnection
    * Returns the set of currently online friends.
    */
   @Override
-  public Collection getOnlineFriends() {
+  public Collection<ServerUser> getOnlineFriends() {
     return Collections.unmodifiableCollection(onlineFriendStates.keySet());
   }
 
@@ -3089,7 +3089,7 @@ public class JinChessclubConnection extends ChessclubConnection
     /**
      * The list of moves.
      */
-    public final Vector moves;
+    public final Vector<free.chess.Move> moves;
 
     /**
      * The amount of moves to follow before the game actually starts.
@@ -3136,7 +3136,7 @@ public class JinChessclubConnection extends ChessclubConnection
      * first item is the player who made the offer and the second one is the offer id. Takeback
      * offers are kept separately.
      */
-    private final Hashtable offers = new Hashtable();
+    private final Hashtable<Pair, Pair> offers = new Hashtable<>();
 
     /**
      * The number of plies the white player offerred to takeback.
@@ -3155,7 +3155,7 @@ public class JinChessclubConnection extends ChessclubConnection
     public GameInfo(Game game, Position initialPos, int numMovesToFollow) {
       this.game = game;
       this.position = initialPos;
-      this.moves = new Vector();
+      this.moves = new Vector<>();
       this.numMovesToFollow = numMovesToFollow;
       this.isFlipped = game.isBoardInitiallyFlipped();
 
@@ -3262,7 +3262,7 @@ public class JinChessclubConnection extends ChessclubConnection
   /**
    * Maps seek IDs to Seek objects currently in the sought list.
    */
-  private final Hashtable seeks = new Hashtable();
+  private final Hashtable<Integer, Seek> seeks = new Hashtable<>();
 
   /**
    * Returns the <code>SeekListenerManager</code> via which you can register and unregister
@@ -3928,7 +3928,7 @@ public class JinChessclubConnection extends ChessclubConnection
    * Maps ChessEvent IDs (as Integer objects) to ChessEvent objects. Contains the currently existing
    * events.
    */
-  private final Hashtable chessEvents = new Hashtable();
+  private final Hashtable<Integer, ChessEvent> chessEvents = new Hashtable<>();
 
   /**
    * Processes a DG_TOURNEY.
@@ -4052,13 +4052,13 @@ public class JinChessclubConnection extends ChessclubConnection
    * Returns the set of current ICC chess events.
    */
   public Set getChessEvents() {
-    return Collections.unmodifiableSet(new HashSet(chessEvents.values()));
+    return Collections.unmodifiableSet(new HashSet<>(chessEvents.values()));
   }
 
   /**
    * The pending match offers. Maps a pair of (challenger,receiver) to the match offer.
    */
-  private final Map matchOffers = new HashMap();
+  private final Map<Pair, MatchOffer> matchOffers = new HashMap<>();
 
   /**
    * Returns the <code>MatchOfferListenerManager</code> with which users register to receive match

@@ -54,7 +54,7 @@ public class AudioClip {
             new BufferedReader(
                 new InputStreamReader(AudioClip.class.getResourceAsStream("players.txt")));
 
-        Vector tempVec = new Vector();
+        Vector<Object> tempVec = new Vector<Object>();
         String line;
         while ((line = reader.readLine()) != null) tempVec.addElement(line);
 
@@ -116,7 +116,7 @@ public class AudioClip {
 
     if (cmdSpecifiedPlayer != null) {
       try {
-        Class playerClass = Class.forName(cmdSpecifiedPlayer);
+        Class<?> playerClass = Class.forName(cmdSpecifiedPlayer);
         AudioPlayer player = (AudioPlayer) playerClass.getDeclaredConstructor().newInstance();
         if (!player.isSupported()) {
           System.err.println(
@@ -135,7 +135,7 @@ public class AudioClip {
       for (int i = 0; i < PLAYER_CLASSNAMES.length; i++) {
         String classname = PLAYER_CLASSNAMES[i];
         try {
-          Class playerClass = Class.forName(classname);
+          Class<?> playerClass = Class.forName(classname);
           AudioPlayer player = (AudioPlayer) playerClass.getDeclaredConstructor().newInstance();
           if (!player.isSupported()) continue;
           player.play(this);

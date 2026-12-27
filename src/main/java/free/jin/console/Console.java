@@ -165,12 +165,12 @@ public class Console extends JPanel implements KeyListener {
   /**
    * Maps text types that were actually looked up to the resulting AttributeSets.
    */
-  private final Hashtable attributesCache = new Hashtable();
+  private final Hashtable<String, AttributeSet> attributesCache = new Hashtable<>();
 
   /**
    * A history of people who have told us anything.
    */
-  private final Vector tellers = new Vector();
+  private final Vector<free.jin.ServerUser> tellers = new Vector<>();
 
   /**
    * The amount of times addToOutput was called. See {@see #addToOutput(String, String)} for the
@@ -579,7 +579,7 @@ public class Console extends JPanel implements KeyListener {
   private JComponent createCommandTypeComponent() {
     java.util.List commandTypes = designation.getCommandTypes();
 
-    JComboBox box = new JComboBox(commandTypes.toArray());
+    JComboBox box = new JComboBox<>(commandTypes.toArray());
     box.setEditable(false);
     box.setFocusable(false);
     Dimension boxPrefSize = box.getPreferredSize();

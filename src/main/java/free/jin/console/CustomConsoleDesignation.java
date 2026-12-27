@@ -58,7 +58,7 @@ public abstract class CustomConsoleDesignation extends ChatConsoleDesignation {
       Pattern messageRegex) {
     super(connection, name, encoding, isConsoleCloseable);
 
-    this.channels = new LinkedList(channels);
+    this.channels = new LinkedList<Object>(channels);
     this.messageRegex = messageRegex;
   }
 }

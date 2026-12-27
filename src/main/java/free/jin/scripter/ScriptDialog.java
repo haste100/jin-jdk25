@@ -122,13 +122,13 @@ abstract class ScriptDialog extends JDialog {
 
     final JTextField scriptNameField = new FixedJTextField(defaultScriptName);
 
-    final JComboBox eventTypeChoice = new FixedJComboBox(eventTypeChoiceEntries);
+    final JComboBox<NamedWrapper> eventTypeChoice = new FixedJComboBox<>(eventTypeChoiceEntries);
     eventTypeChoice.setEditable(false);
     eventTypeChoice.addItem(
         new NamedWrapper(SELECT_EVENT_TYPE, i18n.getString("selectEventTypeString")));
 
     for (int i = 0; i < eventTypeChoice.getItemCount(); i++) {
-      NamedWrapper item = (NamedWrapper) eventTypeChoice.getItemAt(i);
+      NamedWrapper item = eventTypeChoice.getItemAt(i);
       if (item.getTarget().equals(defaultEventType)) {
         eventTypeChoice.setSelectedIndex(i);
         break;
@@ -228,7 +228,7 @@ abstract class ScriptDialog extends JDialog {
             NamedWrapper eventTypeSelectedItem = (NamedWrapper) eventTypeChoice.getSelectedItem();
             String eventType = (String) eventTypeSelectedItem.getTarget();
 
-            Vector selectedSubtypesVector = new Vector();
+            Vector<String> selectedSubtypesVector = new Vector<>();
             Component[] subtypeCheckboxes = subtypesPanel.getComponents();
             for (int i = 0; i < subtypeCheckboxes.length; i++) {
               Component component = subtypeCheckboxes[i];

@@ -35,21 +35,21 @@ import javax.swing.JComboBox;
  * on an editable JComboBox sends focus to the combobox button</A>.
  * </UL>
  */
-public class FixedJComboBox extends JComboBox {
+public class FixedJComboBox<E> extends JComboBox<E> {
 
   public FixedJComboBox() {
     super();
   }
 
-  public FixedJComboBox(ComboBoxModel model) {
+  public FixedJComboBox(ComboBoxModel<E> model) {
     super(model);
   }
 
-  public FixedJComboBox(Object[] items) {
+  public FixedJComboBox(E[] items) {
     super(items);
   }
 
-  public FixedJComboBox(Vector items) {
+  public FixedJComboBox(Vector<E> items) {
     super(items);
   }
 

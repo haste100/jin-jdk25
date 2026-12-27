@@ -28,7 +28,7 @@ public class Struct {
   /**
    * A Hashtable where we hold all the properties.
    */
-  private final Hashtable properties;
+  private final Hashtable<String, Object> properties;
 
   /**
    * Creates a new Struct.
@@ -41,7 +41,7 @@ public class Struct {
    * Creates a new struct with the specified estimated amount of properties it will contain.
    */
   public Struct(int propertiesCount) {
-    properties = new Hashtable(propertiesCount);
+    properties = new Hashtable<>(propertiesCount);
   }
 
   /**

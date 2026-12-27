@@ -60,7 +60,7 @@ public class SdiUiProvider extends AbstractUiProvider {
   /**
    * The list currently open dialogs.
    */
-  private List openDialogs = new LinkedList();
+  private List<Object> openDialogs = new LinkedList<>();
 
   /**
    * Creates a new <code>SdiUiProvider</code>.

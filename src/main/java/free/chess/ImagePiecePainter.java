@@ -1,19 +1,3 @@
-/**
- * The chess framework library. More information is available at http://www.jinchess.com/. Copyright
- * (C) 2002 Alexander Maryanovsky. All rights reserved.
- *
- * The chess framework library is free software; you can redistribute it and/or modify it under the
- * terms of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2 of the License, or (at your option) any later version.
- *
- * The chess framework library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
- * PURPOSE. See the GNU Lesser General Public License for more details.
- *
- * You should have received a copy of the GNU Lesser General Public License along with the chess
- * framework library; if not, write to the Free Software Foundation, Inc., 59 Temple Place, Suite
- * 330, Boston, MA 02111-1307 USA
- */
 package free.chess;
 
 import java.awt.Component;
@@ -28,7 +12,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -42,132 +25,75 @@ import free.util.TextUtilities;
  */
 public final class ImagePiecePainter implements ResourcePiecePainter {
 
-  /**
-   * The painter we delegate to while loading images.
-   */
   private static final PiecePainter whileLoadingDelegate = new DefaultPiecePainter();
 
-  /**
-   * The ImageFilter we use to create shaded images.
-   */
   private static final ImageFilter SHADING_FILTER = new ShadingFilter();
 
-  /**
-   * True if piece images are to be loaded asynchronously, and in the meanwhile, the delegate should
-   * be used.
-   */
   private static volatile boolean asyncImageLoad = false;
 
   /**
-   * An array whose indices specify the size of the images and whose values are maps mapping
-   * <code>Piece</code>s to either <code>Image</code>s or <code>URL</code>s, if the image isn't
-   * loaded yet.
+   * Maps square size -> (Piece -> Image or URL before loading).
    */
-  private Map[] pieceImages;
+  private Map<Integer, Map<Piece, Object>> pieceImages;
 
   /**
    * Same as pieceImages only for shaded images.
    */
-  private Map[] shadedPieceImages;
+  private Map<Integer, Map<Piece, Object>> shadedPieceImages;
 
-  /**
-   * Maps the square sizes for which images are currently being loaded to the
-   * <code>ImageDataReceiver</code>s waiting on the data.
-   */
-  private final Map imageDataReceivers = new HashMap(2);
+  private int maxImageSize = 0;
 
-  /**
-   * A no-arg constructor, so that this piece painter can be used as a
-   * <code>ResourcePiecePainter</code>.
-   */
+  private final Map<Integer, ImageDataReceiver> imageDataReceivers = new HashMap<>(2);
+
   public ImagePiecePainter() {}
 
-  /**
-   * Creates a new <code>ImagePiecePainter</code> with the specified piece images. The given
-   * <code>Map</code> should map <code>Integer</code>s specifying the size of the piece images to
-   * <code>Maps</code>s which in turn map <code>Piece</code>s to piece <code>Image</code>s.
-   */
-  public ImagePiecePainter(Map pieceImages) {
-
-    // Find the largest size
+  public ImagePiecePainter(Map<Integer, Map<Piece, Image>> pieceImages) {
     int maxSize = 0;
-    Iterator sizes = pieceImages.keySet().iterator();
-    while (sizes.hasNext()) {
-      int size = ((Integer) sizes.next()).intValue();
+    for (Integer sizeObj : pieceImages.keySet()) {
+      int size = sizeObj.intValue();
       if (size <= 0) throw new IllegalArgumentException("Image sizes must be positive");
-
       if (size > maxSize) maxSize = size;
     }
 
     if (maxSize == 0) throw new IllegalArgumentException("No sizes in the hashtable");
 
-    this.pieceImages = new Map[maxSize + 1];
-    this.shadedPieceImages = new Map[maxSize + 1];
+    this.maxImageSize = maxSize;
+    this.pieceImages = new HashMap<>(pieceImages.size());
+    this.shadedPieceImages = new HashMap<>(pieceImages.size());
 
-    // Fill the array
-    sizes = pieceImages.keySet().iterator();
-    while (sizes.hasNext()) {
-      Integer size = (Integer) sizes.next();
-      int sizeInt = size.intValue();
-
-      Map images = (Map) pieceImages.get(size);
+    for (Map.Entry<Integer, Map<Piece, Image>> sizeEntry : pieceImages.entrySet()) {
+      Integer size = sizeEntry.getKey();
+      Map<Piece, Image> images = sizeEntry.getValue();
       int imagesCount = images.size();
-      this.pieceImages[sizeInt] = new HashMap(imagesCount);
-      this.shadedPieceImages[sizeInt] = new HashMap(imagesCount);
+      Map<Piece, Object> normalMap = new HashMap<>(imagesCount);
+      Map<Piece, Object> shadedMap = new HashMap<>(imagesCount);
 
-      Iterator pieces = images.keySet().iterator();
-      while (pieces.hasNext()) {
-        Object key = pieces.next();
-        Image image = (Image) images.get(key);
-        Image shadedImage = shadeImage(image);
-
-        this.pieceImages[sizeInt].put(key, image);
-        this.shadedPieceImages[sizeInt].put(key, shadedImage);
+      for (Map.Entry<Piece, Image> entry : images.entrySet()) {
+        Piece key = entry.getKey();
+        Image image = entry.getValue();
+        normalMap.put(key, image);
+        shadedMap.put(key, shadeImage(image));
       }
+
+      this.pieceImages.put(size, normalMap);
+      this.shadedPieceImages.put(size, shadedMap);
     }
   }
 
-  /**
-   * Sets whether piece images are to be loaded asynchronously and a simpler piece painter delegate
-   * used while they load. Asynchronous loading is off by default.
-   */
   public static void setAsyncImageLoad(boolean asyncImageLoad) {
     ImagePiecePainter.asyncImageLoad = asyncImageLoad;
   }
 
-  /**
-   * Creates a shaded version of the specified image.
-   */
   private static Image shadeImage(Image image) {
     return Toolkit.getDefaultToolkit()
         .createImage(new FilteredImageSource(image.getSource(), SHADING_FILTER));
   }
 
-  /**
-   * Since <code>ImagePiecePainter</code>s are immutable, simply returns <code>this</code>.
-   */
   @Override
   public PiecePainter freshInstance() {
     return this;
   }
 
-  /**
-   * Loads the piece images from the specified URL. The structure at the specified url is described
-   * below. A properties file named "definition" must be located at the base URL. That file should
-   * contain the following three properties:
-   * <ul>
-   * <li><code>image.type</code>: Specifies the extension (type) of the images - gif, png etc. If
-   * this is not specified, "gif" is assumed.
-   * <li><code>size.pref</code>: Specifies the preferred size of the piece set, in pixels.
-   * <li><code>size.list</code>: A list of sizes of all the available piece images, in increasing
-   * order, separated by spaces.
-   * </ul>
-   * Directories with names corresponding to the sizes must be present at the base URL and in those
-   * directories resources named <code>[color char][piece char].[extension]</code> where
-   * <code>[color char]</code> is either 'w' or 'b' (for black or white), <code>[piece char]</code>
-   * is one of 'k', 'q', 'r', 'b', 'n' or 'p'. The images for all twelve pieces must be present
-   * there and they must have the correct size.
-   */
   @Override
   public void load(URL baseUrl) throws IOException {
     if (pieceImages != null)
@@ -180,8 +106,9 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     String ext = def.getProperty("ext", "gif");
     int[] sizes = TextUtilities.parseIntList(def.getProperty("size.list"), " ");
 
-    this.pieceImages = new HashMap[sizes[sizes.length - 1] + 1];
-    this.shadedPieceImages = new HashMap[sizes[sizes.length - 1] + 1];
+    this.maxImageSize = sizes[sizes.length - 1];
+    this.pieceImages = new HashMap<>(sizes.length);
+    this.shadedPieceImages = new HashMap<>(sizes.length);
 
     Piece[] pieces =
         new Piece[] {
@@ -202,11 +129,9 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     String[] pieceNames =
         new String[] {"wk", "bk", "wq", "bq", "wr", "br", "wb", "bb", "wn", "bn", "wp", "bp"};
 
-    for (int i = 0; i < sizes.length; i++) {
-      int size = sizes[i];
-
-      Map normal = new HashMap(15);
-      Map shaded = new HashMap(15);
+    for (int size : sizes) {
+      Map<Piece, Object> normal = new HashMap<>(15);
+      Map<Piece, Object> shaded = new HashMap<>(15);
 
       for (int j = 0; j < pieces.length; j++) {
         URL imageUrl = free.util.IOUtilities.resolveURL(baseUrl, size + "/" + pieceNames[j] + "." + ext);
@@ -214,62 +139,56 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
         shaded.put(pieces[j], imageUrl);
       }
 
-      this.pieceImages[size] = normal;
-      this.shadedPieceImages[size] = shaded;
+      this.pieceImages.put(Integer.valueOf(size), normal);
+      this.shadedPieceImages.put(Integer.valueOf(size), shaded);
     }
   }
 
-  /**
-   * Returns the size of provided images which is the best fit for the specified square size.
-   */
   protected int bestFitImageSize(int squareSize) {
     if (squareSize <= 0) throw new IllegalArgumentException("Image size must be positive");
 
-    if (squareSize >= pieceImages.length) return pieceImages.length - 1;
+    if (squareSize >= maxImageSize) return maxImageSize;
 
-    if (pieceImages[squareSize] != null) return squareSize;
+    if (pieceImages.containsKey(Integer.valueOf(squareSize))) return squareSize;
 
-    for (int i = squareSize; i > 0; i--) if (pieceImages[i] != null) return i;
+    for (int i = squareSize; i > 0; i--)
+      if (pieceImages.containsKey(Integer.valueOf(i))) return i;
 
-    for (int i = squareSize + 1; i < pieceImages.length; i++) if (pieceImages[i] != null) return i;
+    for (int i = squareSize + 1; i <= maxImageSize; i++)
+      if (pieceImages.containsKey(Integer.valueOf(i))) return i;
 
     throw new Error("This can't happen");
   }
 
-  /**
-   * If already loaded, returns the piece images at the specified size. Otherwise, starts loading
-   * them (if async loading is enabled, in a background thread, in the meanwhile, returning
-   * <code>null</code>), and once done, repaints the specified component.
-   */
-  protected synchronized Map loadPieces(int squareSize, boolean shaded, Component target) {
+  protected synchronized Map<Piece, Object> loadPieces(int squareSize, boolean shaded, Component target) {
     int imageSize = bestFitImageSize(squareSize);
-    Map images = (shaded ? shadedPieceImages : pieceImages)[imageSize];
-    if (images.values().iterator().next() instanceof Image) // Already loaded
-    return images;
-    else {
-      ImageDataReceiver receiver =
-          (ImageDataReceiver) imageDataReceivers.get(Integer.valueOf(imageSize));
-      if (receiver != null) { // We're already loading the images
+    Integer sizeKey = Integer.valueOf(imageSize);
+    Map<Piece, Object> images = (shaded ? shadedPieceImages : pieceImages).get(sizeKey);
+    if (images.values().iterator().next() instanceof Image) {
+      return images;
+    } else {
+      ImageDataReceiver receiver = imageDataReceivers.get(sizeKey);
+      if (receiver != null) {
         receiver.addComponentToRepaint(target);
         return null;
       }
 
-      Set entrySet = images.entrySet();
+      Set<Map.Entry<Piece, Object>> entrySet = images.entrySet();
       Piece[] pieces = new Piece[entrySet.size()];
       URL[] urls = new URL[entrySet.size()];
-      Iterator entries = entrySet.iterator();
-      for (int i = 0; i < pieces.length; i++) {
-        Map.Entry entry = (Map.Entry) entries.next();
-        pieces[i] = (Piece) entry.getKey();
-        urls[i] = (URL) entry.getValue();
+      int idx = 0;
+      for (Map.Entry<Piece, Object> entry : entrySet) {
+        pieces[idx] = entry.getKey();
+        urls[idx] = (URL) entry.getValue();
+        idx++;
       }
 
-      Map normalImages = pieceImages[imageSize];
-      Map shadedImages = shadedPieceImages[imageSize];
+      Map<Piece, Object> normalImages = pieceImages.get(sizeKey);
+      Map<Piece, Object> shadedImages = shadedPieceImages.get(sizeKey);
       receiver =
           new ImageDataReceiver(
               asyncImageLoad ? target : null, imageSize, normalImages, shadedImages);
-      imageDataReceivers.put(Integer.valueOf(imageSize), receiver);
+      imageDataReceivers.put(sizeKey, receiver);
 
       if (asyncImageLoad) {
         IOUtilities.loadAsynchronously(urls, pieces, receiver, true);
@@ -281,10 +200,6 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     }
   }
 
-  /**
-   * Paints the image of the given piece at the given coordinates on the given Graphics object
-   * scaled to the given size.
-   */
   @Override
   public void paintPiece(
       Piece piece, Graphics g, Component component, Rectangle rect, boolean shaded) {
@@ -294,9 +209,9 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     int width = rect.width;
     int height = rect.height;
 
-    int size = width > height ? height : width;
+    int size = Math.min(width, height);
 
-    Map pieces = loadPieces(size, shaded, component);
+    Map<Piece, Object> pieces = loadPieces(size, shaded, component);
     if (pieces == null) {
       whileLoadingDelegate.paintPiece(piece, g, component, rect, shaded);
       return;
@@ -310,9 +225,6 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
         pieceImage, x + (width - pieceWidth) / 2, y + (height - pieceHeight) / 2, component);
   }
 
-  /**
-   * The <code>ImageFilter</code> we use to create shaded piece images.
-   */
   private static class ShadingFilter extends RGBImageFilter {
 
     @Override
@@ -330,59 +242,34 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
     }
   }
 
-  /**
-   * The receiver of loaded image data. Responsible for creating and correctly mapping the piece
-   * images.
-   */
   private class ImageDataReceiver implements IOUtilities.DataReceiver {
 
-    /**
-     * The map of pieces to normal images.
-     */
-    private final Map normalImages;
+    private final Map<Piece, Object> normalImages;
 
-    /**
-     * The map of pieces to shaded images.
-     */
-    private final Map shadedImages;
+    private final Map<Piece, Object> shadedImages;
 
-    /**
-     * The size of the images we're loading.
-     */
     private final int imageSize;
 
-    /**
-     * The components to repaint when the loading is done.
-     */
-    private final Set componentsToRepaint = new HashSet(2);
+    private final Set<Component> componentsToRepaint = new HashSet<>(2);
 
-    /**
-     * Creates a new <code>ImageDataReceiver</code> with the specified maps to fill and component to
-     * repaint when loading is done.
-     */
     public ImageDataReceiver(
-        Component componentToRepaint, int imageSize, Map normalImages, Map shadedImages) {
+        Component componentToRepaint,
+        int imageSize,
+        Map<Piece, Object> normalImages,
+        Map<Piece, Object> shadedImages) {
       this.normalImages = normalImages;
       this.shadedImages = shadedImages;
       this.imageSize = imageSize;
       componentsToRepaint.add(componentToRepaint);
     }
 
-    /**
-     * Adds a component to the set of components to repaint once all the images are loaded.
-     */
     public void addComponentToRepaint(Component component) {
       componentsToRepaint.add(component);
     }
 
-    /**
-     * Called when the image data has been loaded. Creates and maps the piece images.
-     */
     @Override
     public void dataRead(URL[] urls, Object id, byte[][] data, IOException[] exceptions) {
-      // If there are any exceptions, we simply quit - this will cause
-      // the painter to keep using the delegate to paint pieces.
-      for (int i = 0; i < exceptions.length; i++) if (exceptions[i] != null) return;
+      for (IOException exception : exceptions) if (exception != null) return;
 
       synchronized (ImagePiecePainter.this) {
         Toolkit toolkit = Toolkit.getDefaultToolkit();
@@ -400,8 +287,7 @@ public final class ImagePiecePainter implements ResourcePiecePainter {
 
         imageDataReceivers.remove(Integer.valueOf(imageSize));
 
-        for (Iterator i = componentsToRepaint.iterator(); i.hasNext(); ) {
-          Component component = (Component) i.next();
+        for (Component component : componentsToRepaint) {
           if (component != null) component.repaint();
         }
       }

@@ -140,7 +140,7 @@ public class BoardPanel extends FixedJPanel
   /**
    * The list of made moves.
    */
-  protected final Vector madeMoves = new Vector();
+  protected final Vector<Move> madeMoves = new Vector<>();
 
   /**
    * The actual position in the game, this may differ than the one on the board because the one on

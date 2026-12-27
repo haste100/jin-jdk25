@@ -56,7 +56,7 @@ public class FreechessScripter extends Scripter {
           "qtell"
         };
 
-    private final Hashtable chatTypesToSubtypes = new Hashtable();
+    private final Hashtable<String, String> chatTypesToSubtypes = new Hashtable<>();
 
     public ChatScriptDispatcher() {
       chatTypesToSubtypes.put("tell", subtypes[0]);
@@ -95,7 +95,7 @@ public class FreechessScripter extends Scripter {
 
     @Override
     public void chatMessageReceived(ChatEvent evt) {
-      Vector varsVector = new Vector(5);
+      Vector<Object[]> varsVector = new Vector<>(5);
 
       Object[] forumVar = calcForumVar(evt);
 

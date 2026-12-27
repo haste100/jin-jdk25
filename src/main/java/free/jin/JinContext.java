@@ -63,7 +63,7 @@ public interface JinContext {
    * some predefined directories, allowing the user to add/remove piece sets simply by
    * adding/deleting files from those directories.
    */
-  Map getResources(String resourceType, Plugin plugin);
+  Map<String, Resource> getResources(String resourceType, Plugin plugin);
 
   /**
    * Returns the resource with the specified type and id.

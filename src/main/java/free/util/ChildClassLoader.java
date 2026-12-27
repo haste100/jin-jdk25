@@ -37,7 +37,7 @@ public abstract class ChildClassLoader extends ClassLoader {
   /**
    * Maps class names to already loaded classes.
    */
-  private final Hashtable namesToClasses = new Hashtable();
+  private final Hashtable<String, Class<?>> namesToClasses = new Hashtable<>();
 
   /**
    * Creates a new <code>ChildClassLoader</code> with the specified parent. The parent may be
@@ -66,9 +66,9 @@ public abstract class ChildClassLoader extends ClassLoader {
    * the specified class, the parent is asked to load it.
    */
   @Override
-  public final synchronized Class loadClass(String name, boolean resolve)
+  public final synchronized Class<?> loadClass(String name, boolean resolve)
       throws ClassNotFoundException {
-    Class c = (Class) namesToClasses.get(name);
+    Class<?> c = namesToClasses.get(name);
     if (c != null) return c;
 
     c = loadClassImpl(name, resolve);
@@ -118,7 +118,7 @@ public abstract class ChildClassLoader extends ClassLoader {
    * first tries to obtain the class via <code>findSystemClass</code> and if that fails, loads the
    * class via <code>loadClassData</code>.
    */
-  protected Class loadClassImpl(String name, boolean resolve) {
+  protected Class<?> loadClassImpl(String name, boolean resolve) {
     try {
       Class c = null;
       try {

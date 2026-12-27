@@ -29,7 +29,7 @@ public abstract class GameListItem {
    * All of the game properties are kept in this Hashtable. There are just too many of them to be
    * confortably kept in instance variables :-)
    */
-  private final Hashtable gameProperties = new Hashtable(100, 0.25f);
+  private final Hashtable<Object, Object> gameProperties = new Hashtable<>(100, 0.25f);
 
   /**
    * Creates a new GameListItem with the given properties.

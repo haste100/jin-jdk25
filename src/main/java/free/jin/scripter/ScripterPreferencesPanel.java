@@ -74,7 +74,7 @@ public class ScripterPreferencesPanel extends PreferencesPanel {
   /**
    * The <code>DefaultListModel</code> holding the scripts.
    */
-  private final DefaultListModel scriptsListModel;
+  private final DefaultListModel<Script> scriptsListModel;
 
   /**
    * Creates a new <code>ScripterPreferencesPanel</code> to display/modify the preferences of the
@@ -84,7 +84,7 @@ public class ScripterPreferencesPanel extends PreferencesPanel {
     this.scripter = scripter;
 
     Script[] scripts = scripter.getScripts();
-    scriptsListModel = new DefaultListModel();
+    scriptsListModel = new DefaultListModel<>();
     for (int i = 0; i < scripts.length; i++) scriptsListModel.addElement(scripts[i]);
 
     createUI();
@@ -168,7 +168,7 @@ public class ScripterPreferencesPanel extends PreferencesPanel {
 
     setLayout(new BorderLayout(10, 5));
 
-    final JList list = new JList(scriptsListModel);
+    final JList<Script> list = new JList<>(scriptsListModel);
     list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     list.addMouseListener(
         new MouseAdapter() {

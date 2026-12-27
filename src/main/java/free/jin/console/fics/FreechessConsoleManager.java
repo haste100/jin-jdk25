@@ -127,8 +127,8 @@ public class FreechessConsoleManager extends IcsConsoleManager {
    * Returns the set of FICS channels.
    */
   @Override
-  protected SortedMap createChannels() {
-    SortedMap channels = new TreeMap();
+  protected SortedMap<Integer, FicsChannel> createChannels() {
+    SortedMap<Integer, FicsChannel> channels = new TreeMap<>();
 
     for (int i = 0; i < 256; i++) channels.put(Integer.valueOf(i), new FicsChannel(i));
 

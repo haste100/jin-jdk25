@@ -185,10 +185,10 @@ public class IssueMatchPanel extends JPanel {
   /**
    * Returns the list of opponents to make easily accessible for matching.
    */
-  private ListModel getEasyAccessOpponentsModel() {
+  private ListModel<Object> getEasyAccessOpponentsModel() {
     if (conn instanceof FriendsConnection)
       return new OnlineFriendsListModel((FriendsConnection) conn);
-    else return new DefaultListModel();
+    else return new DefaultListModel<>();
   }
 
   /**
@@ -346,19 +346,19 @@ public class IssueMatchPanel extends JPanel {
   /**
    * A list model for the list of friends online.
    */
-  private static class OnlineFriendsListModel extends AbstractListModel {
+  private static class OnlineFriendsListModel extends AbstractListModel<Object> {
 
     /**
      * The current list of friends.
      */
-    private final List onlineFriends;
+    private final List<ServerUser> onlineFriends;
 
     /**
      * Creates a new <code>OnlineFriendsListModel</code> for the specified
      * <code>FriendsConnection</code>.
      */
     public OnlineFriendsListModel(FriendsConnection conn) {
-      onlineFriends = new LinkedList();
+      onlineFriends = new LinkedList<>();
 
       conn.getFriendsListenerManager()
           .addFriendsListener(
@@ -397,7 +397,7 @@ public class IssueMatchPanel extends JPanel {
       onlineFriends.clear();
       onlineFriends.addAll(conn.getOnlineFriends());
       onlineFriends.retainAll(conn.getFriends());
-      Collections.sort(onlineFriends, Named.ALPHABETIC_NAME_COMPARATOR);
+      onlineFriends.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
 
       fireContentsChanged(this, 0, onlineFriends.size());
     }

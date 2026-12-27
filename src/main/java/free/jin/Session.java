@@ -94,12 +94,12 @@ public class Session {
    */
   private JinAction[] createActions() throws PluginStartException {
     ActionInfo[] actionsInfo = Jin.getInstance().getActions(getServer());
-    Vector actions = new Vector(actionsInfo.length);
+    Vector<JinAction> actions = new Vector<>(actionsInfo.length);
 
     for (int i = 0; i < actionsInfo.length; i++) {
       ActionInfo info = actionsInfo[i];
 
-      Class actionClass = info.getActionClass();
+      Class<?> actionClass = info.getActionClass();
       Preferences prefs = info.getActionPreferences();
 
       JinAction action;
@@ -134,7 +134,7 @@ public class Session {
 
     // Instantiate plugins
     for (int i = 0; i < plugins.length; i++) {
-      Class pluginClass = pluginsInfo.get(i).getPluginClass();
+      Class<?> pluginClass = pluginsInfo.get(i).getPluginClass();
       try {
         plugins[i] = (Plugin) pluginClass.getDeclaredConstructor().newInstance();
       } catch (ReflectiveOperationException e) {

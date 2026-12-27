@@ -258,8 +258,8 @@ public class JinFreechessConnection extends FreechessConnection
   protected Socket connectImpl(String hostname, int port) throws IOException {
     Socket result = null;
     try {
-      Class tsSocketClass = Class.forName("free.freechess.timeseal.TimesealingSocket");
-      Constructor tsSocketConstructor =
+      Class<?> tsSocketClass = Class.forName("free.freechess.timeseal.TimesealingSocket");
+      Constructor<?> tsSocketConstructor =
           tsSocketClass.getConstructor(new Class[] {String.class, int.class});
       result = (Socket) tsSocketConstructor.newInstance(new Object[] {hostname, Integer.valueOf(port)});
     } catch (ClassNotFoundException e) {
@@ -723,24 +723,24 @@ public class JinFreechessConnection extends FreechessConnection
    * A hashtable where we keep game numbers mapped to GameInfoStruct objects of games that haven't
    * started yet.
    */
-  private final Hashtable unstartedGamesData = new Hashtable(1);
+  private final Hashtable<Integer, GameInfoStruct> unstartedGamesData = new Hashtable<>(1);
 
   /**
    * Maps game numbers to InternalGameData objects of ongoing games.
    */
-  private final Hashtable ongoingGamesData = new Hashtable(5);
+  private final Hashtable<Integer, InternalGameData> ongoingGamesData = new Hashtable<>(5);
 
   /**
    * A Hashtable mapping Game objects to Vectors of moves which were sent for these games but the
    * server didn't tell us yet whether the move is legal or not.
    */
-  private final Hashtable unechoedMoves = new Hashtable(1);
+  private final Hashtable<free.jin.Game, Vector<free.chess.Move>> unechoedMoves = new Hashtable<>(1);
 
   /**
    * A list of game numbers of ongoing games which we can't support for some reason (not a supported
    * variant for example).
    */
-  private final Vector unsupportedGames = new Vector();
+  private final Vector<Integer> unsupportedGames = new Vector<>();
 
   /**
    * The user's primary played (by the user) game, -1 if unknown. This is only set when the user is
@@ -1073,7 +1073,7 @@ public class JinFreechessConnection extends FreechessConnection
     /**
      * A list of Moves done in the game.
      */
-    public Vector moveList = new Vector();
+    public Vector<free.chess.Move> moveList = new Vector<>();
 
     /**
      * The last Style12Struct we got for this game.
@@ -1090,21 +1090,21 @@ public class JinFreechessConnection extends FreechessConnection
      * <code>Player</code> who made the offer and the 2nd is the offer id. Takeback offers are kept
      * separately.
      */
-    public final Hashtable indicesToOffers = new Hashtable();
+    public final Hashtable<Integer, Pair> indicesToOffers = new Hashtable<>();
 
     /**
      * Maps takeback offer indices to takeback offers. Takeback offers are Pairs where the first
      * element is the <code>Player</code> who made the offer and the 2nd is an <code>Integer</code>
      * specifying the amount of plies offered to take back.
      */
-    public final Hashtable indicesToTakebackOffers = new Hashtable();
+    public final Hashtable<Integer, Pair> indicesToTakebackOffers = new Hashtable<>();
 
     /**
      * Works as a set of the offers currently in this game. The elements are Pairs in which the
      * first item is the <code>Player</code> who made the offer and the second one is the offer id.
      * Takeback offers are kept separately.
      */
-    private final Hashtable offers = new Hashtable();
+    private final Hashtable<Pair, Pair> offers = new Hashtable<>();
 
     /**
      * The number of plies the white player offerred to takeback.
@@ -1457,7 +1457,7 @@ public class JinFreechessConnection extends FreechessConnection
     listenerManager.fireGameEvent(new MoveMadeEvent(this, null, game, move, true));
     // (isNew == true) because FICS never sends the entire move history
 
-    Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+    Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
     if ((unechoedGameMoves != null) && (unechoedGameMoves.size() != 0)) { // Might be our move.
       Move madeMove = (Move) unechoedGameMoves.elementAt(0);
       if (isSameMove(game, move, madeMove)) unechoedGameMoves.removeElementAt(0);
@@ -1558,7 +1558,7 @@ public class JinFreechessConnection extends FreechessConnection
       InternalGameData gameData = findMyGame();
       Game game = gameData.game;
 
-      Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+      Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
 
       // Not a move we made (probably the user typed it in)
       if ((unechoedGameMoves == null) || (unechoedGameMoves.size() == 0)) return;
@@ -1651,7 +1651,7 @@ public class JinFreechessConnection extends FreechessConnection
 
     // We do this because moves in bsetup mode cause position change events, not move events
     if (gameData.isBSetup) {
-      Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+      Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
       if ((unechoedGameMoves != null) && (unechoedGameMoves.size() != 0))
         unechoedGameMoves.removeElementAt(0);
     }
@@ -1660,7 +1660,7 @@ public class JinFreechessConnection extends FreechessConnection
   /**
    * Maps seek IDs to Seek objects currently in the sought list.
    */
-  private final Hashtable seeks = new Hashtable();
+  private final Hashtable<Integer, Seek> seeks = new Hashtable<>();
 
   /**
    * Returns the SeekListenerManager via which you can register and unregister SeekListeners.
@@ -1883,7 +1883,7 @@ public class JinFreechessConnection extends FreechessConnection
    * Maps offer indices to the <code>InternalGameData</code> objects representing the games in which
    * the offer was made.
    */
-  private final Hashtable offerIndicesToGameData = new Hashtable();
+  private final Hashtable<Object, InternalGameData> offerIndicesToGameData = new Hashtable<>();
 
   /**
    * Override processOffer to always return true, since we don't want the user to ever see these
@@ -2251,9 +2251,9 @@ public class JinFreechessConnection extends FreechessConnection
 
     sendCommand(moveToString(game, move), true, true, false);
 
-    Vector unechoedGameMoves = (Vector) unechoedMoves.get(game);
+    Vector<free.chess.Move> unechoedGameMoves = unechoedMoves.get(game);
     if (unechoedGameMoves == null) {
-      unechoedGameMoves = new Vector(2);
+      unechoedGameMoves = new Vector<>(2);
       unechoedMoves.put(game, unechoedGameMoves);
     }
     unechoedGameMoves.addElement(move);

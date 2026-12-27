@@ -73,22 +73,22 @@ public class FontSelectorPanel extends JPanel {
   /**
    * The list displaying possible font names.
    */
-  private final JList fontNamesList;
+  private final JList<String> fontNamesList;
 
   /**
    * The list displaying possible font sizes.
    */
-  private final JList fontSizesList;
+  private final JList<Integer> fontSizesList;
 
   /**
    * A Hashtable mapping <code>BooleanFontOption</code> id to <code>BooleanFontOptions</code>.
    */
-  private Hashtable fontOptions = new Hashtable();
+  private Hashtable<String, BooleanFontOption> fontOptions = new Hashtable<>();
 
   /**
    * A Hashtable mapping <code>BooleanFontOptions</code> to JCheckBoxes representing them.
    */
-  private Hashtable fontOptionCheckBoxes = new Hashtable();
+  private Hashtable<BooleanFontOption, JCheckBox> fontOptionCheckBoxes = new Hashtable<>();
 
   /**
    * The preview panel.
@@ -171,12 +171,12 @@ public class FontSelectorPanel extends JPanel {
    * specified sizes with specified options.
    */
   public FontSelectorPanel(String[] fontNames, int[] fontSizes, BooleanFontOption[] fontOptions) {
-    fontNamesList = new JList(fontNames);
+    fontNamesList = new JList<>(fontNames);
     fontNamesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
     Integer[] fontSizesInts = new Integer[fontSizes.length];
     for (int i = 0; i < fontSizes.length; i++) fontSizesInts[i] = Integer.valueOf(fontSizes[i]);
-    fontSizesList = new JList(fontSizesInts);
+    fontSizesList = new JList<>(fontSizesInts);
     fontSizesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
     for (int i = 0; i < fontOptions.length; i++) {

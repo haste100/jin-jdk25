@@ -44,32 +44,32 @@ public class PluginContainersMenu extends JMenu
    * Maps <code>PluginUIContainers</code> to <code>JCheckBoxMenuItems</code> which allow
    * showing/hiding them.
    */
-  private final Hashtable containersToVisCheckBoxes = new Hashtable();
+  private final Hashtable<PluginUIContainer, JCheckBoxMenuItem> containersToVisCheckBoxes = new Hashtable<>();
 
   /**
    * Maps <code>JCheckBoxMenuItems</code> that allow showing/hiding plugin ui containers to the said
    * containers.
    */
-  private final Hashtable visCheckBoxesToContainers = new Hashtable();
+  private final Hashtable<JCheckBoxMenuItem, PluginUIContainer> visCheckBoxesToContainers = new Hashtable<>();
 
   /**
    * Maps <code>PluginUIContainers</code> to <code>JRadioButtons</code> that control which container
    * is currently active.
    */
-  private final Hashtable containersToActiveRadioButtons = new Hashtable();
+  private final Hashtable<PluginUIContainer, JRadioButtonMenuItem> containersToActiveRadioButtons = new Hashtable<>();
 
   /**
    * Maps <code>JRadioButtons</code> that control which container is currently active to the said
    * containers.
    */
-  private final Hashtable activeRadioButtonsToContainers = new Hashtable();
+  private final Hashtable<JRadioButtonMenuItem, PluginUIContainer> activeRadioButtonsToContainers = new Hashtable<>();
 
   /**
    * The list of all menu items (including the separator) in this menu. We manage our own list
    * because on every add/remove of an item we need to rebuild the real menu. That we have to do
    * because JMenu.add(Component, int index) is completely broken under Swing 1.1.1.
    */
-  private final Vector items = new Vector();
+  private final Vector<javax.swing.JComponent> items = new Vector<>();
 
   /**
    * The position of the separator between checkboxes for showing/hiding containers and radio
@@ -81,16 +81,16 @@ public class PluginContainersMenu extends JMenu
    * Creates a new <code>PluginContainersMenu</code>.
    */
   public PluginContainersMenu() {
-    this(Utilities.EMPTY_ENUM);
+    this(java.util.Collections.emptyEnumeration());
   }
 
   /**
    * Creates a new <code>PluginContainersMenu</code> with the specified list of existing plugin ui
    * containers.
    */
-  public PluginContainersMenu(Enumeration existingContainers) {
+  public PluginContainersMenu(Enumeration<? extends PluginUIContainer> existingContainers) {
     while (existingContainers.hasMoreElements())
-      pluginContainerAdded((PluginUIContainer) existingContainers.nextElement());
+      pluginContainerAdded(existingContainers.nextElement());
   }
 
   /**

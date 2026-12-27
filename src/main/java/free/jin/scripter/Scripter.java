@@ -78,7 +78,7 @@ public class Scripter extends Plugin {
    * A hashtable mapping event type names to <code>ScriptDispatcher</code> instances supporting
    * those types of events.
    */
-  private final Hashtable dispatchers = new Hashtable();
+  private final Hashtable<String, ScriptDispatcher> dispatchers = new Hashtable<>();
 
   /**
    * The constructor. duh.
@@ -118,8 +118,8 @@ public class Scripter extends Plugin {
   public String[] getSupportedEventTypes() {
     Connection conn = getConn();
 
-    Enumeration eventTypesEnum = dispatchers.keys();
-    Vector eventTypesVector = new Vector(dispatchers.size());
+    Enumeration<String> eventTypesEnum = dispatchers.keys();
+    Vector<String> eventTypesVector = new Vector<>(dispatchers.size());
 
     while (eventTypesEnum.hasMoreElements()) {
       String eventType = (String) eventTypesEnum.nextElement();
@@ -209,7 +209,7 @@ public class Scripter extends Plugin {
    * Returns an array containing all the currently registered <code>Scripts</code>.
    */
   public Script[] getScripts() {
-    Vector scriptsVector = new Vector();
+    Vector<Script> scriptsVector = new Vector<>();
     String[] eventTypes = getSupportedEventTypes();
 
     for (int i = 0; i < eventTypes.length; i++) {
@@ -347,7 +347,7 @@ public class Scripter extends Plugin {
   /**
    * Maps old event type names to new ones.
    */
-  private Hashtable oldToNewEventTypes = null;
+  private Hashtable<String, String> oldToNewEventTypes = null;
 
   /**
    * Converts old event type names (which were shown to the user) into the new ones (which are only
@@ -355,7 +355,7 @@ public class Scripter extends Plugin {
    */
   private String eventTypeBackwardsCompatibility(String eventType) {
     if (oldToNewEventTypes == null) {
-      oldToNewEventTypes = new Hashtable();
+      oldToNewEventTypes = new Hashtable<>();
       oldToNewEventTypes.put("Chat (All types of tells)", "chat");
       oldToNewEventTypes.put("Connection", "connection");
       oldToNewEventTypes.put("Text (Unparsed text)", "plainText");
@@ -375,7 +375,7 @@ public class Scripter extends Plugin {
   /**
    * Maps event types (new ones) to a mapping of old event subtypes to new subtypes.
    */
-  private Hashtable eventTypesToOldToNewEventSubtypes;
+  private Hashtable<String, Hashtable<String, String>> eventTypesToOldToNewEventSubtypes;
 
   /**
    * Converts old event subtype names (which were shown to the user) into new ones (which are only
@@ -383,9 +383,9 @@ public class Scripter extends Plugin {
    */
   private String eventSubtypeBackwardsCompatibility(String eventType, String eventSubtype) {
     if (eventTypesToOldToNewEventSubtypes == null) {
-      eventTypesToOldToNewEventSubtypes = new Hashtable();
+      eventTypesToOldToNewEventSubtypes = new Hashtable<>();
 
-      Hashtable chatOldToNewSubtypes = new Hashtable();
+      Hashtable<String, String> chatOldToNewSubtypes = new Hashtable<>();
       chatOldToNewSubtypes.put("Personal Tell", "personalTell");
       chatOldToNewSubtypes.put("(BugHouse) Partner Tell", "partnerTell");
       chatOldToNewSubtypes.put("Shout", "shout");
@@ -400,14 +400,14 @@ public class Scripter extends Plugin {
       chatOldToNewSubtypes.put("Channel QTell", "channelQTell");
       eventTypesToOldToNewEventSubtypes.put("chat", chatOldToNewSubtypes);
 
-      Hashtable connectionOldToNewSubtypes = new Hashtable();
+      Hashtable<String, String> connectionOldToNewSubtypes = new Hashtable<>();
       connectionOldToNewSubtypes.put("Attempt", "attempt");
       connectionOldToNewSubtypes.put("Connect", "connect");
       connectionOldToNewSubtypes.put("Login", "login");
       connectionOldToNewSubtypes.put("Disconnect", "disconnect");
       eventTypesToOldToNewEventSubtypes.put("connection", connectionOldToNewSubtypes);
 
-      Hashtable gameOldToNewSubtypes = new Hashtable();
+      Hashtable<String, String> gameOldToNewSubtypes = new Hashtable<>();
       gameOldToNewSubtypes.put("Game Start", "gameStart");
       gameOldToNewSubtypes.put("Move", "move");
       gameOldToNewSubtypes.put("Takeback/Backward", "takebackOrBackward");
@@ -419,12 +419,12 @@ public class Scripter extends Plugin {
       gameOldToNewSubtypes.put("Game End", "gameEnd");
       eventTypesToOldToNewEventSubtypes.put("game", gameOldToNewSubtypes);
 
-      Hashtable seekOldToNewSubtypes = new Hashtable();
+      Hashtable<String, String> seekOldToNewSubtypes = new Hashtable<>();
       seekOldToNewSubtypes.put("Post", "post");
       seekOldToNewSubtypes.put("Withdraw", "withdraw");
       eventTypesToOldToNewEventSubtypes.put("seek", seekOldToNewSubtypes);
 
-      Hashtable friendsOldToNewSubtypes = new Hashtable();
+      Hashtable<String, String> friendsOldToNewSubtypes = new Hashtable<>();
       friendsOldToNewSubtypes.put("Online", "online");
       friendsOldToNewSubtypes.put("Connected", "connected");
       friendsOldToNewSubtypes.put("Disconnected", "disconnected");
@@ -435,7 +435,7 @@ public class Scripter extends Plugin {
 
     if ((eventType == null) || (eventSubtype == null)) return null;
 
-    Hashtable oldToNewSubtype = (Hashtable) eventTypesToOldToNewEventSubtypes.get(eventType);
+    Hashtable<String, String> oldToNewSubtype = eventTypesToOldToNewEventSubtypes.get(eventType);
     if (oldToNewSubtype == null) return eventSubtype;
 
     String newSubtype = (String) oldToNewSubtype.get(eventSubtype);
@@ -507,7 +507,7 @@ public class Scripter extends Plugin {
     /**
      * The list of user defined scripts we're running when the supported event occurs.
      */
-    private final Vector scripts = new Vector();
+    private final Vector<Script> scripts = new Vector<>();
 
     /**
      * The constructor. If we don't do this, jikes declares the constructor with default access for
@@ -757,8 +757,8 @@ public class Scripter extends Plugin {
     /**
      * Creates the basic set of variables for the specified GameEvent.
      */
-    private Vector createVarsVector(GameEvent evt) {
-      Vector vars = new Vector(29);
+    private Vector<Object[]> createVarsVector(GameEvent evt) {
+      Vector<Object[]> vars = new Vector<>(29);
 
       Game game = evt.getGame();
 
@@ -859,7 +859,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void gameStarted(GameStartEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       Object[][] vars = new Object[varsVector.size()][];
       varsVector.copyInto(vars);
 
@@ -868,7 +868,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void moveMade(MoveMadeEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"move", evt.getMove()});
       //      varsVector.addElement(new Object[]{"isNewMove", evt.isNew() ? Boolean.TRUE : Boolean.FALSE});
       // Since I'm not sure myself whether isNewMove does what it was intended to,
@@ -882,7 +882,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void positionChanged(PositionChangedEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"newPosition", evt.getPosition()});
 
       Object[][] vars = new Object[varsVector.size()][];
@@ -893,7 +893,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void takebackOccurred(TakebackEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"takebackCount", Integer.valueOf(evt.getTakebackCount())});
 
       Object[][] vars = new Object[varsVector.size()][];
@@ -904,7 +904,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void illegalMoveAttempted(IllegalMoveEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"illegalMove", evt.getMove()});
 
       Object[][] vars = new Object[varsVector.size()][];
@@ -915,7 +915,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void clockAdjusted(ClockAdjustmentEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"player", evt.getPlayer().toString().toLowerCase()});
       varsVector.addElement(new Object[] {"time", Integer.valueOf(evt.getTime())});
       varsVector.addElement(
@@ -929,7 +929,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void boardFlipped(BoardFlipEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(
           new Object[] {"isFlipped", evt.isFlipped() ? Boolean.TRUE : Boolean.FALSE});
 
@@ -959,7 +959,7 @@ public class Scripter extends Plugin {
           return;
       }
 
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       varsVector.addElement(new Object[] {"offerType", offerType});
       varsVector.addElement(
           new Object[] {"isOffered", evt.isOffered() ? Boolean.TRUE : Boolean.FALSE});
@@ -975,7 +975,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void gameEnded(GameEndEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
 
       int gameResult = evt.getGame().getResultCode();
       Player userPlayer = evt.getGame().getUserPlayer();
@@ -1046,7 +1046,7 @@ public class Scripter extends Plugin {
 
     @Override
     protected Object[][] getAvailableVars(String[] eventSubtypes) {
-      Vector varsVector = new Vector(29);
+      Vector<Object[]> varsVector = new Vector<>(29);
       Game game =
           new Game(
               Game.MY_GAME,
@@ -1241,8 +1241,8 @@ public class Scripter extends Plugin {
     /**
      * Creates the basic set of variables for the specified SeekEvent.
      */
-    private Vector createVarsVector(SeekEvent evt) {
-      Vector vars = new Vector(15);
+    private Vector<Object[]> createVarsVector(SeekEvent evt) {
+      Vector<Object[]> vars = new Vector<>(15);
 
       Seek seek = evt.getSeek();
 
@@ -1283,7 +1283,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void seekAdded(SeekEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       Object[][] vars = new Object[varsVector.size()][];
       varsVector.copyInto(vars);
 
@@ -1292,7 +1292,7 @@ public class Scripter extends Plugin {
 
     @Override
     public void seekRemoved(SeekEvent evt) {
-      Vector varsVector = createVarsVector(evt);
+      Vector<Object[]> varsVector = createVarsVector(evt);
       Object[][] vars = new Object[varsVector.size()][];
       varsVector.copyInto(vars);
 
@@ -1301,7 +1301,7 @@ public class Scripter extends Plugin {
 
     @Override
     protected Object[][] getAvailableVars(String[] eventSubtypes) {
-      Vector varsVector = new Vector(25);
+      Vector<Object[]> varsVector = new Vector<>(25);
 
       Seek seek =
           new Seek(

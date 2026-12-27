@@ -99,7 +99,7 @@ public final class PieceSet implements Resource, Comparable {
         classname = free.chess.ImagePiecePainter.class.getName();
     }
 
-    Class piecePainterClass = null;
+    Class<?> piecePainterClass = null;
 
     try {
       // First try loading it from within the url.

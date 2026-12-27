@@ -38,7 +38,7 @@ public abstract class IcsConsoleManager extends ConsoleManager {
    */
   @Override
   protected CustomConsoleDesignation loadCustomConsoleDesignation(
-      String prefsPrefix, String title, String encoding, List channels, Pattern messageRegex) {
+      String prefsPrefix, String title, String encoding, List<?> channels, Pattern messageRegex) {
     Preferences prefs = getPrefs();
 
     boolean includeShouts = prefs.getBool(prefsPrefix + "includeShouts", false);
@@ -56,7 +56,7 @@ public abstract class IcsConsoleManager extends ConsoleManager {
       String prefsPrefix,
       String title,
       String encoding,
-      List channels,
+      List<?> channels,
       Pattern messageRegex,
       boolean includeShouts,
       boolean includeCShouts);
@@ -79,13 +79,13 @@ public abstract class IcsConsoleManager extends ConsoleManager {
    */
   @Override
   public List parseConsoleChannelsPref(Object channelsPrefsValue) {
-    if (channelsPrefsValue == null) return Collections.EMPTY_LIST;
+    if (channelsPrefsValue == null) return Collections.emptyList();
 
     Map allChannels = getChannels();
-    List channels = new LinkedList();
+    List<free.jin.console.Channel> channels = new LinkedList<>();
     int[] channelNumbers = (int[]) channelsPrefsValue;
     for (int i = 0; i < channelNumbers.length; i++)
-      channels.add(allChannels.get(Integer.valueOf(channelNumbers[i])));
+      channels.add((free.jin.console.Channel) allChannels.get(Integer.valueOf(channelNumbers[i])));
 
     return channels;
   }

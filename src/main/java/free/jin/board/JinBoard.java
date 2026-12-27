@@ -40,12 +40,12 @@ public class JinBoard extends JBoard implements PaintHook {
   /**
    * A Vector holding the arrows of the board (instances of Arrow).
    */
-  private final Vector arrows = new Vector(3);
+  private final Vector<Arrow> arrows = new Vector<>(3);
 
   /**
    * A Vector holding the circles of the board (instances of Circle).
    */
-  private final Vector circles = new Vector(2);
+  private final Vector<Circle> circles = new Vector<>(2);
 
   /**
    * The default arrow color.

@@ -55,7 +55,7 @@ public class TableLayout implements LayoutManager2 {
   /**
    * A Vector of rows where each row is a Component array holding the components in that row.
    */
-  private final Vector rows = new Vector();
+  private final Vector<Component[]> rows = new Vector<>();
 
   /**
    * Creates a new TableLayout with the specified amount of columns, horizontal/vertical gaps

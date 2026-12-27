@@ -60,7 +60,7 @@ public class TextPrefsPanel extends PreferencesPanel {
   /**
    * A list of panels to be displayed. The items in the list are CategoryPanels.
    */
-  private final Vector categoryPanels = new Vector();
+  private final Vector<CategoryPanel> categoryPanels = new Vector<>();
 
   /**
    * The currently visible category panel.
@@ -329,7 +329,7 @@ public class TextPrefsPanel extends PreferencesPanel {
   protected void createLayout() {
     setLayout(new BorderLayout(10, 10));
 
-    final JList categoryList = new JList(categoryPanels);
+    final JList<CategoryPanel> categoryList = new JList<>(categoryPanels);
     categoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     JScrollPane scrollPane = new JScrollPane(categoryList);
 

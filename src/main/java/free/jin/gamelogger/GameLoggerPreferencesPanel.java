@@ -92,7 +92,7 @@ public class GameLoggerPreferencesPanel extends PreferencesPanel {
   /**
    * The list holding all the logging rules.
    */
-  private JList loggingRulesList;
+  private JList<Object> loggingRulesList;
 
   /**
    * The text field for the rule name.
@@ -232,7 +232,7 @@ public class GameLoggerPreferencesPanel extends PreferencesPanel {
 
     int loggingMode = gameLogger.getLoggingMode();
     String allGamesLogFile = gameLogger.getLogFileForAll();
-    Vector loggingRules = gameLogger.getLoggingRules();
+    Vector<?> loggingRules = gameLogger.getLoggingRules();
 
     logNoneButton = i18n.createRadioButton("logNoGamesRadioButton");
     logAllButton = i18n.createRadioButton("logAllGamesRadioButton");
@@ -305,10 +305,10 @@ public class GameLoggerPreferencesPanel extends PreferencesPanel {
     modeButtonsPanel.add(logAllHelpPanel);
     modeButtonsPanel.add(useRulesHelpPanel);
 
-    final DefaultListModel rulesListModel = new DefaultListModel();
+    final DefaultListModel<Object> rulesListModel = new DefaultListModel<>();
     for (int i = 0; i < loggingRules.size(); i++)
       rulesListModel.addElement(loggingRules.elementAt(i));
-    loggingRulesList = new JList(rulesListModel);
+    loggingRulesList = new JList<>(rulesListModel);
     loggingRulesList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     loggingRulesList.addListSelectionListener(
         new ListSelectionListener() {
@@ -573,7 +573,7 @@ public class GameLoggerPreferencesPanel extends PreferencesPanel {
   private void updateRuleFromUI(int ruleIndex) throws BadChangesException {
     I18n i18n = I18n.get(GameLoggerPreferencesPanel.class);
 
-    DefaultListModel rulesModel = (DefaultListModel) loggingRulesList.getModel();
+    DefaultListModel<Object> rulesModel = (DefaultListModel<Object>) loggingRulesList.getModel();
     Object item = rulesModel.getElementAt(ruleIndex);
 
     LoggingRule rule = (item instanceof LoggingRule) ? (LoggingRule) item : null;
@@ -693,7 +693,7 @@ public class GameLoggerPreferencesPanel extends PreferencesPanel {
 
     prefs.setString("logging.all.filename", interpretLoggingTarget(allGamesLogFile));
 
-    DefaultListModel loggingRulesModel = (DefaultListModel) loggingRulesList.getModel();
+    DefaultListModel<Object> loggingRulesModel = (DefaultListModel<Object>) loggingRulesList.getModel();
     int rulesCount = loggingRulesModel.size();
     prefs.setInt("logging.rules.count", rulesCount);
     for (int i = 0; i < rulesCount; i++) {

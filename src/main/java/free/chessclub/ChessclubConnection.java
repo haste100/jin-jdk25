@@ -76,12 +76,12 @@ public class ChessclubConnection extends free.util.Connection {
   /**
    * Maps rating keys to their english names.
    */
-  private final Hashtable ratingCategoryNames = new Hashtable();
+  private final Hashtable<Integer, String> ratingCategoryNames = new Hashtable<>();
 
   /**
    * Maps wild variant indices to their english names.
    */
-  private final Hashtable variantNames = new Hashtable();
+  private final Hashtable<Integer, String> variantNames = new Hashtable<>();
 
   /**
    * The PrintStream where this <code>ChessclubConnection</code> logs the commands we send to the
@@ -128,7 +128,7 @@ public class ChessclubConnection extends free.util.Connection {
   /**
    * The queue of commands we are to send on-login.
    */
-  private LinkedList onLoginCommandQueue = new LinkedList();
+  private LinkedList<String> onLoginCommandQueue = new LinkedList<>();
 
   /**
    * A list of listeners to our datagram events, lazily instantiated.
@@ -436,8 +436,7 @@ public class ChessclubConnection extends free.util.Connection {
       sendCommand("set-quietly style " + style, false, true, null);
       sendCommand("set-quietly interface " + interfaceVar, false, true, null);
 
-      for (Iterator i = onLoginCommandQueue.iterator(); i.hasNext(); ) {
-        String command = (String) i.next();
+      for (String command : onLoginCommandQueue) {
         sendCommand(command, false, false, null);
       }
       onLoginCommandQueue.clear();
@@ -524,7 +523,7 @@ public class ChessclubConnection extends free.util.Connection {
     String playerName = tokenizer.nextToken();
     String clientTag = tokenizer.hasMoreTokens() ? tokenizer.nextToken() : null;
 
-    List items = new LinkedList();
+    List<Object> items = new LinkedList<>();
     // Read until the matching ^Y]
     while (true) {
       int first = in.read();
@@ -705,7 +704,7 @@ public class ChessclubConnection extends free.util.Connection {
    * unknown yet.
    */
   public String getRatingCategoryName(int index) {
-    return (String) ratingCategoryNames.get(Integer.valueOf(index));
+    return ratingCategoryNames.get(Integer.valueOf(index));
   }
 
   /**
@@ -716,7 +715,7 @@ public class ChessclubConnection extends free.util.Connection {
    * yet.
    */
   public String getVariantName(int number) {
-    return (String) variantNames.get(Integer.valueOf(number));
+    return variantNames.get(Integer.valueOf(number));
   }
 
   /**

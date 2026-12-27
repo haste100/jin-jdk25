@@ -30,7 +30,7 @@ public class MapURLStreamHandlerFactory implements URLStreamHandlerFactory {
    * A hashtable mapping protocol names to instances of <code>URLStreamHandler</code> which handle
    * that protocol.
    */
-  private final Hashtable handlers = new Hashtable();
+  private final Hashtable<String, URLStreamHandler> handlers = new Hashtable<>();
 
   /**
    * Creates a new, empty, <code>MapURLStreamHandlerFactory</code>.

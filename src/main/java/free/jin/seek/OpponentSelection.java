@@ -58,10 +58,10 @@ public final class OpponentSelection {
    * Creates a new <code>OpponentSelection</code> with the specified list of opponents for easy
    * selection and an initial value.
    */
-  public OpponentSelection(ListModel easyAccessOpponents, ServerUser initialOpponent) {
+  public OpponentSelection(ListModel<Object> easyAccessOpponents, ServerUser initialOpponent) {
     I18n i18n = I18n.get(OpponentSelection.class);
 
-    this.box = new FixedJComboBox(new ListWrapperComboBoxModel(easyAccessOpponents));
+    this.box = new FixedJComboBox<Object>(new ListWrapperComboBoxModel<>(easyAccessOpponents));
     box.setEditable(true);
     box.setSelectedItem(initialOpponent);
 

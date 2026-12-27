@@ -100,22 +100,22 @@ public class BoardManager extends Plugin
   /**
    * A Hashtable mapping Game objects to BoardPanel objects which are currently used.
    */
-  protected final Hashtable gamesToBoardPanels = new Hashtable();
+  protected final Hashtable<Game, BoardPanel> gamesToBoardPanels = new Hashtable<>();
 
   /**
    * A Hashtable mapping PluginUIContainer objects to BoardPanels they contain.
    */
-  protected final Hashtable containersToBoardPanels = new Hashtable();
+  protected final Hashtable<PluginUIContainer, BoardPanel> containersToBoardPanels = new Hashtable<>();
 
   /**
    * A Hashtable mapping BoardPanels to their PluginUIContainers.
    */
-  protected final Hashtable boardPanelsToContainers = new Hashtable();
+  protected final Hashtable<BoardPanel, PluginUIContainer> boardPanelsToContainers = new Hashtable<>();
 
   /**
    * A list of the PluginUIContainers in the order they were created.
    */
-  protected final Vector containers = new Vector();
+  protected final Vector<PluginUIContainer> containers = new Vector<>();
 
   /**
    * A <code>BeanProperties</code> object where we keep our properties.
@@ -182,9 +182,9 @@ public class BoardManager extends Plugin
    */
   protected void playSoundImpl(String eventName) {
     try {
-      Class soundManagerClass = Class.forName("free.jin.sound.SoundManager");
+      Class<?> soundManagerClass = Class.forName("free.jin.sound.SoundManager");
       Method playEventSoundMethod =
-          soundManagerClass.getMethod("playEventSound", new Class[] {String.class});
+          soundManagerClass.getMethod("playEventSound", String.class);
 
       playEventSoundMethod.invoke(soundManager, new Object[] {eventName});
     } catch (ClassNotFoundException e) {
@@ -1008,11 +1008,8 @@ public class BoardManager extends Plugin
   public void connectionLost(Connection conn) {
     // We need to copy them to a Vector because you can't use an Enumeration
     // while modifying its HashTable, and gameEndCleanup modifies the HashTable
-    Vector games = new Vector();
-    Enumeration gamesEnum = gamesToBoardPanels.keys();
-    while (gamesEnum.hasMoreElements()) games.addElement(gamesEnum.nextElement());
-
-    for (int i = 0; i < games.size(); i++) gameEndCleanup((Game) games.elementAt(i));
+    List<Game> games = new ArrayList<>(gamesToBoardPanels.keySet());
+    for (Game game : games) gameEndCleanup(game);
   }
 
   /**
@@ -1049,9 +1046,7 @@ public class BoardManager extends Plugin
    * Returns whether the user is currently playing a game.
    */
   public boolean isUserPlaying() {
-    Enumeration games = gamesToBoardPanels.keys();
-    while (games.hasMoreElements()) {
-      Game game = (Game) games.nextElement();
+    for (Game game : gamesToBoardPanels.keySet()) {
       if ((game.getGameType() == Game.MY_GAME) && game.isPlayed()) return true;
     }
 
@@ -1120,8 +1115,7 @@ public class BoardManager extends Plugin
    */
   private int getVisibleBoardContainers() {
     int count = 0;
-    for (Iterator i = containersToBoardPanels.keySet().iterator(); i.hasNext(); ) {
-      PluginUIContainer boardContainer = (PluginUIContainer) i.next();
+    for (PluginUIContainer boardContainer : containersToBoardPanels.keySet()) {
       if (boardContainer.isVisible()) count++;
     }
     return count;
@@ -1308,15 +1302,15 @@ public class BoardManager extends Plugin
     public void actionPerformed(ActionEvent evt) {
       int offset = (evt.getModifiers() & ActionEvent.ALT_MASK) == 0 ? 1 : -1;
 
-      List boardPatterns = new ArrayList(getResources("boards").values());
-      Collections.sort(boardPatterns);
-
-      int currentIndex = Collections.binarySearch(boardPatterns, getBoardPattern());
+      List<BoardPattern> boardPatterns = new ArrayList<>();
+      for (Object o : getResources("boards").values()) boardPatterns.add((BoardPattern) o);
+      boardPatterns.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+      int currentIndex = Collections.binarySearch(boardPatterns, getBoardPattern(), (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
       int newIndex;
       if (currentIndex < 0) newIndex = 0;
       else newIndex = (currentIndex + offset) % boardPatterns.size();
 
-      setBoardPattern((BoardPattern) boardPatterns.get(newIndex));
+      setBoardPattern(boardPatterns.get(newIndex));
     }
   }
 
@@ -1340,15 +1334,15 @@ public class BoardManager extends Plugin
     public void actionPerformed(ActionEvent evt) {
       int offset = (evt.getModifiers() & ActionEvent.ALT_MASK) == 0 ? 1 : -1;
 
-      List pieceSets = new ArrayList(getResources("pieces").values());
-      Collections.sort(pieceSets);
-
-      int currentIndex = Collections.binarySearch(pieceSets, getPieceSet());
+      List<PieceSet> pieceSets = new ArrayList<>();
+      for (Object o : getResources("pieces").values()) pieceSets.add((PieceSet) o);
+      pieceSets.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+      int currentIndex = Collections.binarySearch(pieceSets, getPieceSet(), (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
       int newIndex;
       if (currentIndex < 0) newIndex = 0;
       else newIndex = (currentIndex + offset) % pieceSets.size();
 
-      setPieceSet((PieceSet) pieceSets.get(newIndex));
+      setPieceSet(pieceSets.get(newIndex));
     }
   }
 }

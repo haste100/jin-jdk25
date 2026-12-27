@@ -72,7 +72,7 @@ public interface FriendsConnection extends Connection {
    * or the server decided to notify us of the login of some user (for example, if we have an
    * adjourned game with him).
    */
-  Collection getOnlineFriends();
+  Collection<ServerUser> getOnlineFriends();
 
   /**
    * Returns whether the specified user is a friend and is online.

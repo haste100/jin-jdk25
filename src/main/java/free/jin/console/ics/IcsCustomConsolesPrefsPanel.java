@@ -314,13 +314,13 @@ public class IcsCustomConsolesPrefsPanel extends CustomConsolesPrefsPanel {
    * {@inheritDoc}
    */
   @Override
-  protected List parseChannelsListDisplayString(String channelsString) throws BadChangesException {
-    Map allChannels = consoleManager.getChannels();
-    List channels = new LinkedList();
+  protected List<free.jin.console.Channel> parseChannelsListDisplayString(String channelsString) throws BadChangesException {
+    Map<?, ?> allChannels = consoleManager.getChannels();
+    List<free.jin.console.Channel> channels = new LinkedList<>();
     String[] channelNumbers = TextUtilities.getTokens(channelsString, ", ");
     for (int i = 0; i < channelNumbers.length; i++) {
       try {
-        channels.add(allChannels.get(Integer.valueOf(channelNumbers[i].trim())));
+        channels.add((free.jin.console.Channel) allChannels.get(Integer.valueOf(channelNumbers[i].trim())));
       } catch (NumberFormatException e) {
         I18n i18n = I18n.get(IcsCustomConsolesPrefsPanel.class);
         throw new BadChangesException(

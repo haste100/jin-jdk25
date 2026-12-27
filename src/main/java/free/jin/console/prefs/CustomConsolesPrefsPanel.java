@@ -87,12 +87,12 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
   /**
    * The list model of console specs.
    */
-  protected final DefaultListModel consoles;
+  protected final DefaultListModel<ConsoleSpec> consoles;
 
   /**
    * The <code>JList</code> displaying the console specs.
    */
-  protected final JList consolesList;
+  protected final JList<ConsoleSpec> consolesList;
 
   /**
    * The "Add Console" button.
@@ -122,22 +122,22 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
   /**
    * The <code>ComboBoxModel</code> of the window box.
    */
-  private final DefaultComboBoxModel windowModel = new DefaultComboBoxModel();
+  private final DefaultComboBoxModel<String> windowModel = new DefaultComboBoxModel<>();
 
   /**
    * The combo box for the console's window.
    */
-  protected final JComboBox windowBox;
+  protected final JComboBox<String> windowBox;
 
   /**
    * The <code>ComboBoxModel</code> of the encoding box.
    */
-  private final DefaultComboBoxModel encodingModel = new DefaultComboBoxModel();
+  private final DefaultComboBoxModel<Object> encodingModel = new DefaultComboBoxModel<>();
 
   /**
    * The combo box for the console's encoding.
    */
-  protected final JComboBox encodingBox;
+  protected final JComboBox<Object> encodingBox;
 
   /**
    * The text field for the console's channels.
@@ -220,15 +220,15 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     I18n i18n = I18n.get(CustomConsolesPrefsPanel.class);
 
     this.consoleManager = consoleManager;
-    this.consoles = new DefaultListModel();
-    this.consolesList = new JList(consoles);
+    this.consoles = new DefaultListModel<>();
+    this.consolesList = new JList<>(consoles);
     this.addConsoleButton = i18n.createButton("addConsoleButton");
     this.removeConsoleButton = i18n.createButton("removeConsoleButton");
     this.moveUpButton = i18n.createButton("moveUpButton");
     this.moveDownButton = i18n.createButton("moveDownButton");
     this.titleField = new JTextField();
-    this.windowBox = new JComboBox(windowModel);
-    this.encodingBox = new JComboBox(encodingModel);
+    this.windowBox = new JComboBox<>(windowModel);
+    this.encodingBox = new JComboBox<>(encodingModel);
     this.channelsField = new JTextField();
     this.addRemoveChannels = new AddRemoveButtons();
     this.messageRegexField = new JTextField();
@@ -470,18 +470,16 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     windowBox.setEditable(true);
 
     encodingModel.addElement(null); // Default encoding
-    Map categoriesToEncodings = Encodings.categoriesToEncodings();
-    Map categoriesToNames = Encodings.categoriesToNames();
-    for (Iterator i = Encodings.categories().iterator(); i.hasNext(); ) {
-      String category = (String) i.next();
-      List encodings = (List) categoriesToEncodings.get(category);
-      String categoryName = (String) categoriesToNames.get(category);
+    Map<String, List<Charset>> categoriesToEncodings = Encodings.categoriesToEncodings();
+    Map<String, String> categoriesToNames = Encodings.categoriesToNames();
+    for (String category : Encodings.categories()) {
+      List<Charset> encodings = categoriesToEncodings.get(category);
+      String categoryName = categoriesToNames.get(category);
 
       if (encodings.isEmpty()) continue;
 
       encodingModel.addElement(categoryName);
-      for (Iterator j = encodings.iterator(); j.hasNext(); ) {
-        Charset encoding = (Charset) j.next();
+      for (Charset encoding : encodings) {
         encodingModel.addElement(encoding);
       }
     }
@@ -528,10 +526,10 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
                 if (spec == null) return;
 
                 ConsoleManager consoleManager = CustomConsolesPrefsPanel.this.consoleManager;
-                SortedMap channels = new TreeMap(consoleManager.getChannels());
+                SortedMap<Object, Object> channels = new TreeMap<Object, Object>(consoleManager.getChannels());
                 channels.values().removeAll(spec.getChannels());
                 Channel[] channelsArr =
-                    (Channel[]) channels.values().toArray(new Channel[channels.size()]);
+                    channels.values().toArray(new Channel[channels.size()]);
                 final ChannelsPopup popup = new ChannelsPopup(channelsArr);
 
                 popup.addActionListener(
@@ -560,7 +558,7 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
                 final ConsoleSpec spec = (ConsoleSpec) consolesList.getSelectedValue();
                 if (spec == null) return;
 
-                Channel[] channelsArr = (Channel[]) spec.getChannels().toArray(new Channel[0]);
+                Channel[] channelsArr = spec.getChannels().toArray(new Channel[0]);
                 final ChannelsPopup popup = new ChannelsPopup(channelsArr);
 
                 popup.addActionListener(
@@ -688,7 +686,7 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
       String encoding = spec.getEncoding();
       Charset charset = encoding == null ? null : Charset.forName(encoding);
       int selectedIndex = -1;
-      ListModel encodingsModel = encodingBox.getModel();
+      ListModel<Object> encodingsModel = encodingBox.getModel();
       for (int i = 0; i < encodingModel.getSize(); i++) {
         if (Utilities.areEqual(charset, encodingsModel.getElementAt(i))) {
           selectedIndex = i;
@@ -727,13 +725,13 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
   /**
    * Creates a string to be displayed in the channels field for the specified channels.
    */
-  protected abstract String makeChannelListDisplayString(List channels);
+  protected abstract String makeChannelListDisplayString(List<Channel> channels);
 
   /**
    * Parses the string displayed in the channels field and returns the corresponding list of
    * channels. Throws a {@link BadChangesException} if the value is badly formatted.
    */
-  protected abstract List parseChannelsListDisplayString(String channels)
+  protected abstract List<Channel> parseChannelsListDisplayString(String channels)
       throws BadChangesException;
 
   /**
@@ -750,7 +748,7 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     String title = titleField.getText();
     String window = (String) windowBox.getSelectedItem();
     Charset encoding = (Charset) encodingBox.getSelectedItem();
-    List channels = parseChannelsListDisplayString(channelsField.getText());
+    List<Channel> channels = parseChannelsListDisplayString(channelsField.getText());
     String matchRegex = messageRegexField.getText();
 
     if ((title == null) || "".equals(title)) {
@@ -818,13 +816,13 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     Preferences prefs = consoleManager.getPrefs();
 
     // Store custom windows list
-    Set customWindows = new TreeSet();
+    Set<String> customWindows = new TreeSet<>();
     for (int i = 0; i < consoles.size(); i++) {
       ConsoleSpec spec = (ConsoleSpec) consoles.get(i);
       String window = spec.getWindow();
       if (!MAIN_WINDOW_NAME.equals(window)) customWindows.add(window);
     }
-    List customWindowsList = new ArrayList(customWindows);
+    List<String> customWindowsList = new ArrayList<>(customWindows);
     for (int i = 0; i < customWindowsList.size(); i++) {
       String title = (String) customWindowsList.get(i);
       prefs.setString("containers.custom." + i + ".title", title);
@@ -861,7 +859,6 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
 
     spec.setTitle(prefs.getString(prefix + "title"));
     spec.setEncoding(prefs.getString(prefix + "encoding", null));
-    spec.setChannels(consoleManager.parseConsoleChannelsPref(prefs.get(prefix + "channels", null)));
     spec.setMessageRegex(prefs.getString(prefix + "messageRegex", null));
 
     String containerId = prefs.getString(prefix + "container.id", ConsoleManager.MAIN_CONTAINER_ID);
@@ -931,7 +928,7 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     /**
      * The list of channels the console is showing.
      */
-    private final List channels = new LinkedList();
+    private final List<Channel> channels = new LinkedList<>();
 
     /**
      * The regular expression that messages are matched against to determine whether they are
@@ -984,14 +981,14 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
     /**
      * Returns the list of channels.
      */
-    public List getChannels() {
+    public List<Channel> getChannels() {
       return Collections.unmodifiableList(channels);
     }
 
     /**
      * Sets the list of channels.
      */
-    public void setChannels(List channels) {
+    public void setChannels(List<Channel> channels) {
       this.channels.clear();
       this.channels.addAll(channels);
     }
@@ -1048,12 +1045,12 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
      * Creates a new <code>ChannelsPopup</code> with the specified list of channels.
      */
     public ChannelsPopup(Channel[] channels) {
-      super(new JComboBox());
+      super(new JComboBox<Object>());
 
       this.channels = channels;
 
       for (int i = 0; i < channels.length; i++)
-        comboBox.addItem(makeChannelPopupString(channels[i]));
+        ((JComboBox<Object>) comboBox).addItem(makeChannelPopupString(channels[i]));
 
       comboBox.setSelectedItem(null);
       list.setVisibleRowCount(Math.min(10, channels.length));
@@ -1090,19 +1087,20 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
    * this is completely unnecessary, except for swing-layout (AquaBaseline, for example, finds a
    * combo box's baseline correctly only if the renderer is an instance of JLabel).
    */
-  private class EncodingBoxCellRenderer extends JLabel implements ListCellRenderer {
+  private class EncodingBoxCellRenderer extends JLabel implements ListCellRenderer<Object> {
 
     /**
      * The delegate renderer (the box's original renderer).
      */
-    private final ListCellRenderer delegateRenderer;
+    private final ListCellRenderer<Object> delegateRenderer;
 
     /**
      * Creates a new {@link EncodingBoxCellRenderer} with the specified box's original renderer, to
      * whom we'll delegate the actual rendering.
      */
-    public EncodingBoxCellRenderer(ListCellRenderer delegateRenderer) {
-      this.delegateRenderer = delegateRenderer;
+    @SuppressWarnings("unchecked")
+    public EncodingBoxCellRenderer(ListCellRenderer<?> delegateRenderer) {
+      this.delegateRenderer = (ListCellRenderer<Object>) delegateRenderer;
     }
 
     /**
@@ -1110,7 +1108,7 @@ public abstract class CustomConsolesPrefsPanel extends PreferencesPanel {
      */
     @Override
     public Component getListCellRendererComponent(
-        JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+        JList<? extends Object> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
 
       boolean isDefaultCharset = (value == null);
       boolean isCharset = (value instanceof Charset) || isDefaultCharset;

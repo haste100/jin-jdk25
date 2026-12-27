@@ -30,7 +30,7 @@ public abstract class AbstractTabbedPaneModel implements TabbedPaneModel {
   /**
    * The list of registered <code>TabbedPaneListener</code>s.
    */
-  private final List listeners = new LinkedList();
+  private final List<TabbedPaneListener> listeners = new LinkedList<>();
 
   /**
    * {@inheritDoc}

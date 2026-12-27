@@ -26,12 +26,12 @@ public class Ivar {
   /**
    * Maps ivar indices to ivars.
    */
-  private final static Hashtable INDEX_TO_IVAR = new Hashtable();
+  private final static Hashtable<Object, Object> INDEX_TO_IVAR = new Hashtable<>();
 
   /**
    * Maps ivar names to ivars.
    */
-  private final static Hashtable NAME_TO_IVAR = new Hashtable();
+  private final static Hashtable<Object, Object> NAME_TO_IVAR = new Hashtable<>();
 
   /**
    * The compressmove ivar. Issue "help iv_compressmove" on FICS for more information.

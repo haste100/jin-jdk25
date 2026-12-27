@@ -75,7 +75,7 @@ public class ChannelTextPrefsPanel extends TextPrefsPanel {
   /**
    * A Vector holding all the <code>ChannelPanels</code>.
    */
-  private Vector channelPanels;
+  private Vector<ChannelsCategoryPanel> channelPanels;
 
   /**
    * Creates a new <code>ChannelTextPrefsPanel</code> for the specified <code>ConsoleManager</code>.
@@ -104,7 +104,7 @@ public class ChannelTextPrefsPanel extends TextPrefsPanel {
       ChannelsCategoryPanel channelCategoryPanel =
           createChannelsCategoryPanel(categoryName, categoryIDs, channelsCount);
       if (channelPanels == null) // Can't initialize in the constructor because this
-      channelPanels = new Vector(); // method is called from the superclass' constructor.
+      channelPanels = new Vector<>(); // method is called from the superclass' constructor.
       channelPanels.addElement(channelCategoryPanel);
 
       return channelCategoryPanel;

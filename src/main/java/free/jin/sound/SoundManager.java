@@ -64,22 +64,22 @@ public class SoundManager extends Plugin
   /**
    * Maps sound filenames to AudioClips loaded from those filenames.
    */
-  protected final static Hashtable FILENAMES_TO_AUDIO_CLIPS = new Hashtable();
+  protected final static Hashtable<String, AudioClip> FILENAMES_TO_AUDIO_CLIPS = new Hashtable<>();
 
   /**
    * Maps chat patterns to filenames containing the sound data.
    */
-  protected final Hashtable chatPatternsToFilenames = new Hashtable();
+  protected final Hashtable<java.util.regex.Pattern, String> chatPatternsToFilenames = new Hashtable<>();
 
   /**
    * Maps text patterns to filenames containing the sound data.
    */
-  protected final Hashtable textPatternsToFilenames = new Hashtable();
+  protected final Hashtable<java.util.regex.Pattern, String> textPatternsToFilenames = new Hashtable<>();
 
   /**
    * Maps event names such as ("OnConnect") to AudioClips.
    */
-  protected final Hashtable eventsToAudioClips = new Hashtable();
+  protected final Hashtable<String, AudioClip> eventsToAudioClips = new Hashtable<>();
 
   /**
    * True when the plugin is "on", i.e. sounds are on.
@@ -163,7 +163,7 @@ public class SoundManager extends Plugin
    * Loads patterns and their corresponding sounds of the given type, mapping the patterns to sound
    * filenames in the given Hashtable.
    */
-  private void loadPatternSounds(String type, Hashtable map) {
+  private void loadPatternSounds(String type, Hashtable<java.util.regex.Pattern, String> map) {
     Preferences prefs = getPrefs();
     int numPatterns = prefs.getInt("num-" + type + "-patterns", 0);
 

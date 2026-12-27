@@ -617,7 +617,7 @@ public class ChesslikeGenericVariant implements WildVariant {
    * {@inheritDoc}
    */
   @Override
-  public Collection getTargetSquares(Position pos, Square square) {
+  public Collection<Square> getTargetSquares(Position pos, Square square) {
     checkPosition(pos);
 
     return getChessTargetSquares(pos, square);
@@ -631,9 +631,9 @@ public class ChesslikeGenericVariant implements WildVariant {
    * {@link #isEnPassant(Position, Square, Square, ChessPiece)}, which may be overridden, but it may
    * be used via {@link Chess#getInstance()} from a non-subclass variant.
    */
-  public Collection getChessTargetSquares(Position pos, Square square) {
+  public Collection<Square> getChessTargetSquares(Position pos, Square square) {
     ChessPiece piece = (ChessPiece) pos.getPieceAt(square);
-    if (piece == null) return Collections.EMPTY_SET;
+    if (piece == null) return Collections.emptySet();
 
     if (piece.isKing()) return getKingTargetSquares(pos, square);
     else if (piece.isQueen()) return getQueenTargetSquares(pos, square);
@@ -647,8 +647,8 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns the target squares for a piece which jumps to its destination (king and knight).
    */
-  public static Collection getJumpingTargetSquares(Position pos, Square square, int[][] offsets) {
-    List targetSquares = new LinkedList();
+  public static Collection<Square> getJumpingTargetSquares(Position pos, Square square, int[][] offsets) {
+    List<Square> targetSquares = new LinkedList<>();
 
     int file = square.getFile();
     int rank = square.getRank();
@@ -675,9 +675,9 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns the target squares for a piece which slides to its destination (queen, rook, bishop).
    */
-  public static Collection getSlidingTargetSquares(
+  public static Collection<Square> getSlidingTargetSquares(
       Position pos, Square square, int[][] directions) {
-    List targetSquares = new LinkedList();
+    List<Square> targetSquares = new LinkedList<>();
 
     int file = square.getFile();
     int rank = square.getRank();
@@ -728,8 +728,8 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns target squares for a king.
    */
-  protected Collection getKingTargetSquares(Position pos, Square square) {
-    Collection targetSquares = getJumpingTargetSquares(pos, square, KING_OFFSETS);
+  protected Collection<Square> getKingTargetSquares(Position pos, Square square) {
+    Collection<Square> targetSquares = getJumpingTargetSquares(pos, square, KING_OFFSETS);
 
     // Attempt castling.
     for (int file = 0; file < 8; file++) {
@@ -759,7 +759,7 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns target squares for a queen.
    */
-  protected Collection getQueenTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getQueenTargetSquares(Position pos, Square square) {
     return getSlidingTargetSquares(pos, square, QUEEN_DIRECTIONS);
   }
 
@@ -772,7 +772,7 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns target squares for a rook.
    */
-  protected Collection getRookTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getRookTargetSquares(Position pos, Square square) {
     return getSlidingTargetSquares(pos, square, ROOK_DIRECTIONS);
   }
 
@@ -785,7 +785,7 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns target squares for a bishop.
    */
-  protected Collection getBishopTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getBishopTargetSquares(Position pos, Square square) {
     return getSlidingTargetSquares(pos, square, BISHOP_DIRECTIONS);
   }
 
@@ -807,15 +807,15 @@ public class ChesslikeGenericVariant implements WildVariant {
   /**
    * Returns target squares for a knight.
    */
-  protected Collection getKnightTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getKnightTargetSquares(Position pos, Square square) {
     return getJumpingTargetSquares(pos, square, KNIGHT_OFFSETS);
   }
 
   /**
    * Returns target squares for a pawn.
    */
-  protected Collection getPawnTargetSquares(Position pos, Square square) {
-    List targetSquares = new LinkedList();
+  protected Collection<Square> getPawnTargetSquares(Position pos, Square square) {
+    List<Square> targetSquares = new LinkedList<>();
 
     int file = square.getFile();
     int rank = square.getRank();

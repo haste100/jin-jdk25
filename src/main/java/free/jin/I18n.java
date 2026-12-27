@@ -58,7 +58,7 @@ public class I18n {
   /**
    * A cache of <code>I18n</code> objects.
    */
-  private static final Map cache = new HashMap();
+  private static final Map<Object, I18n> cache = new HashMap<>();
 
   /**
    * The name of the OS we're running under.

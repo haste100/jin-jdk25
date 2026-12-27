@@ -64,7 +64,7 @@ public class PluginContext {
   /**
    * A list of the actions in this session.
    */
-  private final DefaultListModel actions = new DefaultListModel();
+  private final DefaultListModel<JinAction> actions = new DefaultListModel<>();
 
   /**
    * Creates a new <code>PluginContext</code> with the specified information.
@@ -183,7 +183,7 @@ public class PluginContext {
    * Returns a list of currently available actions. Listeners to the <code>ListModel</code> will
    * receive notification when actions are added.
    */
-  public ListModel getActions() {
+  public ListModel<JinAction> getActions() {
     return actions;
   }
 

@@ -97,7 +97,7 @@ public class Shatranj extends NoCastlingVariant {
   /**
    * Returns target squares for a fers.
    */
-  private Collection getFersTargetSquares(Position pos, Square square) {
+  private Collection<Square> getFersTargetSquares(Position pos, Square square) {
     return getJumpingTargetSquares(pos, square, FERS_DIRECTIONS);
   }
 
@@ -105,7 +105,7 @@ public class Shatranj extends NoCastlingVariant {
    * Overrides to return the shatranj queen (fers) target squares.
    */
   @Override
-  protected Collection getQueenTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getQueenTargetSquares(Position pos, Square square) {
     checkPosition(pos);
 
     return getFersTargetSquares(pos, square);
@@ -121,7 +121,7 @@ public class Shatranj extends NoCastlingVariant {
   /**
    * Returns target squares for an elephant (bishop).
    */
-  private Collection getElephantTargetSquares(Position pos, Square square) {
+  private Collection<Square> getElephantTargetSquares(Position pos, Square square) {
     return getJumpingTargetSquares(pos, square, ELEPHANT_DIRECTIONS);
   }
 
@@ -129,7 +129,7 @@ public class Shatranj extends NoCastlingVariant {
    * Overrides to return the shatranj bishop (elephant) target squares.
    */
   @Override
-  protected Collection getBishopTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getBishopTargetSquares(Position pos, Square square) {
     checkPosition(pos);
 
     return getElephantTargetSquares(pos, square);
@@ -138,9 +138,9 @@ public class Shatranj extends NoCastlingVariant {
   /**
    * Returns target squares for a pawn. In shatranj there is no double pawn push and no en-passant.
    */
-  private Collection getShatranjPawnTargetSquares(Position pos, Square square) {
-    Collection chessPawnTargets = super.getPawnTargetSquares(pos, square);
-    List targetSquares = new LinkedList();
+  private Collection<Square> getShatranjPawnTargetSquares(Position pos, Square square) {
+    Collection<Square> chessPawnTargets = super.getPawnTargetSquares(pos, square);
+    List<Square> targetSquares = new LinkedList<>();
     Chess chess = Chess.getInstance();
 
     // Filter en-passant and double pawn pushes.
@@ -163,7 +163,7 @@ public class Shatranj extends NoCastlingVariant {
    * Overrides to return the shatranj pawn target squares.
    */
   @Override
-  protected Collection getPawnTargetSquares(Position pos, Square square) {
+  protected Collection<Square> getPawnTargetSquares(Position pos, Square square) {
     checkPosition(pos);
 
     return getShatranjPawnTargetSquares(pos, square);

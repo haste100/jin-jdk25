@@ -89,7 +89,7 @@ public class ConsoleTextPane extends FixedJTextPane {
   /**
    * We keep the links here.
    */
-  private Vector links = new Vector();
+  private Vector<Link> links = new Vector<>();
 
   /**
    * Our regular cursor (our real cursor might be hand while over a link).

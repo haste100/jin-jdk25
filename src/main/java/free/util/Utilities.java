@@ -122,7 +122,7 @@ public class Utilities {
    * the <code>Hashtable</code>. The old value mapped to the specified key is returned, or
    * <code>null</code> if no value was mapped to the key.
    */
-  public static Object put(Hashtable table, Object key, Object value) {
+  public static <K, V> V put(Hashtable<K, V> table, K key, V value) {
     return value == null ? table.remove(key) : table.put(key, value);
   }
 

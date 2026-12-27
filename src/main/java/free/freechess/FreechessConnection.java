@@ -84,12 +84,12 @@ public class FreechessConnection extends Connection {
    * A Hashtable of lines that need to be filtered out. Maps <code>String</code>s to
    * <code>Integer</code>s specified how many of these lines need to be filtered.
    */
-  private final Hashtable linesToFilter = new Hashtable();
+  private final Hashtable<Object, Integer> linesToFilter = new Hashtable<>();
 
   /**
    * The queue of commands we are to send on-login.
    */
-  private LinkedList onLoginCommandQueue = new LinkedList();
+  private LinkedList<String> onLoginCommandQueue = new LinkedList<>();
 
   /**
    * The value we're supposed to assign to the interface variable during login.

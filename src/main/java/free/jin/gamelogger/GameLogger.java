@@ -105,7 +105,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
   /**
    * Maps Game objects to GameInfo objects.
    */
-  private final Hashtable gamesToGameInfo = new Hashtable();
+  private final Hashtable<Game, GameInfo> gamesToGameInfo = new Hashtable<>();
 
   /**
    * The current logging mode.
@@ -120,7 +120,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
   /**
    * A Vector of LoggingRules.
    */
-  private Vector loggingRules;
+  private Vector<LoggingRule> loggingRules;
 
   /**
    * Sets the plugin context - returns <code>false</code> if the connection is not an instance of
@@ -152,8 +152,8 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
   /**
    * Returns a deep copy of the <code>loggingRules</code> Vector.
    */
-  public Vector getLoggingRules() {
-    Vector rules = new Vector(loggingRules.size());
+  public Vector<LoggingRule> getLoggingRules() {
+    Vector<LoggingRule> rules = new Vector<>(loggingRules.size());
     for (int i = 0; i < loggingRules.size(); i++) {
       LoggingRule rule = (LoggingRule) loggingRules.elementAt(i);
       rules.addElement(new LoggingRule(rule));
@@ -215,7 +215,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
     if ((allGamesLogFile == null) && (loggingMode == LOG_ALL)) loggingMode = LOG_NONE;
 
     int rulesCount = prefs.getInt("logging.rules.count", 0);
-    loggingRules = new Vector(rulesCount);
+    loggingRules = new Vector<>(rulesCount);
 
     for (int i = 0; i < rulesCount; i++) {
       String name = prefs.getString("logging.rule-" + (i + 1) + ".name");
@@ -323,7 +323,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
         return new String[0];
       }
 
-      Vector files = new Vector();
+      Vector<String> files = new Vector<>();
       for (int i = 0; i < loggingRules.size(); i++) {
         LoggingRule rule = (LoggingRule) loggingRules.elementAt(i);
         String condition = rule.getCondition();
@@ -622,7 +622,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
     /**
      * The move list.
      */
-    public Vector movelist;
+    public Vector<Move> movelist;
 
     /**
      * A Date object representing the time when the game started.
@@ -634,7 +634,7 @@ public class GameLogger extends Plugin implements GameListener, PropertyChangeLi
      */
     public GameInfo(Position initPos) {
       this.initPos = initPos;
-      movelist = new Vector();
+      movelist = new Vector<>();
       gameStartDate = new Date();
     }
   }

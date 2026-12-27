@@ -245,7 +245,7 @@ public class Datagram {
 
       dgString += " "; // So that each field is suffixed with a space
 
-      List fields = new LinkedList();
+      List<String> fields = new LinkedList<>();
 
       index++;
       int dgLength = dgString.length();

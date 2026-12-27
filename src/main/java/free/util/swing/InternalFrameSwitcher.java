@@ -37,7 +37,7 @@ public class InternalFrameSwitcher implements ContainerListener, InternalFrameLi
   /**
    * A vector of the current internal frames, in the right order.
    */
-  private final Vector frames = new Vector();
+  private final Vector<Object> frames = new Vector<>();
 
   /**
    * We set this flag to true when activating frames because for some reason

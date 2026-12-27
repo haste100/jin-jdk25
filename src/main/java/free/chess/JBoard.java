@@ -306,7 +306,7 @@ public class JBoard extends JComponent {
   /**
    * PaintHooks.
    */
-  private Vector paintHooks = null;
+  private Vector<PaintHook> paintHooks = null;
 
   /**
    * The current move input style.
@@ -597,7 +597,7 @@ public class JBoard extends JComponent {
    * JBoard.
    */
   public void addPaintHook(PaintHook hook) {
-    if (paintHooks == null) paintHooks = new Vector(2);
+    if (paintHooks == null) paintHooks = new Vector<>(2);
 
     paintHooks.addElement(hook);
   }

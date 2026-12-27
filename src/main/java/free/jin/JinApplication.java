@@ -453,7 +453,7 @@ public class JinApplication implements JinContext {
   private User[] loadUsers() throws IOException {
     File usersDir = new File(prefsDir, "accounts");
 
-    Vector usersVector = new Vector();
+    Vector<User> usersVector = new Vector<>();
 
     if (usersDir.exists()) {
       for (Server server : getServers()) {
@@ -496,7 +496,7 @@ public class JinApplication implements JinContext {
 
     Properties props = IOUtilities.loadProperties(propsFile);
     Preferences prefs = Preferences.load(prefsFile);
-    Hashtable files = loadUserFiles(filesFile);
+    Hashtable<String, free.util.MemoryFile> files = loadUserFiles(filesFile);
 
     // We don't use the directories' names for server id and username because
     // we don't know whether the filesystem allows filenames to be what servers
@@ -515,8 +515,8 @@ public class JinApplication implements JinContext {
    * Loads the user (memory) files from the specified file. Returns a hashtable mapping filenames to
    * <code>MemoryFile</code> objects. Helper method for <code>loadUser</code>.
    */
-  private Hashtable loadUserFiles(File file) throws IOException {
-    Hashtable files = new Hashtable();
+  private Hashtable<String, free.util.MemoryFile> loadUserFiles(File file) throws IOException {
+    Hashtable<String, free.util.MemoryFile> files = new Hashtable<>();
     if (!file.isFile()) return files;
 
     DataInputStream in = new DataInputStream(new BufferedInputStream(new FileInputStream(file)));
@@ -676,9 +676,9 @@ public class JinApplication implements JinContext {
    * Loads the actions for all servers. Returns a hashtable mapping <code>Server</code> objects to
    * arrays of <code>ActionInfo</code> objects describing the standalone actions for that server.
    */
-  private Hashtable loadActions() throws IOException, ClassNotFoundException {
-    Hashtable actions = new Hashtable();
-    for (Server server : getServers()) actions.put(server, new Vector());
+  private Hashtable<Server, ActionInfo[]> loadActions() throws IOException, ClassNotFoundException {
+    Hashtable<Server, Vector<ActionInfo>> actions = new Hashtable<>();
+    for (Server server : getServers()) actions.put(server, new Vector<>());
 
     // actions that are shared between all users - usually the ones that come with Jin
     loadActions(actions, new File(JIN_DIR, "actions"));
@@ -687,9 +687,9 @@ public class JinApplication implements JinContext {
     loadActions(actions, new File(prefsDir, "actions"));
 
     // Convert the Server->Vector map to Server->ActionInfo[] map
-    Hashtable result = new Hashtable();
+    Hashtable<Server, ActionInfo[]> result = new Hashtable<>();
     for (Server server : getServers()) {
-      Vector actionsVector = (Vector) actions.get(server);
+      Vector<ActionInfo> actionsVector = actions.get(server);
       ActionInfo[] actionsArray = new ActionInfo[actionsVector.size()];
       actionsVector.copyInto(actionsArray);
 
@@ -703,7 +703,7 @@ public class JinApplication implements JinContext {
    * Loads actions from the specified directory into the specified hashtable. Helper method for
    * <code>loadActions()</code>.
    */
-  private void loadActions(Hashtable actions, File dir) throws IOException, ClassNotFoundException {
+  private void loadActions(Hashtable<Server, Vector<ActionInfo>> actions, File dir) throws IOException, ClassNotFoundException {
     if (!dir.isDirectory()) return;
 
     String[] jars;
@@ -715,7 +715,7 @@ public class JinApplication implements JinContext {
       ActionInfo actionInfo = loadActionInfo(new File(dir, jars[i]));
       if (actionInfo == null) continue;
 
-      for (Server server : getServers()) ((Vector) actions.get(server)).addElement(actionInfo);
+      for (Server server : getServers()) actions.get(server).addElement(actionInfo);
     }
 
     // Load server specific actions
@@ -728,7 +728,7 @@ public class JinApplication implements JinContext {
         ActionInfo actionInfo = loadActionInfo(new File(serverSpecificDir, jars[j]));
         if (actionInfo == null) continue;
 
-        ((Vector) actions.get(server)).addElement(actionInfo);
+        actions.get(server).addElement(actionInfo);
       }
     }
   }
@@ -756,7 +756,7 @@ public class JinApplication implements JinContext {
       return null;
     }
 
-    Class actionClass = dynamicLoad ? loader.loadClass(classname) : Class.forName(classname);
+    Class<?> actionClass = dynamicLoad ? loader.loadClass(classname) : Class.forName(classname);
 
     InputStream actionPrefsIn = actionClass.getResourceAsStream("preferences");
     Preferences actionPrefs =
@@ -826,7 +826,7 @@ public class JinApplication implements JinContext {
       return null;
     }
 
-    Class pluginClass = dynamicLoad ? loader.loadClass(classname) : Class.forName(classname);
+    Class<?> pluginClass = dynamicLoad ? loader.loadClass(classname) : Class.forName(classname);
 
     InputStream pluginPrefsIn = pluginClass.getResourceAsStream("preferences");
     Preferences pluginPrefs =
@@ -868,8 +868,8 @@ public class JinApplication implements JinContext {
    * See {@link JinContext#getResources(String, Plugin)} for more information.
    */
   @Override
-  public Map getResources(String resType, Plugin plugin) {
-    Map resourceMap = new HashMap();
+  public Map<String, Resource> getResources(String resType, Plugin plugin) {
+    Map<String, Resource> resourceMap = new HashMap<>();
 
     String serverId = plugin.getServer().getId();
 
@@ -890,7 +890,7 @@ public class JinApplication implements JinContext {
    * Loads resources from the specified directory, adding them to the specified map. Helper method
    * for <code>getResources</code>.
    */
-  private void loadResources(File dir, Map resourceMap, Plugin plugin) {
+  private void loadResources(File dir, Map<String, Resource> resourceMap, Plugin plugin) {
     if (!dir.exists() || !dir.isDirectory()) return;
 
     String[] filenames = dir.list(new ExtensionFilenameFilter(".zip"));
@@ -960,7 +960,7 @@ public class JinApplication implements JinContext {
     try {
       // We need to load it with the plugin's classloader because the
       // resource may be of a type which is a part of the plugin.
-      Class resourceClass = plugin.getClass().getClassLoader().loadClass(classname);
+      Class<?> resourceClass = plugin.getClass().getClassLoader().loadClass(classname);
       Resource resource = (Resource) resourceClass.getDeclaredConstructor().newInstance();
       if (resource.load(cl.getResource("/"), plugin)) return resource;
       else return null;

@@ -185,7 +185,7 @@ public class BoardImageBoardPainter implements ResourceBoardPainter {
     /**
      * The set of components to repaint once the image is loaded.
      */
-    private final Set componentsToRepaint = new HashSet(2);
+    private final Set<Component> componentsToRepaint = new HashSet<>(2);
 
     /**
      * Creates a new <code>ImageDataReceiver</code> with the specified component to repaint once the

@@ -30,14 +30,14 @@ public class DelegatingClassLoader extends ChildClassLoader {
   /**
    * A list of <code>ChildClassLoaders</code> to which we delegate.
    */
-  private final Vector delegates = new Vector();
+  private final Vector<ChildClassLoader> delegates = new Vector<>();
 
   /**
    * The set of class/resource names we are currently in the process of loading. This is needed to
    * avoid endless recursion in case of delegate ChildClassLoaders that have this classloader as
    * their parent.
    */
-  private final Hashtable beingLoaded = new Hashtable();
+  private final Hashtable<String, String> beingLoaded = new Hashtable<>();
 
   /**
    * Creates a new <code>DelegatingClassLoader</code> with the specified parent class loader.
@@ -71,15 +71,15 @@ public class DelegatingClassLoader extends ChildClassLoader {
    * Loads and optionally resolves the specified class.
    */
   @Override
-  protected Class loadClassImpl(String name, boolean resolve) {
+  protected Class<?> loadClassImpl(String name, boolean resolve) {
     if (beingLoaded.containsKey(name)) // Avoid endless recursion
     return null;
 
     beingLoaded.put(name, name);
-    Class c = null;
-    Enumeration loaders = delegates.elements();
+    Class<?> c = null;
+    Enumeration<ChildClassLoader> loaders = delegates.elements();
     while (loaders.hasMoreElements()) {
-      ChildClassLoader loader = (ChildClassLoader) loaders.nextElement();
+      ChildClassLoader loader = loaders.nextElement();
       try {
         c = loader.loadClass(name, resolve);
         if (c != null) break;
@@ -101,9 +101,9 @@ public class DelegatingClassLoader extends ChildClassLoader {
 
     beingLoaded.put(name, name);
     InputStream in = null;
-    Enumeration loaders = delegates.elements();
+    Enumeration<ChildClassLoader> loaders = delegates.elements();
     while (loaders.hasMoreElements()) {
-      ChildClassLoader loader = (ChildClassLoader) loaders.nextElement();
+      ChildClassLoader loader = loaders.nextElement();
       in = loader.getResourceAsStream(name);
       if (in != null) break;
     }
@@ -122,9 +122,9 @@ public class DelegatingClassLoader extends ChildClassLoader {
 
     beingLoaded.put(name, name);
     URL url = null;
-    Enumeration loaders = delegates.elements();
+    Enumeration<ChildClassLoader> loaders = delegates.elements();
     while (loaders.hasMoreElements()) {
-      ChildClassLoader loader = (ChildClassLoader) loaders.nextElement();
+      ChildClassLoader loader = loaders.nextElement();
       url = loader.getResource(name);
       if (url != null) break;
     }

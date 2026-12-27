@@ -72,7 +72,7 @@ public class ConsoleTextField extends FixedJTextField {
   /**
    * The history of all the commands entered by the user.
    */
-  private final Vector history = new Vector();
+  private final Vector<String> history = new Vector<>();
 
   /**
    * The index of the history entry currently displayed, -1 if the string currently displayed is not

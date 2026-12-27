@@ -43,12 +43,12 @@ public class PieceChooser extends JComponent implements ActionListener {
   /**
    * Maps JButtons to Pieces.
    */
-  private final Hashtable buttonsToPieces = new Hashtable();
+  private final Hashtable<JButton, Piece> buttonsToPieces = new Hashtable<>();
 
   /**
    * Maps pieces to buttons.
    */
-  private final Hashtable piecesToButtons = new Hashtable();
+  private final Hashtable<Piece, JButton> piecesToButtons = new Hashtable<>();
 
   /**
    * The selected piece.

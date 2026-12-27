@@ -295,8 +295,8 @@ public class TextStyleChooserPanel extends JPanel {
     public void paintComponent(Graphics g) {
       if (antialiasingSupported) {
         try {
-          Class graphics2dClass = Class.forName("java.awt.Graphics2D");
-          Class renderingHintsKeyClass = Class.forName("java.awt.RenderingHints$Key");
+          Class<?> graphics2dClass = Class.forName("java.awt.Graphics2D");
+          Class<?> renderingHintsKeyClass = Class.forName("java.awt.RenderingHints$Key");
           Method setRenderingHintMethod =
               graphics2dClass.getMethod(
                   "setRenderingHint", new Class[] {renderingHintsKeyClass, Object.class});
